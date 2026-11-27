@@ -24,7 +24,7 @@ def test_masking_and_never_copied():
 
 def test_versioned_file_naming():
     text = read(DOC)
-    assert "Family-Map_YYYY-MM-DD.md" in text and "_HHMM" in text and "never overwritten" in text
+    assert "prefix `Family-Map`" in text and "appends a timestamp" in text and "never overwritten" in text
 
 
 def test_expiring_window_and_gap_wording():

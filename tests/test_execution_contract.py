@@ -7,9 +7,9 @@ OPERATIONS = {
     1: "Skill", 2: "`ug-filesystem` `stat`", 3: "`ug-filesystem` `find`", 4: "`ug-photo` `search-picture`",
     5: "`ug-document` `extract`", 6: "`ug-photo` `vision-vlm`", 7: "`ug-document` `translate`",
     8: "`ug-knowledge` `audio-transcription`", 9: "`ug-document` `reconcile`",
-    10: "`ug-knowledge` `collect-evidence`", 11: "Skill", 12: "`ug-knowledge` `save-text`",
+    10: "`ug-knowledge` `process-materials`", 11: "Skill", 12: "`ug-knowledge` `save-text`",
     13: "`ug-filesystem` `stat`", 14: "`ug-filemgr` `tag-add-file`", 15: "`ug-filesystem` `find`",
-    16: "`ug-filesystem` `find`", 17: "`ug-knowledge` `collect-evidence`", 18: "`ug-document` `qa`",
+    16: "`ug-filesystem` `find`", 17: "`ug-knowledge` `process-materials`", 18: "`ug-document` `qa`",
     19: "`ug-knowledge` `save-text`",
 }
 
@@ -28,12 +28,16 @@ def test_each_operation_names_its_action():
     found = blocks(read(DOC))
     for number, action in OPERATIONS.items():
         assert action in found[number], (number, action)
+    # catalog 2.2.0 rules
+    assert "no content option" in found[7] and "unspecified" in found[8]
+    assert all("never an image or audio file" in found[n] and "read in full" in found[n] for n in (10, 17))
 
 def test_ground_rules_statuses_and_not_searched():
     text = read(DOC)
     for token in ("completed", "failed", "cancelled", "waiting_user", "waiting_approval", "Not searched", "Partial"):
         assert token in text, token
     assert "done · failed · not checked" in text
+    assert "explicitly reported that nothing matched" in text
 
 def test_eight_approval_points():
     section = read(DOC).split("## Approval points", 1)[1]

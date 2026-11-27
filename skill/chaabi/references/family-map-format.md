@@ -4,8 +4,7 @@ The Family Map is one Markdown file per version. It is the only memory Chaabi ke
 
 ## File naming and versions
 
-- Name each new map `Family-Map_YYYY-MM-DD.md`, using the date it is saved.
-- If a file with that name already exists in the destination folder, add the time: `Family-Map_YYYY-MM-DD_HHMM.md`.
+- Save each new map with the file name prefix `Family-Map`. The NAS save action appends a timestamp, and the file name it returns is the name of that version.
 - Previous versions are never overwritten. Every update is a new file, and the header of the new file names the previous version.
 - The map is saved only after the owner approves it, in the destination the owner chose: a **Private Map** folder or a **Family Continuity Map** folder.
 

@@ -8,7 +8,7 @@ These tools were used to build and test the package. None of them is included in
 
 | Component | Version | Source | Used for |
 |---|---|---|---|
-| uliya-skill-kit | 0.7.3 | UGREEN Skill Developer Package (ai.ugreen.com hackathon starter kit) | Capability catalog and the official static checker |
+| uliya-skill-kit | 0.7.7 (0.7.3 for Round 1) | UGREEN Skill Developer Package (ai.ugreen.com hackathon starter kit) | Capability catalog and the official static checker |
 | Playwright for Python | 1.64.1 | github.com/microsoft/playwright-python | Rendering the synthetic sample documents and the proposal PDF |
 | Pillow | 13.0.0 | github.com/python-pillow/Pillow | Making phone-photo versions of the sample documents |
 | pypdf | 6.21.4 | github.com/py-pdf/pypdf | Reading the sample PDFs in tests |
@@ -21,7 +21,7 @@ These tools were used to build and test the package. None of them is included in
 
 | Component | Licence |
 |---|---|
-| uliya-skill-kit 0.7.3 | Provided by UGREEN for the hackathon. Used as published; not redistributed. |
+| uliya-skill-kit 0.7.7 | Provided by UGREEN for the hackathon. Used as published; not redistributed. |
 | Playwright for Python | Apache-2.0 |
 | Pillow | MIT-CMU |
 | pypdf | BSD-3-Clause |

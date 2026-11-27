@@ -70,22 +70,23 @@ Rules for every conversation:
 6. **Read document photos.** Delegate:
    `delegate --target photo-agent --instruction 'Use ug-photo vision-vlm on each listed photo and ask for the item type, institution, reference number showing only its last 4 characters, holder, nominee, key dates and amounts with their as-of date shown in this document image, and describe no person. If vision-vlm fails for a photo, use ug-photo vision-ocr on that photo. Never return full identity numbers, passwords, PINs or OTPs. Name each photo that neither action can read.'`
 7. **Transcribe voice notes.** Delegate:
-   `delegate --target knowledge-agent --instruction 'Use ug-knowledge audio-transcription on each listed voice note with timestamped segments. Set the language to hi or en only when the owner named that language, and leave the language unset for mixed or unknown speech, and never return passwords, PINs or OTPs; for a segment that holds one, report only its timestamp and that it does. Name each file that cannot be transcribed.'`
+   `delegate --target knowledge-agent --instruction 'Use ug-knowledge audio-transcription on each listed voice note with timestamped segments. Set the language to en if the owner said English, other if the owner said Hindi, and unspecified for mixed or unknown speech. Do not save the transcript to the NAS, and never return passwords, PINs or OTPs; for a segment that holds one, report only its timestamp and that it does. Name each file that cannot be transcribed.'`
    Facts from voice notes stay Unverified until a document confirms them, and each one cites its timestamp. In every step, never quote or translate a sentence that contains a credential. Raise a Review finding with its timestamp instead.
 8. **Translate Hindi sentences.** For each fact whose original sentence is in Hindi, whether from a document, a photo or a voice-note transcript, delegate:
-   `delegate --target document-agent --instruction 'Use ug-document translate on the given Hindi sentence only, with target language English, and return the translation labelled as a translation. Translate nothing else.'`
-   If the NAS asks for approval, ask the owner. If translation fails or is declined, keep the original and label the fact Not translated.
+   `delegate --target document-agent --instruction 'Use ug-document translate with the given Hindi sentence in the query, target-lang en, and no file or content option, and return the translation labelled as a translation. Write no translated copy to the NAS. If the action can only produce a copy file, report that and translate nothing. Translate nothing else.'`
+   If the NAS asks for approval, ask the owner. If translation fails, is declined, or can only produce a copy file, keep the original and label the fact Not translated.
 9. **Cross-check the same item.** When two or more document files describe the same reference number or the same property, send those document files together in one request. Compare facts read from photos yourself.
    `delegate --target document-agent --instruction 'Use ug-document reconcile on the listed document files only, which all describe the same reference number or the same property, and report where they agree and where they differ, with pages.'`
    A difference on the same item is a Conflict. A difference between different items, such as a bank nominee and an insurance nominee, is only a Review finding. A duplicate copy of the same document adds a second source; it is not a conflict. Note that a field missing from a partial copy is not a difference. A disagreement with a hard-to-read photo makes the fact Unverified, not a Conflict.
 10. **Search for mentioned items.** For each item mentioned in a document or voice note but not yet found, delegate:
-   `delegate --target knowledge-agent --instruction 'Use ug-knowledge collect-evidence to look for the named item within the allowed folders only, and return the evidence with file paths, or an empty list if nothing matches.'`
-   An empty list makes the item Missing. A failed search makes it Not searched.
+   `delegate --target knowledge-agent --instruction 'Use ug-knowledge process-materials with each document file found in step 3 as a path, never an image or audio file, asking whether any of them mentions the named item. Return the matching file paths with the passage, say whether every file was read in full, and report explicitly that nothing matched only when every file was read in full.'`
+   An explicit report that nothing matched, after every file was read in full, makes the item Missing. A failed search, a partial read, or a result that does not say makes it Not searched.
 11. **Preview and approval.** Build the map exactly as [the Family Map format](references/family-map-format.md) describes. Before the preview, check for the expected items: a will, and a nominee on each policy, account, deposit and investment. Raise a Gap for each one not found. Show the owner the counts (items, conflicts, missing, expiring, unverified) and the open findings. Ask for explicit approval, and for the destination: Private Map or Family Continuity Map. For a Family Continuity Map, ask the owner to confirm which family members can already read that folder. If the owner declines, save nothing.
 12. **Save the map.** First check the destination. Delegate:
-   `delegate --target file-agent --instruction 'Use ug-filesystem find for files matching Family-Map_ in the destination folder the owner chose, and report each name with its time. If there are none, report an empty list.'`
-   If a map already exists there, this save is a new version: set the version number one higher and name the previous file in the header. Work out the exact file name: Family-Map_YYYY-MM-DD.md for the save date, or, if that name is taken, the same name with _HHMM added. Then delegate:
-   `delegate --target knowledge-agent --instruction 'Use ug-knowledge save-text to save the full approved map text as the content, in the destination folder the owner chose, with the exact file name worked out in this step, and never overwrite an existing file. If the text is too long for one request, use a content reference instead. Return the saved file path.'`
+   `delegate --target file-agent --instruction 'Use ug-filesystem find for files matching Family-Map in the destination folder the owner chose, and report each name with its time. If there are none, report an empty list.'`
+   If a map already exists there, this save is a new version: set the version number one higher and name the newest previous file in the header. Then delegate:
+   `delegate --target knowledge-agent --instruction 'Use ug-knowledge save-text to save the full approved map text as the content, with the destination folder the owner chose as the path and filename-hint Family-Map, so the NAS appends a timestamp, and never overwrite an existing file. If the text is too long for one request, use a content reference instead. Return the saved file path.'`
+   The returned file path is the name of this version.
 13. **Confirm the save.** Delegate:
    `delegate --target file-agent --instruction 'Use ug-filesystem stat on the saved Family Map file path returned by the save step, and on the previous map file if there is one, and report whether each exists, with its size and time.'`
 14. **Optional tags.** Only if the owner asks, delegate:
@@ -95,17 +96,17 @@ Rules for every conversation:
 ## Conversation 2: Check our readiness
 
 1. **Read the latest map.** Delegate:
-   `delegate --target file-agent --instruction 'Use ug-filesystem find for files matching Family-Map_*.md in the folder the user names, choose the newest one, and read the whole file with ug-filesystem cat, in parts if it is long. If the folder cannot be opened, report the access error exactly and do nothing else.'`
+   `delegate --target file-agent --instruction 'Use ug-filesystem find for files matching Family-Map*.md in the folder the user names, choose the newest one, and read the whole file with ug-filesystem cat, in parts if it is long. If the folder cannot be opened, report the access error exactly and do nothing else.'`
    If access is denied, explain that the map belongs to the owner and only the owner or the NAS administrator can grant access, then stop. There is no workaround. If no map exists, offer to run Conversation 1 with the owner.
 2. **Check for changes.** Delegate:
    `delegate --target file-agent --instruction 'Use ug-filesystem find in the allowed folders listed in the map Setup record for files modified after the map date, report new and modified files, and compare with the map source list to report deleted files. If nothing changed, report an empty list.'`
    If this fails, continue from the saved map with the warning "changes not checked".
 3. **Re-check missing items.** Delegate:
-   `delegate --target knowledge-agent --instruction 'Use ug-knowledge collect-evidence again for each item the map marks Missing, within the allowed folders only, and report the evidence found or an empty list.'`
+   `delegate --target knowledge-agent --instruction 'Use ug-knowledge process-materials again for each item the map marks Missing, with each document file in the map source list and each new document file from step 2 as a path, never an image or audio file. Report the evidence found, say whether every file was read in full, and report explicitly that nothing matched only when every file was read in full.'`
 4. **Report.** Start with "Map last updated:" and the map date and version. Recalculate every date against today. List the findings in this order: Conflict, Expiring, Missing, Unverified, Review, Gap, each with its item ID and sources. Then list the changes since the map as new file, file modified, fact changed, conflict resolved and new conflict.
 5. **Offer an update.** If files changed, offer to rerun Conversation 1 steps 1 to 14, only with the owner present, starting again from consent, with the same folders and destination unless the owner changes them. The update is saved as a new version and never overwrites the old map. If the person asking is not the owner, explain that the owner must run the update.
 6. **Optional save.** Only if the user asks, delegate:
-   `delegate --target knowledge-agent --instruction 'Use ug-knowledge save-text to save the readiness report as Readiness-Report_YYYY-MM-DD.md or the continuity plan as Continuity-Plan_YYYY-MM-DD.md in the folder the user chooses, with the exact file name worked out the same way as for the map, adding _HHMM when that name already exists, and never overwrite an existing file. Return the saved file path.'`
+   `delegate --target knowledge-agent --instruction 'Use ug-knowledge save-text to save the readiness report with filename-hint Readiness-Report, or the continuity plan with filename-hint Continuity-Plan, with the folder the user chooses as the path, so the NAS appends a timestamp, and never overwrite an existing file. Return the saved file path.'`
 
 ## Conversation 3: What if someone is unavailable
 
@@ -127,7 +128,7 @@ Handle every delegation state:
 
 Never invent NAS data:
 - An empty list is reported as empty.
-- An item is Missing only when its search ran and returned an empty list; a failed search makes it Not searched.
+- An item is Missing only when its search ran, read every file in full and explicitly reported that nothing matched; a failed, partial or unclear search makes it Not searched.
 - Unreadable files, failed translations and failed transcriptions keep their labels: Unreadable, Not translated, Not transcribed.
 - Partial results are kept and labelled Partial.
 

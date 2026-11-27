@@ -12,7 +12,7 @@ def test_every_clause_mapped():
 def test_consent_script_questions():
     text = read(DOC)
     for phrase in ("present and consenting", "local model", "cloud model", "which folders",
-                   "voice notes", "Private Map", "Family Continuity Map"):
+                   "voice notes", "Private Map", "Family Continuity Map", "unspecified for mixed"):
         assert phrase in text, phrase
 
 

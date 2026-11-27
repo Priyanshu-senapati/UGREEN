@@ -56,10 +56,18 @@ def checker_violations(text: str) -> list[str]:
     return found
 
 
+KIT_DIR = Path(os.environ.get("UGREEN_KIT_DIR", Path.home() / "tools" / "uliya-skill-kit"))
+
+
+def catalog_actions() -> set[tuple[str, str]]:
+    """(cli, action) pairs in the kit's capability catalog. The kit checker does not check actions named in instructions."""
+    catalog = json.loads((KIT_DIR / "data" / "capability-catalog.json").read_text(encoding="utf-8"))
+    return {(cli["name"], action["name"]) for cli in catalog["clis"] for action in cli["actions"]}
+
+
 def run_kit_checker(skill_dir: Path) -> dict:
-    kit = Path(os.environ.get("UGREEN_KIT_DIR", Path.home() / "tools" / "uliya-skill-kit"))
     completed = subprocess.run(
-        ["node", str(kit / "scripts" / "check-skill.mjs"), str(skill_dir)],
+        ["node", str(KIT_DIR / "scripts" / "check-skill.mjs"), str(skill_dir)],
         capture_output=True, text=True, encoding="utf-8",
     )
     if completed.returncode == 2:

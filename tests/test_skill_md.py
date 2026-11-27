@@ -1,5 +1,5 @@
 import re
-from package_rules import SKILL_DIR, REFS_DIR, read, checker_violations, run_kit_checker
+from package_rules import SKILL_DIR, REFS_DIR, read, checker_violations, run_kit_checker, catalog_actions
 SKILL = SKILL_DIR / "SKILL.md"
 HEADINGS = ["# Goal", "# Required input", "# Generation-time capability evidence", "# Workflow", "# Completion and failure"]
 EVIDENCE = ["- `ug-filesystem` → `file-agent`", "- `ug-filemgr` → `file-agent`", "- `ug-photo` → `photo-agent`",
@@ -42,14 +42,22 @@ def test_consent_before_first_delegate_and_not_sure_rule():
 
 def test_review_focus_rules():
     text = read(SKILL)
-    assert "leave the language unset" in text
-    assert "Family-Map_YYYY-MM-DD" in text and "_HHMM" in text and "never overwrite" in text
+    # catalog 2.2.0: language is required, one of zh/en/de/ja/other/unspecified (no hi)
+    assert "en if the owner said English, other if the owner said Hindi, and unspecified for mixed" in text
+    assert "language to hi" not in text and "Do not save the transcript" in text
+    assert "filename-hint Family-Map" in text and "never overwrite" in text
+    # process-materials only extracts; Missing needs a full read, and images are never sent to it
+    evidence = _delegate_for("process-materials")
+    assert evidence and all("never an image or audio file" in i and "read in full" in i for i in evidence)
     assert "batches of at most 60 files" in text
     assert "empty list" in text and "real result" in text
 
 def test_transcribe_before_translate():
     text = read(SKILL)
     assert text.index("**Transcribe voice notes.**") < text.index("**Translate Hindi sentences.**")
+    # catalog 2.2.0: translate --content writes the given text as a pre-translated copy
+    calls = [i for _, i in DELEGATE.findall(text) if "ug-document translate" in i]
+    assert calls and all("in the query" in i and "no file or content option" in i for i in calls)
 
 
 def test_readiness_change_types_and_freshness_header():
@@ -78,7 +86,7 @@ def test_disclosures():
     text = read(REFS_DIR / "disclosures.md")
     for heading in ("## Third-party components", "## Licences", "## AI tools used", "## Work done during the hackathon"):
         assert heading in text
-    assert "uliya-skill-kit 0.7.3" in text and "Claude Code" in text
+    assert "uliya-skill-kit 0.7.7" in text and "Claude Code" in text
 
 
 # ---- Final review fixes ----
@@ -104,16 +112,23 @@ def test_update_reruns_consent_with_owner_present():
 
 def test_versioned_save_checks_destination_first():
     text = read(SKILL)
-    assert any("Family-Map_" in i and "destination folder" in i for i in _delegate_for("ug-filesystem find"))
+    assert any("Family-Map" in i and "destination folder" in i for i in _delegate_for("ug-filesystem find"))
     saves = _delegate_for("save-text")
-    assert saves and all("exact file name" in i for i in saves)
+    # catalog 2.2.0: save-text appends a timestamp to filename-hint, so the returned path is the name
+    assert saves and all("filename-hint" in i and "Return the saved file path" in i for i in saves)
     assert "full approved map text" in saves[0]
     assert any("previous map" in i for i in _delegate_for("ug-filesystem stat"))
 
 
-def test_tags_use_real_catalog_actions():
-    text = read(SKILL)
-    assert "tag-get-by-name" in text and "tag-set" not in text
+ACTION_REF = re.compile(r"`?(ug-[a-z]+)`?\s+`?([a-z]+(?:-[a-z]+)*)")
+
+
+def test_every_named_action_is_in_the_kit_catalog():
+    known = catalog_actions()
+    for path in [SKILL, *REFS_DIR.glob("*.md")]:
+        for cli, action in ACTION_REF.findall(read(path)):
+            assert (cli, action) in known, (path.name, cli, action)
+    assert "tag-get-by-name" in read(SKILL)
 
 
 def test_failed_qa_is_not_reported_as_not_stated():
@@ -122,8 +137,8 @@ def test_failed_qa_is_not_reported_as_not_stated():
 
 def test_fixed_output_names_and_full_read():
     text = read(SKILL)
-    assert "Readiness-Report_YYYY-MM-DD" in text and "Continuity-Plan_YYYY-MM-DD" in text
-    assert any("Family-Map_*.md" in i and "whole file" in i for i in _delegate_for("ug-filesystem cat"))
+    assert "filename-hint Readiness-Report" in text and "filename-hint Continuity-Plan" in text
+    assert any("Family-Map*.md" in i and "whole file" in i for i in _delegate_for("ug-filesystem cat"))
 
 
 def test_expected_items_gap_check():

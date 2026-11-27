@@ -9,7 +9,7 @@ The parent Skill never runs NAS actions itself. It delegates each operation to t
    - `failed` or `cancelled`: mark the step failed and stop every step that depends on it.
    - `waiting_user` or `waiting_approval`: pause and ask the user. Never assume a yes.
 2. Never fill a gap with a guess. Facts from a failed step are absent and labelled, never invented.
-3. Label an item **Missing** only when the search for it actually ran and returned an empty list. If the search itself failed, label it **Not searched**.
+3. Label an item **Missing** only when the search for it actually ran, read every file in full, and explicitly reported that nothing matched. If the search failed, read only part of the files, or its result does not say, label it **Not searched**.
 4. Keep partial results and label them **Partial**. Report what is known, not more.
 5. End every run with three lists: done · failed · not checked.
 
@@ -80,19 +80,19 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 7. Translate Hindi sentences
 - **Precondition:** An original Hindi sentence (at most 2 sentences) supporting a fact.
 - **Permissions:** None beyond the sentence itself.
-- **Agent and action:** document-agent, `ug-document` `translate` with the sentence as content and target language English.
-- **Expected output:** An English translation, labelled as a translation.
+- **Agent and action:** document-agent, `ug-document` `translate` with the sentence in the query and target language en, with no file and no content option. The content option writes the given text as a pre-translated copy, so it is never used.
+- **Expected output:** An English translation, labelled as a translation. No copy file is written to the NAS.
 - **Approval:** The NAS may ask for approval. If it does, ask the owner.
-- **Failure condition:** Translation fails, or the owner declines.
+- **Failure condition:** Translation fails, the owner declines, or the action can only produce a copy file.
 - **Recovery:** Keep the original sentence and label the fact **Not translated**.
 - **Continue:** Yes.
 
 ### 8. Transcribe voice notes
 - **Precondition:** Audio files from operation 3.
 - **Permissions:** Read access to those audio files.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `audio-transcription`, with timestamps. Language hi or en as the owner said; leave the language unset for mixed or unknown.
+- **Agent and action:** knowledge-agent, `ug-knowledge` `audio-transcription`, with timestamps. The language is required: en for English, other for Hindi, unspecified for mixed or unknown. The transcript is not saved to the NAS.
 - **Expected output:** A transcript with timestamped segments for each file.
-- **Approval:** None.
+- **Approval:** The NAS may ask for approval. If it does, ask the owner.
 - **Failure condition:** Transcription fails.
 - **Recovery:** Keep the audio, label it **Not transcribed**, and list it.
 - **Continue:** Yes. Facts from voice notes are always **Unverified** until a document confirms them.
@@ -110,12 +110,12 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 10. Search for mentioned items
 - **Precondition:** A document or voice note mentions an item, such as land papers.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `collect-evidence` for that item within the allowed folders.
-- **Expected output:** Evidence found, or an empty list.
+- **Agent and action:** knowledge-agent, `ug-knowledge` `process-materials` with each document file from operation 3 as a path, never an image or audio file, asking whether any of them mentions that item.
+- **Expected output:** Matching file paths with the passage, whether every file was read in full, or an explicit report that nothing matched.
 - **Approval:** None.
-- **Failure condition:** The search fails.
+- **Failure condition:** The search fails, reads only part of the files, or does not say whether anything matched.
 - **Recovery:** Label the item **Not searched**, never **Missing**.
-- **Continue:** Yes. An empty list means **Missing**.
+- **Continue:** Yes. An explicit report that nothing matched, with every file read in full, means **Missing**.
 
 ### 11. Preview and approval
 - **Precondition:** Operations 2 to 10 have finished, whatever their outcome.
@@ -130,8 +130,8 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 12. Save the map
 - **Precondition:** Owner approval and a destination.
 - **Permissions:** Write access to the destination folder.
-- **Agent and action:** first file-agent, `ug-filesystem` `find` for existing Family-Map files in the destination, to work out the version and the exact file name (Family-Map_YYYY-MM-DD.md, with _HHMM added when that name exists). Then knowledge-agent, `ug-knowledge` `save-text` with the full approved map text as the content and that exact file name. Never overwrite an existing file.
-- **Expected output:** `verified=true` and the output file path.
+- **Agent and action:** first file-agent, `ug-filesystem` `find` for existing Family-Map files in the destination, to work out the version number and the previous file. Then knowledge-agent, `ug-knowledge` `save-text` with the full approved map text as the content, the destination folder as the path and filename-hint Family-Map. The save action appends a timestamp to the hint, so a new map never overwrites an existing file.
+- **Expected output:** `verified=true` and the output file path, which is the name of this version.
 - **Approval:** The built-in approval of the save action.
 - **Failure condition:** The save fails or is not approved.
 - **Recovery:** Nothing is overwritten and any previous map stays intact. Offer to retry or to choose another folder.
@@ -182,8 +182,8 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 17. Re-check missing items
 - **Precondition:** The map lists **Missing** items.
 - **Permissions:** Read access to the allowed folders.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `collect-evidence` for each missing item.
-- **Expected output:** Found, or still an empty list.
+- **Agent and action:** knowledge-agent, `ug-knowledge` `process-materials` for each missing item, with each document file in the map source list and each new document file as a path, never an image or audio file.
+- **Expected output:** Found, or an explicit report that nothing matched with every file read in full.
 - **Approval:** None.
 - **Failure condition:** The search fails.
 - **Recovery:** Keep the item as "last searched" with the map date.
@@ -202,7 +202,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 19. Save the report or plan (optional)
 - **Precondition:** The user asked to save it.
 - **Permissions:** Write access to the chosen folder.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `save-text`.
+- **Agent and action:** knowledge-agent, `ug-knowledge` `save-text`, with the chosen folder as the path and filename-hint Readiness-Report or Continuity-Plan. The save action appends a timestamp.
 - **Expected output:** `verified=true` and the output file path.
 - **Approval:** The built-in approval of the save action.
 - **Failure condition:** The save fails.
@@ -214,7 +214,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 1. Owner consent.
 2. Consent for a cloud model, or for a "not sure" answer.
 3. Folder scope.
-4. Translation, when the NAS asks.
+4. Translation or transcription, when the NAS asks.
 5. Approving the map before it is saved.
 6. Choosing Private Map or Family Continuity Map.
 7. Each optional tag on an original file.

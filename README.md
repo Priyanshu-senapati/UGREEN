@@ -71,7 +71,7 @@ Requirements: Windows, macOS or Linux; Python 3.13; Node.js 18+; Git.
    .venv/Scripts/python -m playwright install chromium
    ```
 
-2. Get the official UGREEN Skill Developer Package (uliya-skill-kit 0.7.3) from the hackathon starter kit and unzip it to `~/tools/uliya-skill-kit`, or point `UGREEN_KIT_DIR` at wherever you put it.
+2. Get the official UGREEN Skill Developer Package (uliya-skill-kit 0.7.7, capability catalog 2.2.0) from the hackathon starter kit and unzip it to `~/tools/uliya-skill-kit`, or point `UGREEN_KIT_DIR` at wherever you put it.
 
 3. Run the tests and the official checker:
 
@@ -112,16 +112,19 @@ Round 1 provides no hardware, so Chaabi is rehearsed:
 | S5 Translation declined | The Hindi original is kept and labelled Not translated |
 | S6 Change check | A new file is detected, and a same-day update is saved as version 2 without touching version 1 |
 
+The recorded results are rehearsals of earlier drafts. They use the project's former name, Next of Kin, and predate the move to kit 0.7.7, which replaced `collect-evidence` with `process-materials` and changed transcription, translation and save naming. The finals runs on a real UGREEN AI NAS supersede them.
+
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests pass, and the official kit checker reports static-pass with 0 errors and 0 warnings.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0), and a test now checks every action the Skill names against that catalog.
 - **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, and mixed Hindi-English transcription. See [`docs/finalist-day.md`](docs/finalist-day.md).
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
 
 ## Disclosures
 
 - **The Skill package** contains no third-party code; it is original Markdown written for this hackathon.
-- **Development tools** used only to build and test it: uliya-skill-kit 0.7.3 (UGREEN), Playwright (Apache-2.0), Pillow (MIT-CMU), pypdf (BSD-3-Clause), Markdown (BSD-3-Clause), pytest (MIT), edge-tts (LGPL-3.0).
+- **Development tools** used only to build and test it: uliya-skill-kit 0.7.7 (UGREEN; 0.7.3 for Round 1), Playwright (Apache-2.0), Pillow (MIT-CMU), pypdf (BSD-3-Clause), Markdown (BSD-3-Clause), pytest (MIT), edge-tts (LGPL-3.0).
 - **AI tools:** Claude Code (Anthropic) was used for research, drafting, tests and synthetic data.
 - **Data:** every person, institution and number in the sample family is invented.
 - **Full list:** [`skill/chaabi/references/disclosures.md`](skill/chaabi/references/disclosures.md).
