@@ -147,6 +147,24 @@ def test_expected_items_gap_check():
     assert "No will found in the folders you shared" in read(REFS_DIR / "family-map-format.md")
 
 
+def test_optional_album_and_emergency_card():
+    text = read(SKILL)
+    assert (text.index("**Confirm the save.**") < text.index("**Family Papers album (optional).**")
+            < text.index("**Emergency card (optional).**"))
+    albums = _delegate_for("create-album-condition")
+    assert albums and all("ocr-contains" in i and "each allowed folder" in i for i in albums)
+    for instruction in albums:
+        # identity and account-number-heavy terms would pull ID cards and passbooks into the album
+        terms = instruction.split("ocr-contains", 1)[1].split("so that", 1)[0]
+        assert not re.search(r"aadhaar|identity|receipt|passbook|खाता", terms, re.I), terms
+    assert "no album was created" in text and "remove any photo" in text
+    cards = [i for i in _delegate_for("save-text") if "Emergency-Card" in i]
+    assert cards and all("approved emergency card text" in i and "folder the owner chose for the card" in i
+                         for i in cards)
+    assert "the card stays in the chat" in text
+    assert text.lower().count("readiness score") >= 2
+
+
 def test_reconcile_documents_only_and_partial_copies():
     text = read(SKILL)
     assert all("document files only" in i for i in _delegate_for("reconcile"))

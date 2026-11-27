@@ -9,7 +9,7 @@ Chaabi (Hindi for "key") helps a family keep working when the person who holds a
 
 It supports three conversations:
 
-1. **Set up Chaabi**, run with the owner: builds and saves the Family Map after the owner approves it.
+1. **Set up Chaabi**, run with the owner: builds and saves the Family Map after the owner approves it, and can add a self-updating Family Papers photo album and a one-page emergency card.
 2. **Check our readiness**: reports conflicts, items expiring soon, missing documents, unverified facts and changes since the last map.
 3. **What if someone is unavailable**: builds a phased continuity plan from the map and the family's own documents.
 
@@ -81,7 +81,7 @@ Rules for every conversation:
 10. **Search for mentioned items.** For each item mentioned in a document or voice note but not yet found, delegate:
    `delegate --target knowledge-agent --instruction 'Use ug-knowledge process-materials with each document file found in step 3 as a path, never an image or audio file, asking whether any of them mentions the named item. Return the matching file paths with the passage, say whether every file was read in full, and report explicitly that nothing matched only when every file was read in full.'`
    An explicit report that nothing matched, after every file was read in full, makes the item Missing. A failed search, a partial read, or a result that does not say makes it Not searched.
-11. **Preview and approval.** Build the map exactly as [the Family Map format](references/family-map-format.md) describes. Before the preview, check for the expected items: a will, and a nominee on each policy, account, deposit and investment. Raise a Gap for each one not found. Show the owner the counts (items, conflicts, missing, expiring, unverified) and the open findings. Ask for explicit approval, and for the destination: Private Map or Family Continuity Map. For a Family Continuity Map, ask the owner to confirm which family members can already read that folder. If the owner declines, save nothing.
+11. **Preview and approval.** Build the map exactly as [the Family Map format](references/family-map-format.md) describes. Before the preview, check for the expected items: a will, and a nominee on each policy, account, deposit and investment. Raise a Gap for each one not found. Show the owner the counts (items, conflicts, missing, expiring, unverified), the readiness score as the Family Map format defines it, and the open findings. Ask for explicit approval, and for the destination: Private Map or Family Continuity Map. For a Family Continuity Map, ask the owner to confirm which family members can already read that folder. If the owner declines, save nothing.
 12. **Save the map.** First check the destination. Delegate:
    `delegate --target file-agent --instruction 'Use ug-filesystem find for files matching Family-Map in the destination folder the owner chose, and report each name with its time. If there are none, report an empty list.'`
    If a map already exists there, this save is a new version: set the version number one higher and name the newest previous file in the header. Then delegate:
@@ -92,6 +92,12 @@ Rules for every conversation:
 14. **Optional tags.** Only if the owner asks, delegate:
    `delegate --target file-agent --instruction 'Use ug-filemgr tag-get-by-name to find the tag named Chaabi, and add it with ug-filemgr tag-add-file to the listed original files only, after the owner approves each change. If the tag does not exist, report that and add nothing.'`
    If the tag does not exist, ask the owner to create it once in File Manager.
+15. **Family Papers album (optional).** If photo search worked in step 4, offer an album that keeps collecting new document photos by itself. Only if the owner says yes, delegate:
+   `delegate --target photo-agent --instruction 'Use ug-photo create-album-condition with album-name Family Papers, file-type image, dir set to each allowed folder, and ocr-contains for policy, premium, nominee, deed, बीमा and पेंशन, so that new document photos in those folders join the album by themselves. Use no other search term. Ask for approval before creating it, and return the album ID and the conditions it was created with.'`
+   Report the album as created only if the result confirms it with an album ID. Otherwise, or if the action is unsupported, fails or is declined, say that no album was created. The map stays valid. Tell the owner that Chaabi does not share the album and does not search for identity terms, but a photo with one of these words on it can still join, so the owner should open the album once and remove any photo that should not be there.
+16. **Emergency card (optional).** After the save is confirmed in step 13, offer a one-page emergency card built from the saved map, exactly as the Family Map format describes. Show the owner the card text and ask which folder it should be saved in. Suggest a folder that the family members who may need it can already open, because a card in a Private Map folder cannot help them. Only after the owner approves the text and the folder, delegate:
+   `delegate --target knowledge-agent --instruction 'Use ug-knowledge save-text to save the approved emergency card text as the content, with the folder the owner chose for the card as the path and filename-hint Emergency-Card, so the NAS appends a timestamp, and never overwrite an existing file. Return the saved file path.'`
+   If the owner declines or the save fails, nothing is saved and the card stays in the chat.
 
 ## Conversation 2: Check our readiness
 
@@ -103,8 +109,8 @@ Rules for every conversation:
    If this fails, continue from the saved map with the warning "changes not checked".
 3. **Re-check missing items.** Delegate:
    `delegate --target knowledge-agent --instruction 'Use ug-knowledge process-materials again for each item the map marks Missing, with each document file in the map source list and each new document file from step 2 as a path, never an image or audio file. Report the evidence found, say whether every file was read in full, and report explicitly that nothing matched only when every file was read in full.'`
-4. **Report.** Start with "Map last updated:" and the map date and version. Recalculate every date against today. List the findings in this order: Conflict, Expiring, Missing, Unverified, Review, Gap, each with its item ID and sources. Then list the changes since the map as new file, file modified, fact changed, conflict resolved and new conflict.
-5. **Offer an update.** If files changed, offer to rerun Conversation 1 steps 1 to 14, only with the owner present, starting again from consent, with the same folders and destination unless the owner changes them. The update is saved as a new version and never overwrites the old map. If the person asking is not the owner, explain that the owner must run the update.
+4. **Report.** Start with "Map last updated:" and the map date and version, then the readiness score recalculated against today. Recalculate every date against today. List the findings in this order: Conflict, Expiring, Missing, Unverified, Review, Gap, each with its item ID and sources. Then list the changes since the map as new file, file modified, fact changed, conflict resolved and new conflict.
+5. **Offer an update.** If files changed, offer to rerun Conversation 1 steps 1 to 14, only with the owner present, starting again from consent, with the same folders and destination unless the owner changes them. The update is saved as a new version and never overwrites the old map. A saved emergency card is a snapshot of one map version, so after an update offer a new card too. If the person asking is not the owner, explain that the owner must run the update.
 6. **Optional save.** Only if the user asks, delegate:
    `delegate --target knowledge-agent --instruction 'Use ug-knowledge save-text to save the readiness report with filename-hint Readiness-Report, or the continuity plan with filename-hint Continuity-Plan, with the folder the user chooses as the path, so the NAS appends a timestamp, and never overwrite an existing file. Return the saved file path.'`
 

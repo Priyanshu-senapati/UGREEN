@@ -32,6 +32,8 @@ Record the demo as soon as scenarios 1 and 2 pass, then run 3 to 6. Access ends 
 | 4 | Failure injection (S4) | Unreadable and Not searched labels; no invented Missing |
 | 5 | Hindi translation (S5 path) | Pension sentence kept in Hindi with a labelled translation, or Not translated if declined |
 | 6 | Change check (S6) | New file reported; new map saved under a new timestamped name as version 2; old map untouched |
+| 7 | Family Papers album | Album created after approval; upload one new premium-notice photo and, once indexed, it appears in the album; aadhaar-photo.jpg is not in it (its text has none of the album terms) |
+| 8 | Emergency card | Card shows the readiness score, at most 5 urgent actions, contacts and original locations, masked references only; saved in the folder the owner chose, after approval |
 
 ## Known unknowns and what to try
 
@@ -46,12 +48,13 @@ Record the demo as soon as scenarios 1 and 2 pass, then run 3 to 6. Access ends 
 | `search-picture` lists only the first 20 matches | Compare the matched total with the list; ask the photo-agent for the rest of that result. |
 | `translate` writes a copy file instead of returning text | Decline it; the fact keeps its Hindi original labelled Not translated (the S5 path). |
 | `save-text` drops the `Family-Map` prefix from the saved name (check this first, with one test save) | Readers look for `Family-Map*.md`, so pass the full `.md` file path as the save path instead of a filename hint, after checking that name is free. |
+| The Family Papers album stays empty (the `ocr-contains` terms may combine as AND) | Create it with the single term `policy`; or make a regular album with `create-album` from the photo search's resultRef (it will not update by itself, so say so). |
 | `process-materials` will not take many files at once | Ask for the named item one document file at a time from the source list. |
 
 ## Demo video (≤3 minutes, English)
 
 1. **0:00–0:30 · The problem:** one person knows where everything is; the family has papers but not context.
 2. **0:30–1:20 · Zero-form discovery:** run setup on the messy folders. Show the photo search finding the premium notice among the decoys, the Hindi pension order and the voice note.
-3. **1:20–2:00 · The unexpected discovery:** show the nominee Conflict and the village land papers Missing (mentioned in the voice note, not in any folder).
-4. **2:00–2:45 · The plan:** Priya asks what to do while Papa is in hospital; the plan quotes their own policy, page 6.
-5. **2:45–3:00 · Close:** privacy (local model, masked IDs, consent) and the tagline.
+3. **1:20–2:00 · The unexpected discovery:** show the nominee Conflict and the village land papers Missing (mentioned in the voice note, not in any folder), and the readiness score with its top 3 fixes.
+4. **2:00–2:45 · The plan:** Priya asks what to do while Papa is in hospital; the plan quotes their own policy, page 6. Cut to the emergency card on a phone screen.
+5. **2:45–3:00 · Close:** the Family Papers album collecting a new document photo by itself (if scenario 7 passed), privacy (local model, masked IDs, consent) and the tagline.

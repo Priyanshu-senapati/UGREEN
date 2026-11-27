@@ -209,6 +209,28 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Recovery:** The content stays in the chat.
 - **Continue:** No further steps depend on it.
 
+## Optional extras after a saved map
+
+### 20. Family Papers album (optional)
+- **Precondition:** The map is saved, photo search worked in operation 4, and the owner asked for the album.
+- **Permissions:** Album creation in the photo library of the owner; read access to the allowed folders.
+- **Agent and action:** photo-agent, `ug-photo` `create-album-condition` with `ocr-contains` for a short list of document terms (policy, premium, nominee, deed, बीमा, पेंशन), no identity terms, file type image, limited to the allowed folders, so new document photos join it by themselves.
+- **Expected output:** The album ID and the conditions it was created with. The owner is told that a photo with a listed word on it can still join, so the owner reviews the album once.
+- **Approval:** The owner says yes to the album, and the NAS asks for its own approval of the media-library write.
+- **Failure condition:** The action is unsupported, fails, or is declined.
+- **Recovery:** Report that no album was created, unless the result confirms one with an album ID. The map stays valid.
+- **Continue:** Yes.
+
+### 21. Emergency card (optional)
+- **Precondition:** The map save is confirmed (operation 13), and the owner asked for the card.
+- **Permissions:** Write access to the folder the owner chose for the card.
+- **Agent and action:** Skill builds the card from the approved map as the Family Map format describes; then knowledge-agent, `ug-knowledge` `save-text` with filename-hint Emergency-Card in the folder the owner chose for the card.
+- **Expected output:** `verified=true` and the output file path.
+- **Approval:** The owner approves the card text and its folder, then the built-in approval of the save action.
+- **Failure condition:** The owner declines, or the save fails.
+- **Recovery:** Nothing is saved, and the card stays in the chat.
+- **Continue:** No further steps depend on it.
+
 ## Approval points
 
 1. Owner consent.
@@ -219,3 +241,5 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 6. Choosing Private Map or Family Continuity Map.
 7. Each optional tag on an original file.
 8. Updating the map after files changed.
+9. Creating the Family Papers album.
+10. Approving the emergency card before it is saved.

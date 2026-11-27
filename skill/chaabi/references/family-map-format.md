@@ -112,3 +112,28 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 - Photos of people are never described or stored.
 - Amounts are kept only where they help (sum assured, loan outstanding) and always carry an "as of" date.
 - Original-language text is limited to at most 2 sentences around the fact it supports.
+
+## Readiness score
+
+Shown in the setup preview, at the top of the readiness report and on the emergency card as "Readiness: N of M checks". It is counted from the map only, and recalculated against today:
+- a will is found;
+- each policy, account, deposit and investment has a nominee, one check per item;
+- each item has no Conflict, one check per item;
+- each deadline in the map has not passed, one check per deadline;
+- each item mentioned in a document or voice note was found, one check per mentioned item. An item that is Missing or Not searched does not pass.
+
+Under the score, list at most 3 fixes: the open findings whose fix would add the most checks. The score measures how complete the shared papers are, not the family's finances or anyone's choices.
+
+## Emergency card
+
+A one-page summary for the moment someone needs it, built only from the approved map:
+- Title: "If something happens to" followed by the owner's name.
+- "Map last updated:" with the map date and version, and the readiness score.
+- At most 5 urgent actions, taken in the order of the open findings, each with its item ID and deadline.
+- Key contacts from the map, such as the TPA helpline, the agent and the bank branch, each with its source. Phone numbers are shown as the map records them.
+- Where the paper originals are, each with its label.
+- Masked references only: policy, account and other reference numbers show their last 4 characters. No amounts, no health details, nothing the map itself would not hold.
+- The line: "Chaabi is an organiser, not legal or financial advice. It does not give anyone legal or financial authority."
+- At most 40 lines, so it reads on a phone.
+
+The card is saved only after the owner approves its text, in the folder the owner chooses for it. Suggest a folder that the family members who may need it can already open. A card is a snapshot of one map version.

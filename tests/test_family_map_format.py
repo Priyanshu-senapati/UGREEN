@@ -38,6 +38,16 @@ def test_card_title_format_and_voice_only_items():
     assert "Items mentioned only in a voice note get their own card" in text
 
 
+def test_readiness_score_and_emergency_card():
+    text = read(DOC)
+    assert "## Readiness score" in text and "Readiness: N of M checks" in text and "at most 3 fixes" in text
+    assert "one check per deadline" in text and "Missing or Not searched does not pass" in text
+    card = text.split("## Emergency card", 1)[1]
+    for phrase in ("If something happens to", "Map last updated:", "At most 5 urgent actions",
+                   "Masked references only", "not legal or financial advice", "At most 40 lines"):
+        assert phrase in card, phrase
+
+
 def test_fictional_institutions_only():
     text = read(DOC)
     for brand in REAL_BRANDS:

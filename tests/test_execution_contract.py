@@ -10,16 +10,16 @@ OPERATIONS = {
     10: "`ug-knowledge` `process-materials`", 11: "Skill", 12: "`ug-knowledge` `save-text`",
     13: "`ug-filesystem` `stat`", 14: "`ug-filemgr` `tag-add-file`", 15: "`ug-filesystem` `find`",
     16: "`ug-filesystem` `find`", 17: "`ug-knowledge` `process-materials`", 18: "`ug-document` `qa`",
-    19: "`ug-knowledge` `save-text`",
+    19: "`ug-knowledge` `save-text`", 20: "`ug-photo` `create-album-condition`", 21: "`ug-knowledge` `save-text`",
 }
 
 def blocks(text):
     parts = re.split(r"^### (\d+)\. ", text, flags=re.M)
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts), 2)}
 
-def test_nineteen_operations_with_eight_fields():
+def test_every_operation_has_eight_fields():
     found = blocks(read(DOC))
-    assert sorted(found) == list(range(1, 20))
+    assert sorted(found) == list(range(1, 22))
     for number, body in found.items():
         for field in FIELDS:
             assert f"**{field}:**" in body, (number, field)
@@ -39,9 +39,9 @@ def test_ground_rules_statuses_and_not_searched():
     assert "done · failed · not checked" in text
     assert "explicitly reported that nothing matched" in text
 
-def test_eight_approval_points():
+def test_ten_approval_points():
     section = read(DOC).split("## Approval points", 1)[1]
-    assert len(re.findall(r"^\d+\. ", section, flags=re.M)) == 8
+    assert len(re.findall(r"^\d+\. ", section, flags=re.M)) == 10
 
 def test_clean():
     assert checker_violations(read(DOC)) == []

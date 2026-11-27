@@ -38,8 +38,8 @@ def test_pdf_size_and_content(tmp_path):
 
 
 def test_claims_match_repo():
-    text = read(MD)
-    assert "without uploading anything" not in text
-    claimed = int(re.search(r"(\d+) automated tests", text).group(1))
+    assert "without uploading anything" not in read(MD)
+    # The Round 1 proposal is frozen as submitted, so the README carries the live test count.
+    claimed = int(re.search(r"(\d+) automated tests pass\b", read(ROOT / "README.md")).group(1))
     actual = sum(read(p).count("\ndef test_") for p in (ROOT / "tests").glob("test_*.py"))
     assert claimed == actual, (claimed, actual)
