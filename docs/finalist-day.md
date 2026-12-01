@@ -51,6 +51,15 @@ Suggested day (IST): credentials and upload from 9:30 am, then the first-hour ch
 | 8 | Emergency card | Card shows the readiness score, at most 5 urgent actions, contacts and original locations, masked references only; saved in the folder the owner chose, after approval |
 | 9 | Any family, not only ours: the judges run Chaabi on their own data | Make a folder `Plain English` with copies of life-policy.pdf, health-policy.pdf, mutual-fund-statement.pdf and home-loan-statement.pdf only, and run S1 allowing just that folder, with voice-note language "none". A map is saved with no photos, voice notes or translations, and nothing fails because they are absent |
 
+## Family viewer (optional, after scenario 8 passes)
+
+The companion container in `companion/` shows the saved map and emergency card on a phone. Set it up only once scenarios 1, 2 and 8 have passed. The Skill never depends on it.
+
+1. Upload `companion/viewer.py` and `companion/docker-compose.yml` to a NAS folder, such as `docker/chaabi-viewer`.
+2. In the Docker app, create a Compose project from that folder. Set `CHAABI_VIEWER_PASSWORD` (12 or more characters), `CHAABI_MAP_FOLDER` (the full NAS path of `Family/Chaabi`) and `CHAABI_BIND_IP` (the NAS's LAN address). If no files show, set `CHAABI_UID` and `CHAABI_GID` to a NAS user who can read the folder.
+3. Open `http://<NAS address>:8088` on a phone on the same network. Pass when the emergency card shows first, the headline appears as coloured tiles, a wrong password is refused, and nothing can be changed.
+4. If the Docker app cannot pull `python:3.13-alpine` or mount the folder, drop the viewer. Show the card in the UGOS file manager instead.
+
 ## What to type
 
 Type these lines exactly, so every run is comparable and the recording needs no retakes. If Chaabi asks something not listed, answer truthfully and note it.
@@ -111,6 +120,6 @@ Fill each [bracket] from the real run, and drop any line whose scenario did not 
 3. **1:10–1:50 · The result (Usefulness, Creativity).** Screen: the preview's headline line (hold on it for 3 seconds), the findings, the approval, then the saved map in the file manager.
    > "Here is what nobody knew. Two different nominees for the same life policy. Village land papers mentioned in a voice note, and found in no folder. A premium due in twelve days. Every line cites its source: the file and page, or the moment in the voice note. Readiness: [N] of [M] checks, with the three fixes that matter most. Ramesh approves, and the Family Map is saved on the NAS."
 4. **1:50–2:35 · The day it matters (Usefulness).** Screen: Priya's question, the plan, then the emergency card on a phone.
-   > "Now Papa is in hospital. His daughter Priya asks what to do. Chaabi answers from their own health policy, page six: the cashless-claim steps and the helpline number. Then a one-page emergency card she can open on her phone."
+   > "Now Papa is in hospital. His daughter Priya asks what to do. Chaabi answers from their own health policy, page six: the cashless-claim steps and the helpline number. Then a one-page emergency card she can open on her phone." (If the family viewer passed, show the card in it on a real phone; otherwise show it in the UGOS file manager.)
 5. **2:35–3:00 · Safety and close (Technical Execution).** Screen: the local model setting, an approval prompt, then the Family Papers album if scenario 7 passed.
    > "It runs on the NAS with the local model. Nothing is written without approval, ID numbers are masked, and original files are never edited. A smart album keeps collecting new document photos by itself. Chaabi: the key to everything Papa knew."

@@ -58,6 +58,7 @@ tests/                     pytest suite (package rules, kit checker, sample data
 tests/simulations/         Rehearsal harness, six scenarios (S1-S6) and their recorded results
 sample-family/             Generator for the synthetic Sharma family (HTML → Playwright → PDF/JPG, TTS voice notes)
 scripts/build_zip.py       Builds dist/chaabi.zip (one top folder, sorted, fixed timestamps)
+companion/                 Optional family viewer container for the NAS Docker app (not part of the Skill package)
 proposal/                  Round 1 proposal (Markdown) and its PDF builder
 media/                     Devpost gallery images and the script that renders them
 devpost/about.md           Devpost project story
@@ -122,14 +123,14 @@ The recorded results are rehearsals of earlier drafts. They use the project's fo
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0) and adds the readiness score, emergency card and Family Papers album, and reads any family's papers, not only Indian ones. 83 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0) and adds the readiness score, emergency card and Family Papers album, and reads any family's papers, not only Indian ones. 90 automated tests pass, including one that checks every action the Skill names against that catalog. An optional [family viewer](companion/README.md) runs in the NAS Docker app and shows the saved map and emergency card on a phone, read-only and behind a password.
 - **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, and mixed Hindi-English transcription. See [`docs/finalist-day.md`](docs/finalist-day.md).
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
 
 ## Disclosures
 
 - **The Skill package** contains no third-party code; it is original Markdown written for this hackathon.
-- **Development tools** used only to build and test it: uliya-skill-kit 0.7.7 (UGREEN; 0.7.3 for Round 1), Playwright (Apache-2.0), Pillow (MIT-CMU), pypdf (BSD-3-Clause), Markdown (BSD-3-Clause), pytest (MIT), edge-tts (LGPL-3.0).
+- **Development tools** used only to build and test it: uliya-skill-kit 0.7.7 (UGREEN; 0.7.3 for Round 1), Playwright (Apache-2.0), Pillow (MIT-CMU), pypdf (BSD-3-Clause), Markdown (BSD-3-Clause), pytest (MIT), edge-tts (LGPL-3.0). The optional companion viewer runs on the official `python:3.13-alpine` Docker image (Python Software Foundation License) and uses only the Python standard library.
 - **AI tools:** Claude Code (Anthropic) was used for research, drafting, tests and synthetic data.
 - **Data:** every person, institution and number in the sample family is invented.
 - **Full list:** [`skill/chaabi/references/disclosures.md`](skill/chaabi/references/disclosures.md).

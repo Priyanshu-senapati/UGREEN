@@ -1,0 +1,22 @@
+# Chaabi family viewer: an optional companion container for the UGREEN NAS Docker app.
+# It shows the Family Map and emergency card that Chaabi saved, read-only, on the home network.
+services:
+  chaabi-viewer:
+    image: python:3.13-alpine
+    command: ["python", "/app/viewer.py"]
+    environment:
+      CHAABI_VIEWER_PASSWORD: ${CHAABI_VIEWER_PASSWORD:?Set a viewer password of at least 12 characters}
+      CHAABI_MAP_DIR: /maps
+    volumes:
+      - ./viewer.py:/app/viewer.py:ro
+      - ${CHAABI_MAP_FOLDER:?Set the NAS folder where Chaabi saves the map}:/maps:ro
+    ports:
+      # Published on the NAS's LAN address only, never on every interface.
+      - "${CHAABI_BIND_IP:?Set the NAS LAN address, for example 192.168.1.20}:8088:8088"
+    user: "${CHAABI_UID:-65534}:${CHAABI_GID:-65534}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
