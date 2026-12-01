@@ -4,7 +4,7 @@ SKILL = SKILL_DIR / "SKILL.md"
 HEADINGS = ["# Goal", "# Required input", "# Generation-time capability evidence", "# Workflow", "# Completion and failure"]
 EVIDENCE = ["- `ug-filesystem` → `file-agent`", "- `ug-filemgr` → `file-agent`", "- `ug-photo` → `photo-agent`",
             "- `ug-document` → `document-agent`", "- `ug-knowledge` → `knowledge-agent`"]
-REFS = ["family-map-format", "privacy-and-consent", "execution-contract", "situations", "disclosures"]
+REFS = ["family-map-format", "privacy-and-consent", "execution-contract", "situations", "disclosures", "setup-and-usage"]
 AGENTS = {"file-agent", "photo-agent", "document-agent", "knowledge-agent"}
 DELEGATE = re.compile(r"`delegate --target (\S+) --instruction '([^']*)'`")
 
@@ -43,7 +43,8 @@ def test_consent_before_first_delegate_and_not_sure_rule():
 def test_review_focus_rules():
     text = read(SKILL)
     # catalog 2.2.0: language is required, one of zh/en/de/ja/other/unspecified (no hi)
-    assert "en if the owner said English, other if the owner said Hindi, and unspecified for mixed" in text
+    assert ("en for English, zh for Chinese, de for German, ja for Japanese, other for Hindi or any other single "
+            "language, and unspecified for mixed") in text
     assert "language to hi" not in text and "Do not save the transcript" in text
     assert "filename-hint Family-Map" in text and "never overwrite" in text
     # process-materials only extracts; Missing needs a full read, and images are never sent to it
@@ -54,7 +55,7 @@ def test_review_focus_rules():
 
 def test_transcribe_before_translate():
     text = read(SKILL)
-    assert text.index("**Transcribe voice notes.**") < text.index("**Translate Hindi sentences.**")
+    assert text.index("**Transcribe voice notes.**") < text.index("**Translate non-English sentences.**")
     # catalog 2.2.0: translate --content writes the given text as a pre-translated copy
     calls = [i for _, i in DELEGATE.findall(text) if "ug-document translate" in i]
     assert calls and all("in the query" in i and "no file or content option" in i for i in calls)
@@ -65,6 +66,13 @@ def test_readiness_change_types_and_freshness_header():
     for change in ("new file", "file modified", "fact changed", "conflict resolved", "new conflict"):
         assert change in text, change
     assert text.count("Map last updated") >= 2 and "Gaps to fill now" in text
+
+def test_preview_and_report_open_with_the_headline():
+    text = read(SKILL)
+    preview = text.split("11. **Preview and approval.**", 1)[1].split("\n12. ", 1)[0]
+    report = text.split("4. **Report.**", 1)[1].split("\n5. ", 1)[0]
+    assert "Open the preview with the headline line" in preview
+    assert "headline line" in report
 
 def test_three_conversations_three_situations_and_scope():
     text = read(SKILL)
@@ -143,8 +151,33 @@ def test_fixed_output_names_and_full_read():
 
 def test_expected_items_gap_check():
     text = read(SKILL)
-    assert "a will, and a nominee on each policy, account, deposit and investment" in text
+    assert "a will or trust, and a nominee or beneficiary on each policy, account, deposit and investment" in text
+    assert "a joint holder or a payable-on-death beneficiary also counts" in text
+    # no voice notes or no photos are not failures for a family that has none
+    assert "or the owner said there are none, leave this step out and report nothing as failed" in text
+    assert "report that there were no photos, not that they were not searched" in text
     assert "No will found in the folders you shared" in read(REFS_DIR / "family-map-format.md")
+
+
+def test_works_for_any_family_not_only_india():
+    # judges run the Skill on their own evaluation data, likely English and US-style papers
+    text = read(SKILL)
+    search = _delegate_for("search-picture")
+    for term in ("insurance", "beneficiary", "statement", "mortgage", "pension", "passport", "license"):
+        assert search and all(term in i for i in search), term
+    assert "only matching terms are Aadhaar, passport, license or identity" in text
+    for action in ("ug-document extract", "vision-vlm"):
+        assert all("nominee or beneficiary" in i for i in _delegate_for(action)), action
+    assert "Hindi, English, or mixed" not in text
+
+
+def test_package_guide_explains_setup_and_usage():
+    # the kit checker allows only SKILL.md and references/ at the Skill root, so the guide lives in references/
+    readme = read(REFS_DIR / "setup-and-usage.md")
+    for phrase in ("## Before you start", "## Try it", "Set up Chaabi", "Check our readiness", "What if",
+                   "local model", "photo library", "Family-Map", "not legal or financial advice"):
+        assert phrase in readme, phrase
+    assert not checker_violations(readme)
 
 
 def test_optional_album_and_emergency_card():
@@ -156,7 +189,8 @@ def test_optional_album_and_emergency_card():
     for instruction in albums:
         # identity and account-number-heavy terms would pull ID cards and passbooks into the album
         terms = instruction.split("ocr-contains", 1)[1].split("so that", 1)[0]
-        assert not re.search(r"aadhaar|identity|receipt|passbook|खाता", terms, re.I), terms
+        assert not re.search(r"aadhaar|identity|passport|license|receipt|passbook|खाता", terms, re.I), terms
+        assert "beneficiary" in terms
     assert "no album was created" in text and "remove any photo" in text
     cards = [i for i in _delegate_for("save-text") if "Emergency-Card" in i]
     assert cards and all("approved emergency card text" in i and "folder the owner chose for the card" in i

@@ -32,6 +32,8 @@ Family-vault apps ask someone to type everything in. Chaabi is **zero-form**: it
   - missing wills and missing nominees.
 - **Readiness score:** "Readiness: N of M checks", counted from the map, with the 3 fixes that would raise it most.
 - **Emergency card:** an optional one-page "If something happens" summary of urgent actions, contacts and where the originals are, saved next to the map after the owner approves it.
+- **Any family's papers:** a beneficiary or a nominee, a 401(k) or a PPF, a mortgage or a home loan. Voice notes can be in English, Chinese, German, Japanese, Hindi or a mix, and non-English sentences keep their original next to a translation.
+- **Setting it up:** the [setup and usage guide](skill/chaabi/references/setup-and-usage.md) ships inside the Skill package. It covers how to arrange the folders, what to say, and what each label means.
 - **Family Papers album:** an optional photo album that keeps collecting new document photos by their text. Identity terms are not searched for, and the owner reviews the album once.
 
 <p align="center"><img src="media/04-family-map.png" alt="Family Map from a rehearsal with the synthetic Sharma family" width="720"></p>
@@ -120,7 +122,7 @@ The recorded results are rehearsals of earlier drafts. They use the project's fo
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0) and adds the readiness score, emergency card and Family Papers album. 78 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0) and adds the readiness score, emergency card and Family Papers album, and reads any family's papers, not only Indian ones. 83 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, and mixed Hindi-English transcription. See [`docs/finalist-day.md`](docs/finalist-day.md).
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
 

@@ -15,13 +15,13 @@ The parent Skill never runs NAS actions itself. It delegates each operation to t
 
 ## Conversation 1: Set up Chaabi
 
-Operation numbers identify operations, not their order. `SKILL.md` sets the order. For example, voice notes are transcribed (operation 8) before their Hindi sentences are translated (operation 7).
+Operation numbers identify operations, not their order. `SKILL.md` sets the order. For example, voice notes are transcribed (operation 8) before their non-English sentences are translated (operation 7).
 
 ### 1. Consent and privacy
 - **Precondition:** The owner is present.
 - **Permissions:** None yet. Nothing has been read.
 - **Agent and action:** Skill (no delegation). Runs the consent script in `privacy-and-consent.md`.
-- **Expected output:** Owner name, consent, model setting, allowed folders, voice-note language.
+- **Expected output:** Owner name, consent, model setting, allowed folders, voice-note language or none.
 - **Approval:** The owner's explicit yes, plus a separate explicit yes for a cloud model or a "not sure" answer.
 - **Failure condition:** No consent, or no explicit yes for a cloud model.
 - **Recovery:** Explain why Chaabi cannot continue. Nothing is read.
@@ -50,7 +50,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 4. Find document photos
 - **Precondition:** At least one accessible allowed folder. Scans and phone photos of documents can sit in any of them.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, passbook, nominee, deed, receipt, Aadhaar, identity, बीमा, खाता, पेंशन), limited to the allowed folders.
+- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन), limited to the allowed folders.
 - **Expected output:** List of candidate photos whose indexed text matches.
 - **Approval:** None.
 - **Failure condition:** The action is unsupported or fails.
@@ -61,7 +61,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Precondition:** The source list from operation 3.
 - **Permissions:** Read access to the listed files.
 - **Agent and action:** document-agent, `ug-document` `extract` (schema mixed or contract), in batches of at most 60 files.
-- **Expected output:** Per file: item type, institution, reference (last 4 characters only), holder, nominee, dates, amounts with an as-of date, contacts, page; and for Hindi lines, the original sentence.
+- **Expected output:** Per file: item type, institution, reference (last 4 characters only), holder, nominee or beneficiary, dates, amounts with an as-of date, contacts, page; and for lines not in English, the original sentence.
 - **Approval:** None.
 - **Failure condition:** A file cannot be read, or a batch fails.
 - **Recovery:** Label the file **Unreadable** and list it. Keep the facts from files that were read.
@@ -77,8 +77,8 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Recovery:** Label the photo **Unreadable**.
 - **Continue:** Yes, with **Partial** results.
 
-### 7. Translate Hindi sentences
-- **Precondition:** An original Hindi sentence (at most 2 sentences) supporting a fact.
+### 7. Translate non-English sentences
+- **Precondition:** An original sentence not in English (at most 2 sentences) supporting a fact.
 - **Permissions:** None beyond the sentence itself.
 - **Agent and action:** document-agent, `ug-document` `translate` with the sentence in the query and target language en, with no file and no content option. The content option writes the given text as a pre-translated copy, so it is never used.
 - **Expected output:** An English translation, labelled as a translation. No copy file is written to the NAS.
@@ -90,7 +90,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 8. Transcribe voice notes
 - **Precondition:** Audio files from operation 3.
 - **Permissions:** Read access to those audio files.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `audio-transcription`, with timestamps. The language is required: en for English, other for Hindi, unspecified for mixed or unknown. The transcript is not saved to the NAS.
+- **Agent and action:** knowledge-agent, `ug-knowledge` `audio-transcription`, with timestamps. The language is required: en for English, zh for Chinese, de for German, ja for Japanese, other for Hindi or any other single language, unspecified for mixed or unknown. The transcript is not saved to the NAS.
 - **Expected output:** A transcript with timestamped segments for each file.
 - **Approval:** The NAS may ask for approval. If it does, ask the owner.
 - **Failure condition:** Transcription fails.
@@ -120,7 +120,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 11. Preview and approval
 - **Precondition:** Operations 2 to 10 have finished, whatever their outcome.
 - **Permissions:** None.
-- **Agent and action:** Skill (no delegation). Shows the summary counts and the open findings, and asks for the destination (Private Map or Family Continuity Map).
+- **Agent and action:** Skill (no delegation). Opens the preview with the headline line, then shows up to 3 fixes and the open findings, and asks for the destination (Private Map or Family Continuity Map).
 - **Expected output:** The owner's decision and the destination.
 - **Approval:** The owner's explicit yes to save, and the choice of destination.
 - **Failure condition:** The owner declines.
@@ -214,7 +214,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 20. Family Papers album (optional)
 - **Precondition:** The map is saved, photo search worked in operation 4, and the owner asked for the album.
 - **Permissions:** Album creation in the photo library of the owner; read access to the allowed folders.
-- **Agent and action:** photo-agent, `ug-photo` `create-album-condition` with `ocr-contains` for a short list of document terms (policy, premium, nominee, deed, बीमा, पेंशन), no identity terms, file type image, limited to the allowed folders, so new document photos join it by themselves.
+- **Agent and action:** photo-agent, `ug-photo` `create-album-condition` with `ocr-contains` for a short list of document terms (policy, premium, insurance, beneficiary, nominee, deed, mortgage, pension, बीमा, पेंशन), no identity terms, file type image, limited to the allowed folders, so new document photos join it by themselves.
 - **Expected output:** The album ID and the conditions it was created with. The owner is told that a photo with a listed word on it can still join, so the owner reviews the album once.
 - **Approval:** The owner says yes to the album, and the NAS asks for its own approval of the media-library write.
 - **Failure condition:** The action is unsupported, fails, or is declined.

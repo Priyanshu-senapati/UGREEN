@@ -36,6 +36,14 @@ UGREEN AI NAS, UGOS, Uliya, Uliya Skill Kit, Markdown, Python, pytest, Playwrigh
 
 **Demo video URL:** leave empty for Round 1. Finalists record the demo on the real NAS (see `docs/finalist-day.md`).
 
+## Finals update (after the NAS test day)
+
+- **Project story:** paste the updated `devpost/about.md`, with the real results from the test day added under "What's next".
+- **Demo video:** upload the video recorded on the NAS and add its URL.
+- **Skill package:** rebuild `dist/chaabi.zip` from the final Skill and upload it.
+- **Repository link:** https://github.com/Priyanshu-senapati/UGREEN (public).
+- Follow the finalist email wherever its fields differ from this list.
+
 ## 3. Submission questions (Round 1 requirements)
 
 | Item | Answer / file |

@@ -8,8 +8,9 @@ def test_zip_layout_and_limits(tmp_path):
     z = build_zip(SKILL_DIR, tmp_path / "chaabi.zip")
     infos = zipfile.ZipFile(z).infolist()
     names = sorted(i.filename for i in infos)
-    assert names[0] == "chaabi/SKILL.md" and all(n.startswith("chaabi/") for n in names)
-    assert len(names) == 6 and all(i.file_size <= 1_048_576 for i in infos)
+    assert {"chaabi/SKILL.md", "chaabi/references/setup-and-usage.md"} <= set(names)
+    assert all(n.startswith("chaabi/") for n in names)
+    assert len(names) == 7 and all(i.file_size <= 1_048_576 for i in infos)
     assert z.stat().st_size <= 10 * 1_048_576
 
 def test_extracted_zip_passes_kit_checker(tmp_path):

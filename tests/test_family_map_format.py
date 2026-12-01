@@ -48,6 +48,23 @@ def test_readiness_score_and_emergency_card():
         assert phrase in card, phrase
 
 
+def test_headline_line():
+    text = read(DOC)
+    head = text.split("## Headline", 1)[1].split("\n## ", 1)[0]
+    assert ("`Found <items> items in <files> files · Conflict <c> · Expiring <e> · Missing <m> · Unverified <u> · "
+            "Readiness: <passed> of <checks> checks · <photos> photos left unopened`") in head
+    assert "open findings of that type, not the facts" in head and "shown as 0" in head
+    assert "photos not searched" in head and "rebuilds it from the map and today's date" in head
+    assert "headline" in text.split("## 1. Header", 1)[1].split("\n## ", 1)[0]
+
+
+def test_map_format_works_for_any_family():
+    text = read(DOC)
+    assert "| Nominee or beneficiary |" in text and "401(k)" in text and "safe deposit box" in text
+    assert "Social Security" in text and "a nominee or beneficiary, one check per item" in text
+    assert "non-English source" in text and "Hindi source" not in text
+
+
 def test_fictional_institutions_only():
     text = read(DOC)
     for brand in REAL_BRANDS:

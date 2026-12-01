@@ -2,7 +2,7 @@
 
 In most families, one person knows where everything is: the insurance policies and who the nominee is, the fixed deposits, the property deed in the bank locker, the pension order, which agent to call. When that person is in hospital, losing their memory, or gone, the family usually still has the papers. What they lose is the context that makes the papers useful.
 
-The cost is real. More than ₹72,000 crore sits unclaimed in the RBI's Depositor Education and Awareness Fund (Rajya Sabha reply, January 2026). Government recovery portals exist, but they only help if you already know what to search for.
+The cost is real. In India, where I built Chaabi, more than ₹72,000 crore (roughly US$8 billion) sits unclaimed in the RBI's Depositor Education and Awareness Fund (Rajya Sabha reply, January 2026). Government recovery portals exist, but they only help if you already know what to search for.
 
 Family-vault apps try to solve this by asking someone to type everything in. That is exactly the person who never gets round to it. So I wanted something that needs **zero forms**: it should read what the family already keeps on its NAS and build the picture from that.
 
@@ -16,18 +16,25 @@ Family-vault apps try to solve this by asking someone to type everything in. Tha
 
 Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing** and linked to its source file and page, or to the voice-note timestamp.
 
+New for the finals:
+- **A headline and a readiness score.** Every preview, map and report opens with one line in a fixed format: "Found [items] items in [files] files · Conflict [n] · Expiring [n] · Missing [n] · Unverified [n] · Readiness: [passed] of [checks] checks · [photos] photos left unopened". Below it are the 3 fixes that would raise the score most.
+- **An emergency card.** A one-page "If something happens to Ramesh" summary of urgent actions, contacts and where the originals are, short enough to read on a phone. It is saved only after the owner approves it.
+- **A Family Papers album.** A smart photo album that keeps collecting new document photos by their text. It never searches for identity terms, and the owner reviews it once.
+- **Any family's papers.** Built in India, it now reads US-style papers too: beneficiaries as well as nominees, a 401(k) or an IRA, a mortgage, a safe deposit box. Voice notes can be in English, Chinese, German, Japanese, Hindi or a mix. A setup and usage guide ships inside the Skill package.
+
 ## How I built it
 
-- **Started from UGREEN's Skill Developer Package** (uliya-skill-kit 0.7.3). I read its capability catalog (78 actions across 9 command groups) and the source of its static checker, so the Skill uses only real actions and follows the checker's exact rules.
+- **Started from UGREEN's Skill Developer Package** (uliya-skill-kit 0.7.3 in Round 1, 0.7.7 for the finals). I read its capability catalog and the source of its static checker, so the Skill uses only real actions and follows the checker's exact rules.
+- **Moved to kit 0.7.7 for the finals.** I compared the two catalogs action by action. `collect-evidence` was gone, transcription now needs a language, and translation takes its text in the query. I rewrote those steps test-first and added a test that checks every action the Skill names against the 84-action catalog, because the official checker does not.
 - **Designed privacy first.** I mapped every rule to a clause of UGREEN's Skill Content Safety Guidelines:
   - the owner's consent comes before anything is read;
   - a cloud model (or a "not sure") needs a separate explicit yes;
   - only the folders the owner names are read;
   - nothing is copied that should not be (passwords, PINs, OTPs);
   - originals are read-only, and every map is a new version.
-- **Wrote the Skill as pure Markdown:** `SKILL.md` plus five references, including a 19-operation execution contract that fixes preconditions, approvals and recovery for every step. The Skill delegates to UGREEN's file-, photo-, document- and knowledge-agents.
+- **Wrote the Skill as pure Markdown:** `SKILL.md` plus five references, including a 21-operation execution contract that fixes preconditions, approvals and recovery for every step. The Skill delegates to UGREEN's file-, photo-, document- and knowledge-agents.
 - **Built a synthetic test family, the Sharmas.** A Python generator renders realistic documents with Playwright: policies, a Hindi pension order, "phone photos" of premium notices, a passwords file, an ID card, 30 decoy photos and two voice notes. Every institution is fictional and every page is watermarked SAMPLE.
-- **Rehearsed without a NAS.** Round 1 has no hardware, so I built a rehearsal harness. A fresh AI agent plays the Uliya runtime, follows the Skill literally, and gets scripted responses from the NAS agents. Deterministic pytest checks then verify the output: no full ID numbers, no passwords, the right findings, and consent before any file is read. There are six scenarios and 76 automated tests.
+- **Rehearsed without a NAS.** Round 1 has no hardware, so I built a rehearsal harness. A fresh AI agent plays the Uliya runtime, follows the Skill literally, and gets scripted responses from the NAS agents. Deterministic pytest checks then verify the output: no full ID numbers, no passwords, the right findings, and consent before any file is read. There are six scenarios, and the suite now has 83 automated tests.
 - **Finished with an independent review.** A separate reviewer checked the whole build, and I fixed every important finding test-first.
 
 ## Challenges I ran into
@@ -44,6 +51,7 @@ Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing**
 
 ## Accomplishments that I'm proud of
 
+- Chaabi was selected as one of the **top 30 finalists**.
 - The package passes UGREEN's official checker with **0 errors and 0 warnings**.
 - The best moment in the rehearsals: the owner says in a voice note that the village land papers are with his brother-in-law. Chaabi searches every shared folder, finds nothing, and flags it, before anyone needs those papers.
 
@@ -54,6 +62,6 @@ Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing**
 
 ## What's next for Chaabi
 
-- Test on a real UGREEN AI NAS iDX6011 Pro during the finals: photo text search, scan extraction, translation approval and mixed Hindi-English transcription.
+- Run all eight scenarios on a real UGREEN AI NAS during the finals, and report plainly what held up and what did not: photo text search, scan extraction, translation approval, mixed Hindi-English transcription and save naming.
 - Re-process only the files that changed, and track photo modification dates.
 - Add more Indian languages, starting with Kannada and Tamil.

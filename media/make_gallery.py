@@ -193,7 +193,7 @@ def samples_html() -> str | None:
     <div>• a Hindi pension order</div><div>• a mutual fund with no nominee</div>
     <div>• a passwords file that must not be copied</div><div>• an ID card that must never be opened</div>
     <div>• land papers mentioned only in a voice note</div>
-    <div style="margin-top:22px;color:#5b6475">Six rehearsals and 76 automated tests check what the Skill does with them.</div>
+    <div style="margin-top:22px;color:#5b6475">Six rehearsals and an automated test suite check what the Skill does with them.</div>
   </div>
 </div>""", note="Synthetic data only")
 

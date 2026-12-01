@@ -13,6 +13,7 @@ The Family Map is one Markdown file per version. It is the only memory Chaabi ke
 - Owner name.
 - `Map last updated:` date and time, and `Version:` number (1 for the first map, then 2, 3, …).
 - Previous version file name, or "none".
+- The headline line, as defined under Headline below.
 - This line, verbatim: "Chaabi is an organiser, not legal or financial advice. It does not give anyone legal or financial authority."
 
 ## 2. Setup record
@@ -21,13 +22,13 @@ The Family Map is one Markdown file per version. It is the only memory Chaabi ke
 - Allowed folders, listed by name.
 - Model setting as the owner stated it: *local*, or *cloud, explicitly approved*.
 - Destination type: Private Map or Family Continuity Map.
-- Voice-note languages: Hindi, English, or mixed.
+- Voice-note languages, as the owner stated them, or none.
 
 ## 3. At a glance
 
 One table row per item:
 
-| ID | Type | Institution | Reference | Holder | Nominee | Key date | Paper original | Status |
+| ID | Type | Institution | Reference | Holder | Nominee or beneficiary | Key date | Paper original | Status |
 |---|---|---|---|---|---|---|---|---|
 
 - **Reference** shows only the last 4 characters (`XXXX-4821`).
@@ -35,7 +36,7 @@ One table row per item:
 - **Paper original** is where the physical document is kept, only if a source says so. Otherwise write "—" and raise no finding: not knowing where a paper is kept is normal, not a gap.
 - **Status** is the item's most serious label or finding.
 
-Items covered: life insurance, health insurance, bank accounts, fixed deposits, property (deeds, land records), investments (mutual funds, demat, PPF, EPF, NPS), pension, loans, bank locker, will, vehicle. Identity documents are recorded by **location only**.
+Items covered: life insurance, health insurance, bank accounts, fixed deposits, property (deeds, land records), investments (mutual funds, demat, PPF, EPF, NPS, 401(k), IRA, brokerage), pension, loans and mortgages, bank locker or safe deposit box, will or trust, vehicle. Identity documents are recorded by **location only**.
 
 ## 4. Item cards
 
@@ -49,7 +50,7 @@ Items mentioned only in a voice note get their own card, with status **Missing**
 
 A **Missing** or **Not searched** fact line cites the source that mentions the item, then the search outcome. For example: "- Village land papers: with Suresh · Missing · S8 00:31–00:40; searched 2026-11-10, empty list".
 
-For a fact read from a Hindi source, the card keeps the original sentence (at most 2 sentences around the fact) and a translation labelled "Translation:". The original is never replaced.
+For a fact read from a non-English source, the card keeps the original sentence (at most 2 sentences around the fact) and a translation labelled "Translation:". The original is never replaced.
 
 Example (synthetic family, fictional institutions):
 
@@ -66,7 +67,7 @@ Example (synthetic family, fictional institutions):
 ## 5. People and contacts
 
 - Owner, family members and their roles (spouse, daughter, son, brother-in-law).
-- Useful contacts (insurance agent, bank branch, lawyer, TPA helpline), included only when they appear in the shared files. Each contact cites its source.
+- Useful contacts (insurance agent, bank branch, lawyer, claims or TPA helpline), included only when they appear in the shared files. Each contact cites its source.
 
 ## 6. Open findings
 
@@ -96,7 +97,7 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 ## Finding types
 
 - **Review**: different items differ in a way worth checking, for example a bank nominee who differs from an insurance nominee on a different product.
-- **Gap**: an expected detail is absent, for example no nominee on a mutual fund statement. Expected on every map: a will, and a nominee for each policy, account, deposit and investment. Wording is always "not found in the folders you shared", never "you have none"; for example "No will found in the folders you shared. If one exists, add it."
+- **Gap**: an expected detail is absent, for example no nominee on a mutual fund statement. Expected on every map: a will or trust, and a nominee or beneficiary for each policy, account, deposit and investment; for a bank account or deposit, a joint holder or a payable-on-death beneficiary also counts. Wording is always "not found in the folders you shared", never "you have none"; for example "No will found in the folders you shared. If one exists, add it."
 - **Expiring**: a deadline within 30 days of today, or one that has passed: a premium or renewal due date, a maturity, a policy end date, or a submission such as a pension life certificate. Routine recurring payments such as monthly EMIs and bills are recorded as facts, never as Expiring. The raw date is always shown next to this label.
 - **Not searched**: the search for a mentioned item failed, so nothing is known. It is never shown as Missing.
 - **Not cross-checked**: comparing documents about the same item failed, so no agreement is claimed.
@@ -106,18 +107,29 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 
 ## Privacy rules inside the map
 
-- Policy, account, folio, loan, PAN and Aadhaar numbers show only the last 4 characters, for example `XXXX-4821`. The full number stays in the original document, which the map points to.
+- Policy, account, folio, loan, PAN, Aadhaar, Social Security, passport and driver's license numbers show only the last 4 characters, for example `XXXX-4821`. The full number stays in the original document, which the map points to.
 - Never copied into the map: passwords, PINs, OTPs, CVVs, full card numbers, net-banking IDs. If a file appears to contain any of these, list a **Review** finding: "S7 appears to contain passwords; not copied. Consider storing them securely."
 - Health: no diagnoses or medical details. Only health-insurance details and the location of medical records are kept.
 - Photos of people are never described or stored.
 - Amounts are kept only where they help (sum assured, loan outstanding) and always carry an "as of" date.
 - Original-language text is limited to at most 2 sentences around the fact it supports.
 
+## Headline
+
+One line that opens the setup preview, the saved map header and the readiness report, so the family sees the state of things at a glance:
+
+`Found <items> items in <files> files · Conflict <c> · Expiring <e> · Missing <m> · Unverified <u> · Readiness: <passed> of <checks> checks · <photos> photos left unopened`
+
+- Items are the item cards. Files are the sources in section 7 that were read; an identity image recorded by location only is not counted as a file.
+- Conflict, Expiring, Missing and Unverified each count the open findings of that type, not the facts that carry that label. A count of zero is shown as 0, never left out.
+- Photos left unopened are the skipped photos without matching text, plus identity images recorded by location only. If the photo search failed or did not run, write "photos not searched" in place of that last part. If the owner shared no photos, write 0.
+- A saved map keeps the line as it was on the day it was saved. A readiness report rebuilds it from the map and today's date, so its Expiring count and readiness score match the findings listed below it.
+
 ## Readiness score
 
 Shown in the setup preview, at the top of the readiness report and on the emergency card as "Readiness: N of M checks". It is counted from the map only, and recalculated against today:
-- a will is found;
-- each policy, account, deposit and investment has a nominee, one check per item;
+- a will or trust is found;
+- each policy, account, deposit and investment has a nominee or beneficiary, one check per item; for a bank account or deposit, a joint holder or a payable-on-death beneficiary also passes;
 - each item has no Conflict, one check per item;
 - each deadline in the map has not passed, one check per deadline;
 - each item mentioned in a document or voice note was found, one check per mentioned item. An item that is Missing or Not searched does not pass.
@@ -130,7 +142,7 @@ A one-page summary for the moment someone needs it, built only from the approved
 - Title: "If something happens to" followed by the owner's name.
 - "Map last updated:" with the map date and version, and the readiness score.
 - At most 5 urgent actions, taken in the order of the open findings, each with its item ID and deadline.
-- Key contacts from the map, such as the TPA helpline, the agent and the bank branch, each with its source. Phone numbers are shown as the map records them.
+- Key contacts from the map, such as the claims or TPA helpline, the agent and the bank branch, each with its source. Phone numbers are shown as the map records them.
 - Where the paper originals are, each with its label.
 - Masked references only: policy, account and other reference numbers show their last 4 characters. No amounts, no health details, nothing the map itself would not hold.
 - The line: "Chaabi is an organiser, not legal or financial advice. It does not give anyone legal or financial authority."

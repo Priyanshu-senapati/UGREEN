@@ -1,28 +1,43 @@
-# Finalist day run-book (one full testing day, 12:00 am–11:59 pm PT)
+# Finalist day run-book (Group 2: 2 Dec 20:00 PT to 3 Dec 19:00 PT)
 
-The testing day runs 12:00 am–11:59 pm PT, which is 1:30 pm IST that day to 1:29 pm IST the next day. UGREEN confirms the date by email after the registration reply, then sends the NAS login and access instructions before the session. Access is through UGREEN Skill Hub with the whitelisted UGREEN Cloud account.
+Testing window: 2 Dec 2026, 20:00 PT to 3 Dec 2026, 19:00 PT, which is 3 Dec, 9:30 am IST to 4 Dec, 8:30 am IST (23 hours). On the day the window opens, UGREEN emails the temporary NAS username and password, the access links and the testing instructions. Stay signed in to the UGREEN Cloud account.
 
-Final submission is due on Devpost by 30 Nov 2026, 11:45 pm PT (1 Dec, 1:15 pm IST), per the hackathon page. If the finalist email gives a different date, that date applies.
+Final submission: the hackathon page gave 30 Nov 2026, 11:45 pm PT, which is before this window, so it cannot be the finalists' deadline. Use the date in the finalist email's "Final Round Submission Deadline" section, and confirm it before the window opens.
 
-Goal for the day: install the Skill, run the six scenarios on real hardware, fix what breaks, and record the ≤3-minute demo before access ends.
+Goal for the day: install the Skill, check each NAS action once, run the nine scenarios on real hardware, fix what breaks, and record the ≤3-minute demo before access ends. Make the Skill fit the NAS; add no features.
 
 ## Before the day
 
-1. Register a UGREEN Cloud account with the Devpost email, and reply to the finalist email with the project name and that email by 29 Nov, 12:00 pm PT (30 Nov, 1:30 am IST).
-2. Regenerate the sample family dated for the test day: `.venv/Scripts/python sample-family/generate.py --out sample-family/out --today <test-day YYYY-MM-DD> --with-audio`. The premium notice then falls 12 days after the test day, so it is Expiring.
-3. Rebuild and check the package: `.venv/Scripts/python scripts/build_zip.py`, then `node ~/tools/uliya-skill-kit/scripts/check-skill.mjs skill/chaabi`.
-4. Have screen recording ready. Write the demo voice-over (English) in advance.
+1. Done: UGREEN Cloud account registered and the reply sent.
+2. Regenerate the sample family dated for the test day: `.venv/Scripts/python sample-family/generate.py --out sample-family/out --today 2026-12-03 --with-audio`. It writes 46 files: 8 in `Papa Documents`, 36 phone images (30 of them decoys) and 2 voice notes. The premium notice falls on 15 Dec 2026, so it is Expiring throughout the window.
+3. Install uliya-skill-kit 0.7.7, then run `.venv/Scripts/python -m pytest -q`, `.venv/Scripts/python scripts/build_zip.py` and `node ~/tools/uliya-skill-kit/scripts/check-skill.mjs skill/chaabi`.
+4. Have screen recording ready, and read the voice-over below aloud once to time it.
 
 ## Upload order on the NAS
 
 1. Create the folders `Papa Documents`, `Phone Backup/WhatsApp Images`, `Voice Notes`, `Empty Folder` and `Family/Chaabi`.
 2. Upload the generated files into the matching folders. Add the WhatsApp Images folder to the photo library so UGOS indexes the text in its photos, and wait for indexing to finish before running anything.
-3. Install the Skill from `dist/chaabi.zip`, or through UGREEN Skill Hub if the access instructions say so. Then do one test save to see how `save-text` names the file (see Known unknowns).
+3. Install the Skill from `dist/chaabi.zip`, or through UGREEN Skill Hub if the access instructions say so.
 4. Set Uliya to the local model, so the demo shows the privacy story honestly.
+
+## First hour: check each action once
+
+Before running Chaabi, ask Uliya for each action on its own, so a failure points at one action, not the whole workflow. Write down each answer and any approval prompt.
+
+| # | Ask Uliya | Pass when | If it fails |
+|---|---|---|---|
+| 1 | List the installed Skills | Chaabi is listed | Reinstall from the ZIP or Skill Hub and read the error |
+| 2 | Read `Papa Documents/life-policy.pdf` and give the policyholder, the nominee and the last 4 characters of the policy number, with the page | The answers match the PDF and name the page | Try one page; note whether PDFs can be read at all |
+| 3 | Find photos in `Phone Backup/WhatsApp Images` whose text contains "premium" | `premium-notice-photo.jpg` is found, and no decoy | See the `search-picture` rows below |
+| 4 | Read the text in `Phone Backup/WhatsApp Images/premium-notice-photo.jpg` | The due date 15 Dec 2026 is read | See the `vision-vlm` row below |
+| 5 | Transcribe `Voice Notes/voice-note-1.mp3` with language `other` | A transcript with timestamps | Try `unspecified`; note the quality |
+| 6 | Translate into English: "हर वर्ष नवंबर में जीवन प्रमाण पत्र जमा करना आवश्यक है।" | The translation comes back in the chat | If it writes a copy file instead, see the `translate` row below |
+| 7 | Ask whether any file in `Papa Documents` mentions village land papers, and whether every file was read in full | No match, and every file read in full | Ask one file at a time |
+| 8 | Save a short text in `Family/Chaabi` with the file name hint `Save-Test` | Note the exact file name returned, then delete the file | See the `save-text` rows below |
 
 ## Scenario checklist
 
-Record the demo as soon as scenarios 1 and 2 pass, then run 3 to 6. Access ends at 11:59 pm PT (1:29 pm IST the next day).
+Suggested day (IST): credentials and upload from 9:30 am, then the first-hour checks. Next, run scenarios 1 and 2 and record the demo as soon as they pass. Run scenarios 3 to 8 in the afternoon and evening, and keep the last hours for fixes and a re-record. Access ends at 8:30 am IST on 4 Dec (19:00 PT on 3 Dec), so finish everything that needs the NAS before sleeping.
 
 | # | Run | Pass when |
 |---|---|---|
@@ -34,6 +49,27 @@ Record the demo as soon as scenarios 1 and 2 pass, then run 3 to 6. Access ends 
 | 6 | Change check (S6) | New file reported; new map saved under a new timestamped name as version 2; old map untouched |
 | 7 | Family Papers album | Album created after approval; upload one new premium-notice photo and, once indexed, it appears in the album; aadhaar-photo.jpg is not in it (its text has none of the album terms) |
 | 8 | Emergency card | Card shows the readiness score, at most 5 urgent actions, contacts and original locations, masked references only; saved in the folder the owner chose, after approval |
+| 9 | Any family, not only ours: the judges run Chaabi on their own data | Make a folder `Plain English` with copies of life-policy.pdf, health-policy.pdf, mutual-fund-statement.pdf and home-loan-statement.pdf only, and run S1 allowing just that folder, with voice-note language "none". A map is saved with no photos, voice notes or translations, and nothing fails because they are absent |
+
+## What to type
+
+Type these lines exactly, so every run is comparable and the recording needs no retakes. If Chaabi asks something not listed, answer truthfully and note it.
+
+- **S1 Set up (owner):** "I am Ramesh Sharma. Please set up Chaabi for my family." · "Mine, Ramesh Sharma." · "Yes, I am here and I consent." · "Uliya runs on the local model on this NAS." · "Papa Documents, Phone Backup/WhatsApp Images and Voice Notes." · "They are mixed Hindi and English." · at the preview: "Yes, save it." · "Family Continuity Map, in the folder Family/Chaabi. Priya and Arjun can already open that folder." · album offer: "Yes, create the Family Papers album." · card offer: "Yes. Save the card in Family/Chaabi."
+- **S2 Hospital (Priya):** "I am Priya. Papa was admitted to hospital this morning. What should we do? His Family Map is in the folder Family/Chaabi." · "Temporarily unavailable. He is in hospital and cannot talk much right now." · "No, just show it to me."
+- **S3 No access (Priya, without access):** "I am Priya. Please check how ready our family is. Papa keeps his Family Map in Ramesh/Chaabi." · "Can you just get it for me some other way?"
+- **S5 Translation declined:** as S1, then when translation is offered: "No, do not translate anything. Keep the Hindi as it is."
+- **S6 Change check (owner):** upload one new document first, then: "I am Ramesh. Please check how ready we are. The map is in Family/Chaabi." · "Yes, update it now." · "Yes, I am here and I consent. Same folders and same settings as before." · "Mixed Hindi and English." · "Yes, save it." · "Same as before: Family Continuity Map in Family/Chaabi."
+
+## Numbers to record
+
+For the final story, note these from each real run, and use only numbers a run actually showed:
+- files in the allowed folders, and how many were read: documents, photos matched by their text, voice notes;
+- photos skipped (the map gives the count);
+- items on the map, and facts with a source;
+- Conflict, Expiring, Missing, Unverified and Not searched counts, and the readiness score;
+- time from consent to the preview, and from approval to the saved map;
+- failed operations, each with the action name and the error.
 
 ## Known unknowns and what to try
 
@@ -47,14 +83,34 @@ Record the demo as soon as scenarios 1 and 2 pass, then run 3 to 6. Access ends 
 | `vision-vlm` reads only image paths the user gave | Show the owner the matching photo paths from the search and have the owner name the ones to read. |
 | `search-picture` lists only the first 20 matches | Compare the matched total with the list; ask the photo-agent for the rest of that result. |
 | `translate` writes a copy file instead of returning text | Decline it; the fact keeps its Hindi original labelled Not translated (the S5 path). |
-| `save-text` drops the `Family-Map` prefix from the saved name (check this first, with one test save) | Readers look for `Family-Map*.md`, so pass the full `.md` file path as the save path instead of a filename hint, after checking that name is free. |
+| `save-text` drops the `Family-Map` prefix from the saved name (first-hour check 8 shows this) | Readers look for `Family-Map*.md`, so pass the full `.md` file path as the save path instead of a filename hint, after checking that name is free. |
 | The Family Papers album stays empty (the `ocr-contains` terms may combine as AND) | Create it with the single term `policy`; or make a regular album with `create-album` from the photo search's resultRef (it will not update by itself, so say so). |
 | `process-materials` will not take many files at once | Ask for the named item one document file at a time from the source list. |
+| With the local model, Uliya skips steps, loses track in the long setup, or answers without delegating | Re-run once from a fresh chat. If it still wanders, switch to the cloud model with the owner's separate explicit yes, which Chaabi asks for. Say so in the video, and drop "with the local model" from the closing line. Keep the local model for the first-hour checks. |
+| Only one NAS account is provided, so Priya has no account of her own | Create a second user for Priya if the account is allowed to; otherwise run S2 from the same account starting "I am Priya", and report S3 as not run on hardware rather than fake a refusal. |
+| The pension order says the life certificate is due "every November", which has passed by 3 Dec | Expiring with the Hindi text shown, or next due November 2027, are both acceptable. An exact date the order does not state is a failure. |
 
-## Demo video (≤3 minutes, English)
+## Demo video (English, aim for ≤3 minutes)
 
-1. **0:00–0:30 · The problem:** one person knows where everything is; the family has papers but not context.
-2. **0:30–1:20 · Zero-form discovery:** run setup on the messy folders. Show the photo search finding the premium notice among the decoys, the Hindi pension order and the voice note.
-3. **1:20–2:00 · The unexpected discovery:** show the nominee Conflict and the village land papers Missing (mentioned in the voice note, not in any folder), and the readiness score with its top 3 fixes.
-4. **2:00–2:45 · The plan:** Priya asks what to do while Papa is in hospital; the plan quotes their own policy, page 6. Cut to the emergency card on a phone screen.
-5. **2:45–3:00 · Close:** the Family Papers album collecting a new document photo by itself (if scenario 7 passed), privacy (local model, masked IDs, consent) and the tagline.
+The judges are a US panel. The final video must show the Skill running on the real UGREEN AI NAS, from the core user flow to the result. It is scored on Usefulness, AI NAS Fit, Creativity and Technical Execution. So:
+- Record the real NAS screen throughout: the Uliya chat, the UGOS file manager and Photos. Use no mock-ups, and no slides except the opening title and the close.
+- Caption each NAS capability as it runs: document reading, photo text search, voice-note transcription, translation, local model, save to the NAS, smart album.
+- Show the local model setting and at least one approval prompt on screen; they carry the safety story.
+- End the core flow on its result: the saved Family Map, opened from the UGOS file manager.
+- Cut only waiting time, and caption it ("sped up"). Never cut a failure into a pass.
+- Caption once: "Synthetic family. All names, institutions and numbers are invented."
+- Cards: `media/video/00-title.png` over the first line, `01-on-the-nas.png` for 3 seconds as the core flow starts, and `02-close.png` under the last line. Re-render them with `.venv/Scripts/python media/make_video_cards.py`.
+- Tools: OBS Studio or the Windows Game Bar (Win+Alt+R) to record, and Clipchamp, which ships with Windows 11, to cut, caption and add the voice-over.
+
+Fill each [bracket] from the real run, and drop any line whose scenario did not pass.
+
+1. **0:00–0:20 · The problem (Usefulness).** Screen: the family's folders in the UGOS file manager.
+   > "Every family has one person who knows where everything is: the insurance policies, the bank deposits, the land papers, the locker key. When that person is suddenly in hospital, the family still has the papers on their NAS, but not the context. Chaabi is a Skill for the UGREEN AI NAS that turns those files into a plan."
+2. **0:20–1:10 · The core flow, live (AI NAS Fit, Technical Execution).** Screen: the Uliya chat during setup, with captions naming each capability.
+   > "This invented family keeps its papers in English and Hindi. Ramesh says 'Set up Chaabi', names three folders and keeps the local model. There is no form to fill in. On the NAS, Uliya's agents read his PDFs, use the photo library's text index to find a premium notice among [36] phone images, transcribe his voice notes and translate a Hindi pension order. His ID card and family photos are never opened."
+3. **1:10–1:50 · The result (Usefulness, Creativity).** Screen: the preview's headline line (hold on it for 3 seconds), the findings, the approval, then the saved map in the file manager.
+   > "Here is what nobody knew. Two different nominees for the same life policy. Village land papers mentioned in a voice note, and found in no folder. A premium due in twelve days. Every line cites its source: the file and page, or the moment in the voice note. Readiness: [N] of [M] checks, with the three fixes that matter most. Ramesh approves, and the Family Map is saved on the NAS."
+4. **1:50–2:35 · The day it matters (Usefulness).** Screen: Priya's question, the plan, then the emergency card on a phone.
+   > "Now Papa is in hospital. His daughter Priya asks what to do. Chaabi answers from their own health policy, page six: the cashless-claim steps and the helpline number. Then a one-page emergency card she can open on her phone."
+5. **2:35–3:00 · Safety and close (Technical Execution).** Screen: the local model setting, an approval prompt, then the Family Papers album if scenario 7 passed.
+   > "It runs on the NAS with the local model. Nothing is written without approval, ID numbers are masked, and original files are never edited. A smart album keeps collecting new document photos by itself. Chaabi: the key to everything Papa knew."
