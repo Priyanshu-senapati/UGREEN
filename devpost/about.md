@@ -35,7 +35,7 @@ New for the finals:
   - originals are read-only, and every map is a new version.
 - **Wrote the Skill as pure Markdown:** `SKILL.md` plus five references, including a 21-operation execution contract that fixes preconditions, approvals and recovery for every step. The Skill delegates to UGREEN's file-, photo-, document- and knowledge-agents.
 - **Built a synthetic test family, the Sharmas.** A Python generator renders realistic documents with Playwright: policies, a Hindi pension order, "phone photos" of premium notices, a passwords file, an ID card, 30 decoy photos and two voice notes. Every institution is fictional and every page is watermarked SAMPLE.
-- **Rehearsed without a NAS.** Round 1 has no hardware, so I built a rehearsal harness. A fresh AI agent plays the Uliya runtime, follows the Skill literally, and gets scripted responses from the NAS agents. Deterministic pytest checks then verify the output: no full ID numbers, no passwords, the right findings, and consent before any file is read. There are six scenarios, and the suite now has 90 automated tests.
+- **Rehearsed without a NAS.** Round 1 has no hardware, so I built a rehearsal harness. A fresh AI agent plays the Uliya runtime, follows the Skill literally, and gets scripted responses from the NAS agents. Deterministic pytest checks then verify the output: no full ID numbers, no passwords, the right findings, and consent before any file is read. There are six scenarios, and the suite now has 92 automated tests.
 - **Finished with an independent review.** A separate reviewer checked the whole build, and I fixed every important finding test-first.
 
 ## Challenges I ran into

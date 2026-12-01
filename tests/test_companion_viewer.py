@@ -32,6 +32,23 @@ def test_render_headline_chips_and_escaping():
     assert "<table>" in out and "|---|" not in out
 
 
+def test_phone_numbers_are_tappable_but_dates_are_not():
+    out = viewer.render("- Agent R. Kulkarni 98450 00000 · Verified\n- TPA helpline 1800-000-4455\n\n"
+                        "Saved 2026-11-10 10:42, premium ₹24,860, voice note S9 00:14–00:22")
+    assert 'href="tel:9845000000"' in out and 'href="tel:18000004455"' in out
+    assert out.count("tel:") == 2
+
+
+def test_long_map_gets_sections_item_headings_and_a_way_home():
+    out = viewer.render("# Family Map\n\n## 1. Header\n\n## 2. Setup record\n\n## 3. At a glance\n\n"
+                        "## 4. Item cards\n\n**A1 · Life insurance: Jeevan Suraksha Life** · XXXX-4821 · Conflict\n"
+                        "- Holder: Ramesh\n\n## 5. People and contacts")
+    assert "<nav" in out and "href='#2-setup-record'" in out and "id='2-setup-record'" in out
+    assert "<nav" not in viewer.render("# Card\n\n## Do first\n\n## Call\n\n## Where the originals are")
+    assert "<h3 class='item'>" in out and 'class="chip c-Conflict"' in out
+    assert "href='/'" in viewer.page("Family-Map_x.md", out, back=True)
+
+
 def test_only_chaabi_files_inside_the_folder(tmp_path):
     (tmp_path / "Family-Map_20261203.md").write_text("# Map", encoding="utf-8")
     (tmp_path / "notes.md").write_text("x", encoding="utf-8")

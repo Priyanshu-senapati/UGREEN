@@ -31,6 +31,11 @@ NAME = re.compile(r"(Family-Map|Emergency-Card|Readiness-Report|Continuity-Plan)
 LABELS = ["Not cross-checked", "Not searched", "Not translated", "Not transcribed", "Unreadable",
           "Unverified", "Verified", "Conflict", "Missing", "Expiring", "Review", "Gap"]
 CHIP = re.compile(r"\b(" + "|".join(LABELS) + r")\b")
+# 10 to 15 digits, spaces and hyphens allowed; dates, times, amounts and masked references never qualify.
+PHONE = re.compile(r"(?<![\w:+./-])\+?\d[\d -]{7,}\d(?![\w:,./])")
+ITEM = re.compile(r"\*\*A\d+ ·")
+KINDS = {"Family-Map": "Family Map", "Emergency-Card": "Emergency card",
+         "Readiness-Report": "Readiness report", "Continuity-Plan": "Continuity plan"}
 HEADERS = {
     "Content-Type": "text/html; charset=utf-8",
     "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; "
@@ -40,28 +45,81 @@ HEADERS = {
     "Cache-Control": "no-store",
 }
 CSS = """
-:root{--bg:#f6f1e7;--ink:#14213d;--muted:#5b6475;--card:#fff;--line:#e2d8c3;--gold:#c9a227}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1729;--ink:#eef0f5;--muted:#a9b1c3;--card:#18233a;--line:#2c3a5c}}
+:root{--bg:#f6f1e7;--ink:#14213d;--muted:#535c6e;--card:#fffdf8;--line:#e2d8c3;--gold:#c9a227;--navy:#14213d;
+--focus:#14213d;--shade:rgba(20,33,61,.22);--conflict:#b5523b;--missing:#7a2e2e;--expiring:#b45309;
+--verified:#2f6f4f;--unverified:#5b6b80;--gap:#8a6508;--review:#8a6d3b;
+--serif:Georgia,"Iowan Old Style","Noto Serif",serif;
+--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Nirmala UI","Noto Sans Devanagari",sans-serif;
+color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1729;--ink:#eef0f5;--muted:#a9b1c3;--card:#18233a;
+--line:#2c3a5c;--focus:#c9a227;--shade:rgba(0,0,0,.55)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
-header{background:#14213d;color:#f6f1e7;padding:14px 16px;font:700 20px Georgia,serif}
-header span{color:var(--gold);font-weight:600}
-main,footer{max-width:860px;margin:0 auto;padding:16px}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.2}
-.headline{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#14213d;color:#f6f1e7}
-li.d1{margin-left:16px} li.d2{margin-left:32px} li.d3{margin-left:48px}
-code{font-family:Consolas,monospace;font-size:.9em}
-.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:#5b6b80}
-.c-Verified{background:#2f6f4f}.c-Conflict{background:#b5523b}.c-Missing{background:#7a2e2e}
-.c-Expiring{background:#d9772b}.c-Gap{background:#b8860b}.c-Review{background:#8a6d3b}.c-Unverified{background:#5b6b80}
-.tile.hot{color:#fff;border-color:transparent}
-.card{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:4px 16px;margin-bottom:24px}
-a{color:inherit} footer{color:var(--muted);font-size:13px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans)}
+::selection{background:rgba(201,162,39,.35)}
+a{color:inherit;text-decoration-color:var(--gold);text-decoration-thickness:.08em;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+header{position:sticky;top:0;z-index:2;background:var(--navy);color:#f6f1e7;border-bottom:1px solid rgba(201,162,39,.35)}
+.bar{max-width:46rem;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:700 1.25rem/1 var(--serif);text-decoration:none}
+.brand [lang=hi]{color:var(--gold);font-weight:600}
+.back{font-size:.95rem;padding:.4rem 0}
+main{max-width:46rem;margin:0 auto;padding:.5rem 1rem 2.5rem}
+footer{width:min(44rem,calc(100% - 2rem));margin:0 auto;padding:1.25rem 0 2rem;border-top:1px solid var(--line);
+color:var(--muted);font-size:.85rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(1.75rem,6vw,2.5rem);margin:1.25rem 0 .75rem}
+h2{font-size:1.45rem;margin:2.25rem 0 .6rem;scroll-margin-top:4.5rem}
+h3{font-size:1.1rem;margin:1.75rem 0 .4rem}
+h3.item{border-top:1px solid var(--line);padding-top:1.1rem}
+p,li{max-width:70ch}
+ul{padding-left:1.25rem;margin:.4rem 0 1rem}
+li{margin:.3rem 0}
+li::marker{color:var(--gold)}
+li.d1{margin-left:1rem}li.d2{margin-left:2rem}li.d3{margin-left:3rem}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+a[href^="tel:"]{font-weight:700;white-space:nowrap}
+.chip{display:inline-block;white-space:nowrap;vertical-align:.08em;padding:0 .55rem;border-radius:999px;
+font:700 .75rem/1.6 var(--sans);color:#fff;background:var(--tone,var(--unverified))}
+.c-Conflict{--tone:var(--conflict)}.c-Missing{--tone:var(--missing)}.c-Expiring{--tone:var(--expiring)}
+.c-Verified{--tone:var(--verified)}.c-Unverified{--tone:var(--unverified)}.c-Gap{--tone:var(--gap)}
+.c-Review{--tone:var(--review)}
+.headline{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.25rem}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-weight:600;
+font-variant-numeric:tabular-nums}
+.tile.hot{color:#fff;background:var(--tone);border-color:transparent}
+.toc{display:flex;flex-wrap:wrap;gap:.25rem;margin:1rem 0 .5rem;padding:.5rem;border:1px solid var(--line);
+border-radius:12px;background:var(--card)}
+.toc a{display:inline-block;padding:.4rem .6rem;border-radius:8px;font-size:.9rem;text-decoration:none}
+.toc a:hover{background:var(--bg)}
+.scroll{overflow-x:auto;margin:.5rem 0 1.25rem;border:1px solid var(--line);border-radius:12px;
+scrollbar-color:var(--gold) transparent;
+background:linear-gradient(to right,var(--card) 30%,transparent) left/2.5rem 100% no-repeat local,
+linear-gradient(to left,var(--card) 30%,transparent) right/2.5rem 100% no-repeat local,
+radial-gradient(farthest-side at 0 50%,var(--shade),transparent) left/.9rem 100% no-repeat scroll,
+radial-gradient(farthest-side at 100% 50%,var(--shade),transparent) right/.9rem 100% no-repeat scroll,var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:8.5rem}
+th:first-child,td:first-child{min-width:0}
+tr:last-child td{border-bottom:0}
+th{background:var(--navy);color:#f6f1e7;font-weight:600;white-space:nowrap}
+td:first-child{position:sticky;left:0;background:var(--card);font-weight:700}
+th:first-child{position:sticky;left:0}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:.25rem 1.25rem 1rem;
+margin-top:1rem;box-shadow:0 12px 32px -14px var(--shade)}
+.card h1{font-size:clamp(1.5rem,5.5vw,2rem);margin-top:1rem}
+.card h2{font-size:1.2rem;margin-top:1.5rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.75rem .25rem 0}
+.files{list-style:none;padding:0;margin:.5rem 0;border-top:1px solid var(--line)}
+.files li{margin:0;max-width:none;border-bottom:1px solid var(--line)}
+.files a{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.8rem .25rem;text-decoration:none}
+.files .kind{font-weight:700}
+.files a:hover .kind{text-decoration:underline;text-decoration-color:var(--gold)}
+.files .when{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.files .file{grid-column:1/-1;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+@media print{header,footer,.toc,.meta,.files,.files-h{display:none}body{background:#fff;color:#000}
+.card{border:0;box-shadow:none;padding:0}}
 """
 
 
@@ -70,9 +128,18 @@ def inline(text: str, chips: bool = False) -> str:
     out = html.escape(text)
     if chips:
         out = CHIP.sub(lambda m: f'<span class="chip c-{m[1].replace(" ", "-")}">{m[1]}</span>', out)
+    out = PHONE.sub(tel, out)
     out = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", out)
     out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
     return re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<i>\1</i>", out)
+
+
+def tel(match: re.Match[str]) -> str:
+    """A phone number becomes a tap-to-call link; the href holds digits only."""
+    digits = re.sub(r"\D", "", match[0])
+    if not 10 <= len(digits) <= 15:
+        return match[0]
+    return f'<a href="tel:{"+" if match[0].startswith("+") else ""}{digits}">{match[0]}</a>'
 
 
 def tile(part: str) -> str:
@@ -88,6 +155,8 @@ def render(md: str) -> str:
     para: list[str] = []
     rows: list[str] = []
     items: list[str] = []
+    sections: list[tuple[str, str]] = []
+    toc_at = 0
 
     def flush() -> None:
         if para:
@@ -96,7 +165,7 @@ def render(md: str) -> str:
             out.append("<ul>" + "".join(items) + "</ul>")
         cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows if not re.fullmatch(r"\|[\s:|-]+\|", r)]
         if cells:
-            head = "".join(f"<th>{inline(c)}</th>" for c in cells[0])
+            head = "".join(f"<th scope='col'>{inline(c)}</th>" for c in cells[0])
             body = "".join("<tr>" + "".join(f"<td>{inline(c, True)}</td>" for c in r) + "</tr>" for r in cells[1:])
             out.append(f"<div class='scroll'><table><tr>{head}</tr>{body}</table></div>")
         para.clear(), items.clear(), rows.clear()
@@ -113,9 +182,20 @@ def render(md: str) -> str:
         elif bare.startswith("Found ") and "Readiness:" in bare:
             flush()
             out.append("<div class='headline'>" + "".join(tile(p.strip()) for p in bare.split("·")) + "</div>")
+        elif heading and len(heading[1]) == 2:
+            flush()
+            plain = re.sub(r"[*`]", "", heading[2])
+            slug = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "section"
+            slug = f"{slug}-{len(sections)}" if any(slug == s for s, _ in sections) else slug
+            toc_at = toc_at if sections else len(out)
+            sections.append((slug, plain))
+            out.append(f"<h2 id='{slug}'>{inline(heading[2])}</h2>")
         elif heading:
             flush()
             out.append(f"<h{len(heading[1])}>{inline(heading[2])}</h{len(heading[1])}>")
+        elif ITEM.match(line):
+            flush()
+            out.append(f"<h3 class='item'>{inline(line, True)}</h3>")
         elif line.startswith("|"):
             if para or items:
                 flush()
@@ -130,15 +210,29 @@ def render(md: str) -> str:
                 flush()
             para.append(line)
     flush()
+    if len(sections) >= 5:  # a long map gets a jump list; a short card does not need one
+        links = "".join(f"<a href='#{slug}'>{html.escape(text)}</a>" for slug, text in sections)
+        out.insert(toc_at, f"<nav class='toc' aria-label='Sections'>{links}</nav>")
     return "".join(out)
 
 
-def page(title: str, body: str) -> str:
+def page(title: str, body: str, back: bool = False) -> str:
+    nav = "<a class='back' href='/'>All files</a>" if back else ""
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-            f"<meta name='viewport' content='width=device-width,initial-scale=1'><title>{html.escape(title)}</title>"
-            f"<style>{CSS}</style></head><body><header>Chaabi <span>चाबी</span></header><main>{body}</main>"
-            "<footer>A read-only view of the files Chaabi saved on this NAS. "
+            f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>{html.escape(title)} · Chaabi</title><style>{CSS}</style></head><body>"
+            f"<header><div class='bar'><a class='brand' href='/'>Chaabi <span lang='hi'>चाबी</span></a>{nav}</div>"
+            f"</header><main>{body}</main><footer>A read-only view of the files Chaabi saved on this NAS. "
             "Chaabi is an organiser, not legal or financial advice.</footer></body></html>")
+
+
+def kind(name: str) -> str:
+    return next(label for prefix, label in KINDS.items() if name.startswith(prefix))
+
+
+def saved(path: Path) -> str:
+    when = datetime.fromtimestamp(path.stat().st_mtime)
+    return f"{when.day} {when:%b %Y, %H:%M}"
 
 
 def listing(folder: Path) -> list[Path]:
@@ -160,12 +254,18 @@ def safe_file(folder: Path, name: str) -> Path | None:
 def home(folder: Path) -> str:
     files = listing(folder)
     if not files:
-        return page("Chaabi", "<h1>No Chaabi files yet</h1><p>Save a Family Map from Uliya first.</p>")
+        return page("No files yet", "<h1>No Chaabi files yet</h1><p>Ask Uliya to set up Chaabi and save the "
+                    "Family Map in this folder. It appears here as soon as it is saved.</p>")
     card = next((p for p in files if p.name.startswith("Emergency-Card")), None)
-    top = f"<div class='card'>{render(card.read_text(encoding='utf-8', errors='replace'))}</div>" if card else ""
-    links = "".join(f"<li><a href='/view/{quote(p.name)}'>{html.escape(p.name)}</a> · "
-                    f"{datetime.fromtimestamp(p.stat().st_mtime):%d %b %Y %H:%M}</li>" for p in files)
-    return page("Chaabi", f"{top}<h2>Saved files</h2><ul>{links}</ul>")
+    top = ""
+    if card:
+        top = (f"<article class='card'>{render(card.read_text(encoding='utf-8', errors='replace'))}</article>"
+               f"<p class='meta'>Emergency card saved {saved(card)} · "
+               f"<a href='/view/{quote(card.name)}'>Open it on its own page to print</a></p>")
+    rows = "".join(f"<li><a href='/view/{quote(p.name)}'><span class='kind'>{kind(p.name)}</span>"
+                   f"<span class='when'>{saved(p)}</span><span class='file'>{html.escape(p.name)}</span></a></li>"
+                   for p in files)
+    return page("Saved files", f"{top}<h2 class='files-h'>Saved files</h2><ul class='files'>{rows}</ul>")
 
 
 def locked_out(now: float) -> bool:
@@ -197,7 +297,8 @@ class Viewer(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if locked_out(time.monotonic()):
-            return self.reply(429, page("Wait", "<p>Too many wrong passwords. Try again in a minute.</p>"))
+            return self.reply(429, page("Wait a minute", "<h1>Too many wrong passwords</h1>"
+                                        "<p>The viewer is locked for a minute. Wait, then try again.</p>"))
         header = self.headers.get("Authorization", "")
         if not authorised(header, self.server.password):
             if header:
@@ -209,7 +310,8 @@ class Viewer(BaseHTTPRequestHandler):
         try:
             self.reply(200, self.view())
         except (OSError, LookupError):  # unreadable, vanished or unknown file: no path in the reply or log
-            self.reply(404, page("Not found", "<p>Not found.</p>"))
+            self.reply(404, page("Not found", "<h1>File not found</h1><p>It may have been moved or renamed. "
+                                 "<a href='/'>See all saved files</a>.</p>", back=True))
 
     def view(self) -> str:
         folder = self.server.folder
@@ -218,10 +320,10 @@ class Viewer(BaseHTTPRequestHandler):
         path = safe_file(folder, unquote(self.path[6:])) if self.path.startswith("/view/") else None
         if not path:
             raise LookupError(self.path)
-        return page(path.name, render(path.read_text(encoding="utf-8", errors="replace")))
+        return page(kind(path.name), render(path.read_text(encoding="utf-8", errors="replace")), back=True)
 
     def refuse(self) -> None:
-        self.reply(405, page("Read-only", "<p>This viewer is read-only.</p>"))
+        self.reply(405, page("Read-only", "<h1>Read-only</h1><p>This viewer can only show files.</p>", back=True))
 
     do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = refuse
 

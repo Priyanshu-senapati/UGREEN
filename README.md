@@ -123,7 +123,7 @@ The recorded results are rehearsals of earlier drafts. They use the project's fo
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0) and adds the readiness score, emergency card and Family Papers album, and reads any family's papers, not only Indian ones. 90 automated tests pass, including one that checks every action the Skill names against that catalog. An optional [family viewer](companion/README.md) runs in the NAS Docker app and shows the saved map and emergency card on a phone, read-only and behind a password.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0) and adds the readiness score, emergency card and Family Papers album, and reads any family's papers, not only Indian ones. 92 automated tests pass, including one that checks every action the Skill names against that catalog. An optional [family viewer](companion/README.md) runs in the NAS Docker app and shows the saved map and emergency card on a phone, read-only and behind a password.
 - **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, and mixed Hindi-English transcription. See [`docs/finalist-day.md`](docs/finalist-day.md).
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
 
