@@ -144,6 +144,7 @@ tests/simulations/         Rehearsal harness, six scenarios (S1-S6) and their re
 sample-family/             Generator for the synthetic Sharma family (HTML → Playwright → PDF/JPG, TTS voice notes)
 scripts/build_zip.py       Builds dist/chaabi.zip (one top folder, sorted, fixed timestamps)
 media/                     Banner, Devpost gallery and demo-video cards, and the scripts that render them
+video/                     Demo-video pipeline: transcribe the voice-over, cut, caption and mix (see video/README.md)
 proposal/                  Round 1 proposal (Markdown) and its PDF builder
 devpost/                   Devpost project story and form checklist
 docs/                      Design spec, implementation plan, rules audit, finalist-day run-book
@@ -171,7 +172,7 @@ The recorded results are rehearsals of earlier drafts. They use the project's fo
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 92 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 98 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, mixed Hindi-English transcription, and the family viewer in the Docker app. See [`docs/finalist-day.md`](docs/finalist-day.md).
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
 

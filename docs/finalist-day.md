@@ -109,7 +109,7 @@ The judges are a US panel. The final video must show the Skill running on the re
 - Cut only waiting time, and caption it ("sped up"). Never cut a failure into a pass.
 - Caption once: "Synthetic family. All names, institutions and numbers are invented."
 - Cards: `media/video/00-title.png` over the first line, `01-on-the-nas.png` for 3 seconds as the core flow starts, and `02-close.png` under the last line. Re-render them with `.venv/Scripts/python media/make_video_cards.py`.
-- Tools: OBS Studio or the Windows Game Bar (Win+Alt+R) to record, and Clipchamp, which ships with Windows 11, to cut, caption and add the voice-over.
+- Editing is scripted: record the screen and the voice-over as [`video/README.md`](../video/README.md) describes, drop the files in `C:\Users\priyanshu\Videos\chaabi-raw\`, and hand them over. The pipeline cuts, captions, labels and mixes the video. Send scenarios 1 and 2 as soon as they are recorded, so a first cut is ready while the rest run.
 
 Fill each [bracket] from the real run, and drop any line whose scenario did not pass.
 

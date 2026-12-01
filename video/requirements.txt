@@ -1,0 +1,3 @@
+# Demo-video editing tools (install into the project venv; not needed for the Skill or its tests).
+imageio-ffmpeg==0.8.2
+faster-whisper==1.2.1
