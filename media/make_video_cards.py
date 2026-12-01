@@ -8,7 +8,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from make_gallery import BASE_CSS, KEY_SVG
+from make_gallery import BASE_CSS, FONTS, KEY_SVG, load
 
 OUT = Path(__file__).resolve().parent / "video"
 W, H = 1920, 1080
@@ -25,15 +25,14 @@ def page(body: str, foot_left: str, foot_right: str, dark: bool = False) -> str:
     colour = "#c7cbd6" if dark else "#5b6475"
     foot = (f'<div class="foot" style="border-top-color:{rule};color:{colour}">'
             f'<span>{foot_left}</span><span>{foot_right}</span></div>')
-    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head>"
+    return (f"<!doctype html><html><head><meta charset='utf-8'>{FONTS}<style>{CSS}</style></head>"
             f"<body><div class='page'>{'<div class=navy></div>' if dark else ''}{body}{foot}</div></body></html>")
 
 
 def brand(title_px: int) -> str:
-    return f"""{KEY_SVG.format(w=round(title_px * 1.7))}
-  <h1 style="font-size:{title_px}px;margin-top:28px;color:#f6f1e7;white-space:nowrap">Chaabi
-    <span class="hi" style="font-size:{round(title_px * .6)}px;color:#c9a227;font-weight:600">चाबी</span></h1>
-  <div style="font-size:{round(title_px * .31)}px;margin-top:16px;font-family:Georgia,serif;font-style:italic;
+    return f"""{KEY_SVG.format(w=round(title_px * 1.2))}
+  <h1 class="wordmark" style="font-size:{title_px}px;margin-top:30px">Chaabi<span>चाबी</span></h1>
+  <div style="font-size:{round(title_px * .3)}px;margin-top:20px;font-family:var(--display);font-weight:500;
     color:#e9dcb5;white-space:nowrap">The key to everything Papa knew.</div>"""
 
 
@@ -58,7 +57,7 @@ NAS = page("""
 <div style="font-size:30px;color:#5b6475;margin-top:16px">Chaabi is pure Markdown. It delegates every step to UGREEN's AI agents on the family's NAS.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;margin-top:56px">
 """ + "".join(f"""<div style="background:#fff;border:2px solid #e2d8c3;border-radius:22px;padding:30px 34px">
-  <div style="font-family:Georgia,serif;font-size:40px;font-weight:700">{name}</div>
+  <div style="font-family:var(--display);font-size:40px;font-weight:700">{name}</div>
   <div style="font-family:Consolas,monospace;font-size:20px;color:#b5523b;margin-top:8px;white-space:nowrap">{actions}</div>
   <div style="font-size:27px;line-height:1.45;margin-top:14px;color:#3d4659">{what}</div></div>"""
               for name, actions, what in AGENTS) + """
@@ -84,7 +83,7 @@ def main() -> int:
         browser = playwright.chromium.launch()
         tab = browser.new_page(viewport={"width": W, "height": H})
         for name, html in {"00-title": TITLE, "01-on-the-nas": NAS, "02-close": CLOSE}.items():
-            tab.set_content(html, wait_until="load")
+            load(tab, html)
             out = OUT / f"{name}.png"
             tab.screenshot(path=str(out), clip={"x": 0, "y": 0, "width": W, "height": H})
             print(out.name, out.stat().st_size)

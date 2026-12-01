@@ -17,40 +17,106 @@ KEY_SVG = """<svg viewBox="0 0 220 90" width="{w}" aria-hidden="true">
 <rect x="168" y="50" width="13" height="26" rx="2" fill="#c9a227"/>
 <rect x="192" y="50" width="13" height="18" rx="2" fill="#c9a227"/></svg>"""
 
+# Eczar (Rosetta, Vaibhav Singh) carries the brand voice in Latin and Devanagari alike; Mukta (Ek Type) is
+# the reading face. Both are OFL and load only while the images render.
+FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
+         'family=Eczar:wght@500;700;800&family=Mukta:wght@400;600;700&display=block">')
+
 BASE_CSS = """
+:root { --display: "Eczar", Georgia, serif; --body: "Mukta", "Segoe UI", Arial, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; width: 1500px; height: 1000px; overflow: hidden; background: #f6f1e7; color: #14213d;
-       font-family: "Segoe UI", Arial, sans-serif; }
+       font-family: var(--body); line-height: 1.4; }
 .page { position: relative; width: 1500px; height: 1000px; padding: 72px 84px; }
-h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; letter-spacing: -0.5px; }
-.hi { font-family: "Nirmala UI", "Mangal", sans-serif; }
+h1, h2 { font-family: var(--display); font-weight: 700; margin: 0; letter-spacing: -0.01em; line-height: 1.05;
+         text-wrap: balance; }
+.hi { font-family: "Mukta", "Nirmala UI", sans-serif; }
+.wordmark { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: .9; margin: 0;
+            white-space: nowrap; color: #f6f1e7; }
+.wordmark span { color: #c9a227; font-size: .82em; margin-left: .18em; }
 .foot { position: absolute; left: 84px; right: 84px; bottom: 40px; display: flex; justify-content: space-between;
         font-size: 18px; color: #5b6475; border-top: 2px solid #e2d8c3; padding-top: 14px; }
-.brand { font-family: Georgia, serif; font-weight: 700; color: #14213d; }
+.brand { font-family: var(--display); font-weight: 800; color: #14213d; }
 .chip { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 18px; font-weight: 700; color: #fff; }
-.Conflict { background: #b5523b; } .Missing { background: #7a2e2e; } .Gap { background: #b8860b; }
-.Expiring { background: #d9772b; } .Verified { background: #2f6f4f; } .Unverified { background: #5b6b80; }
-.Location { background: #8a8f98; }
+.Conflict { background: #b5523b; } .Missing { background: #7a2e2e; } .Gap { background: #8a6508; }
+.Expiring { background: #b45309; } .Verified { background: #2f6f4f; } .Unverified { background: #5b6b80; }
+.Location { background: #6b7280; }
+.navy { position: absolute; inset: 0; background: #14213d; }
+.findings { background: #fffdf8; color: #14213d; border-radius: 22px; padding: 8px 30px;
+            box-shadow: 0 34px 70px -30px rgba(0,0,0,.65); }
+.finding { display: flex; gap: 18px; align-items: flex-start; padding: 20px 0; }
+.finding + .finding { border-top: 1px solid #e2d8c3; }
+.finding .chip { flex: none; margin-top: 4px; min-width: 6.4em; text-align: center; }
+.finding b { display: block; font-size: 24px; }
+.finding .what { color: #3d4659; font-size: 21px; line-height: 1.35; }
 """
 
 FOOT = '<div class="foot"><span class="brand">Chaabi · The key to everything Papa knew</span><span>{note}</span></div>'
+FOOT_DARK = ('<div class="foot" style="border-top-color:#2c3a5c;color:#aab1c2">'
+             '<span class="brand" style="color:#f6f1e7">Top-30 finalist · UGREEN AI NAS Hackathon 2026</span>'
+             '<span>{note}</span></div>')
 
 
-def page(body: str, note: str = "UGREEN AI NAS Hackathon 2026 · Open Innovation") -> str:
-    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head>"
-            f"<body><div class='page'>{body}{FOOT.format(note=note)}</div></body></html>")
+def canvas(body: str, w: int = 1500, h: int = 1000, extra_css: str = "") -> str:
+    css = BASE_CSS.replace("1500px", f"{w}px").replace("1000px", f"{h}px") + extra_css
+    return (f"<!doctype html><html><head><meta charset='utf-8'>{FONTS}<style>{css}</style></head>"
+            f"<body><div class='page'>{body}</div></body></html>")
+
+
+def page(body: str, note: str = "UGREEN AI NAS Hackathon 2026 · Open Innovation", dark: bool = False) -> str:
+    return canvas(body + (FOOT_DARK if dark else FOOT).format(note=note))
+
+
+# Three real findings from the synthetic Sharma family: what Chaabi surfaces, at a glance.
+FINDINGS = [("Conflict", "A1 · Life insurance", "Nominee: Sunita on the policy, Priya on a 2021 letter"),
+            ("Missing", "A5 · Village land papers", "In Papa's voice note, found in no folder"),
+            ("Expiring", "A1 · Premium", "Due in 12 days")]
+FINDINGS_HTML = "<div class='findings'>" + "".join(
+    f"<div class='finding'><span class='chip {label}'>{label}</span><div><b>{item}</b>"
+    f"<span class='what'>{what}</span></div></div>" for label, item, what in FINDINGS) + "</div>"
+
+
+def load(tab, html: str) -> None:
+    """Render with the brand fonts, and stop rather than ship an image set in a fallback face."""
+    tab.set_content(html, wait_until="networkidle")
+    loaded = tab.evaluate("""async () => {
+        const probe = 'Chaabi चाबी';
+        const eczar = await document.fonts.load('800 40px Eczar', probe);
+        const mukta = await document.fonts.load('400 20px Mukta', probe);
+        await document.fonts.ready;
+        return eczar.length > 0 && mukta.length > 0; }""")
+    if not loaded:
+        raise SystemExit("The brand fonts (Eczar, Mukta) did not load from Google Fonts. Check the network.")
 
 
 COVER = page(f"""
-<div style="position:absolute;inset:0;background:#14213d"></div>
-<div style="position:relative;color:#f6f1e7;margin-top:120px">
-  {KEY_SVG.format(w=260)}
-  <h1 style="font-size:150px;margin-top:30px;color:#f6f1e7">Chaabi <span class="hi" style="font-size:90px;color:#c9a227;font-weight:600">चाबी</span></h1>
-  <div style="font-size:46px;margin-top:18px;font-family:Georgia,serif;font-style:italic;color:#e9dcb5">The key to everything Papa knew.</div>
-  <div style="font-size:26px;margin-top:46px;color:#c7cbd6;max-width:1100px;line-height:1.45">
-    A Uliya Skill for UGREEN AI NAS that turns a family's own documents, photos and voice notes
-    into a source-linked map, a readiness check and a plan for the day the person who knows everything is unavailable.</div>
-</div>""", note="Track: Open Innovation").replace('border-top: 2px solid #e2d8c3', 'border-top: 2px solid #2c3a5c')
+<div class="navy"></div>
+<div style="position:relative;display:flex;gap:56px;align-items:center;height:780px">
+  <div style="flex:1">
+    {KEY_SVG.format(w=180)}
+    <h1 class="wordmark" style="font-size:150px;margin-top:34px">Chaabi<span>चाबी</span></h1>
+    <div style="font-family:var(--display);font-weight:500;font-size:46px;margin-top:22px;color:#e9dcb5">
+      The key to everything Papa knew.</div>
+    <div style="font-size:27px;margin-top:34px;color:#c7cbd6;max-width:640px;line-height:1.45">
+      A Skill for the UGREEN AI NAS. It reads the papers, photos and voice notes a family already keeps,
+      and shows what exists, what is missing, and what to do.</div>
+  </div>
+  <div style="flex:none;width:500px">{FINDINGS_HTML}</div>
+</div>""", note="Open Innovation", dark=True)
+
+BANNER = canvas(f"""
+<div class="navy"></div>
+<div style="position:relative;display:flex;gap:56px;align-items:center;height:100%">
+  <div style="flex:1.1">
+    {KEY_SVG.format(w=128)}
+    <h1 class="wordmark" style="font-size:124px;margin-top:22px">Chaabi<span>चाबी</span></h1>
+    <div style="font-family:var(--display);font-weight:500;font-size:36px;margin-top:16px;color:#e9dcb5">
+      The key to everything Papa knew.</div>
+    <div style="font-size:22px;margin-top:22px;color:#aab1c2">A Skill for the UGREEN AI NAS · Top-30 finalist, 2026</div>
+  </div>
+  <div style="flex:.9">{FINDINGS_HTML}</div>
+</div>""", 1280, 640, ".page{padding:0 64px} .findings{padding:2px 24px} .finding{padding:14px 0}"
+                     ".finding b{font-size:20px} .finding .what{font-size:18px} .chip{font-size:15px}")
 
 PROBLEM = page("""
 <h2 style="font-size:64px;max-width:1150px;line-height:1.1">In most families, one person knows where everything is.</h2>
@@ -59,11 +125,11 @@ PROBLEM = page("""
     <div>Insurance policies and their nominees</div><div>Fixed deposits and bank lockers</div>
     <div>Property deeds and village land papers</div><div>Pension orders and life certificates</div>
     <div>Which agent to call, and which key is with whom</div>
-    <div style="margin-top:34px;font-family:Georgia,serif;font-style:italic;font-size:34px;color:#b5523b">
+    <div style="margin-top:34px;font-family:var(--display);font-weight:500;font-size:34px;color:#b5523b">
       When that person is in hospital, losing their memory, or gone, the family still has the papers, but not the context.</div>
   </div>
   <div style="flex:0.9;background:#14213d;color:#f6f1e7;border-radius:22px;padding:44px 40px">
-    <div style="font-family:Georgia,serif;font-size:78px;font-weight:700;color:#c9a227;white-space:nowrap">₹72,000+ crore</div>
+    <div style="font-family:var(--display);font-size:78px;font-weight:700;color:#c9a227;white-space:nowrap">₹72,000+ crore</div>
     <div style="font-size:28px;line-height:1.45;margin-top:12px">sits unclaimed in the RBI's Depositor Education and Awareness Fund.</div>
     <div style="font-size:19px;color:#aab1c2;margin-top:22px">Rajya Sabha reply, January 2026. Recovery portals only help if you know what to search for.</div>
     <div style="font-size:24px;line-height:1.45;margin-top:26px;border-top:1px solid #34446a;padding-top:20px">
@@ -77,8 +143,8 @@ HOW = page("""
 <div style="display:flex;gap:30px;margin-top:52px">
 """ + "".join(f"""
   <div style="flex:1;background:#fff;border:2px solid #e2d8c3;border-radius:22px;padding:34px 30px;min-height:420px">
-    <div style="font-family:Georgia,serif;font-size:64px;color:#c9a227;font-weight:700">{n}</div>
-    <div style="font-family:Georgia,serif;font-size:36px;font-weight:700;margin-top:6px">{title}</div>
+    <div style="font-family:var(--display);font-size:64px;color:#c9a227;font-weight:700;line-height:1">{n}</div>
+    <div style="font-family:var(--display);font-size:36px;font-weight:700;margin-top:14px;line-height:1.1">{title}</div>
     <div style="font-size:21px;color:#5b6475;margin-top:6px">{who}</div>
     <div style="font-size:24px;line-height:1.5;margin-top:22px">{body}</div>
   </div>""" for n, title, who, body in [
@@ -112,10 +178,10 @@ MAP = page("""
                 for i, item, ref, what, s in ROWS) + """
 </table>
 <div style="display:flex;gap:26px;margin-top:28px">
-  <div style="flex:1;background:#fff;border-left:10px solid #b5523b;padding:18px 22px;font-size:22px;line-height:1.45">
-    <b>Conflict on the same policy.</b> The policy names Sunita; a 2021 endorsement names Priya. Next step: ask the insurer which nomination is on record.</div>
-  <div style="flex:1;background:#fff;border-left:10px solid #7a2e2e;padding:18px 22px;font-size:22px;line-height:1.45">
-    <b>Found only in Papa's voice.</b> "<span class="hi">गाँव वाली ज़मीन के कागज़ भी सुरेश के पास हैं</span>": the village land papers are with Suresh. No document exists.</div>
+  <div style="flex:1;background:#fff;border:1px solid #e2d8c3;border-radius:16px;padding:18px 22px;font-size:22px;line-height:1.45">
+    <span class="chip Conflict">Conflict</span> <b>On the same policy.</b> The policy names Sunita; a 2021 endorsement names Priya. Next step: ask the insurer which nomination is on record.</div>
+  <div style="flex:1;background:#fff;border:1px solid #e2d8c3;border-radius:16px;padding:18px 22px;font-size:22px;line-height:1.45">
+    <span class="chip Missing">Missing</span> <b>Found only in Papa's voice.</b> "<span class="hi">गाँव वाली ज़मीन के कागज़ भी सुरेश के पास हैं</span>": the village land papers are with Suresh. No document exists.</div>
 </div>""", note="Rehearsal output · synthetic Sharma family · fictional institutions")
 
 PLAN = page("""
@@ -132,11 +198,11 @@ PLAN = page("""
   </div>
   <div style="flex:1.15;background:#fff;border:2px solid #e2d8c3;border-radius:22px;padding:30px 34px">
     <div style="font-size:19px;color:#5b6475">Map last updated: 2026-11-10 · Version 1 · Situation: Temporarily unavailable</div>
-    <div style="font-family:Georgia,serif;font-size:32px;font-weight:700;margin-top:12px">First 24 hours</div>
+    <div style="font-family:var(--display);font-size:32px;font-weight:700;margin-top:12px">First 24 hours</div>
     <div style="font-size:23px;line-height:1.5;margin-top:12px"><b>Take the health policy to the hospital desk.</b>
       Sehat Shield Health Insurance, XXXX-0917, in force until 31 Mar 2027. <span class="chip Verified">Verified</span></div>
-    <div style="margin-top:18px;background:#f6f1e7;border-left:8px solid #c9a227;padding:16px 18px;font-size:22px;line-height:1.5">
-      <b>Your policy says</b> (health-policy.pdf, p.6):<br>
+    <div style="margin-top:18px;background:#f6f1e7;border-radius:14px;padding:16px 20px;font-size:22px;line-height:1.5">
+      <b style="font-family:var(--display);color:#8a6508">Your policy says</b> (health-policy.pdf, p.6):<br>
       "For an emergency admission, request [pre-authorisation] within 24 hours of admission."<br>
       "TPA helpline (24x7): 1800-000-4455"</div>
     <div style="font-size:22px;line-height:1.5;margin-top:18px"><b>Health card:</b> top drawer of the cupboard
@@ -149,7 +215,7 @@ PRIVACY = page("""
 <h2 style="font-size:56px">Private by design: the family's most sensitive papers stay at home</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:46px;font-size:25px;line-height:1.45">
 """ + "".join(f"""<div style="background:#fff;border:2px solid #e2d8c3;border-radius:18px;padding:22px 26px">
-<div style="font-family:Georgia,serif;font-weight:700;font-size:28px;color:#14213d">{t}</div><div style="color:#3d4659;margin-top:6px">{d}</div></div>"""
+<div style="font-family:var(--display);font-weight:700;font-size:28px;color:#14213d">{t}</div><div style="color:#3d4659;margin-top:6px">{d}</div></div>"""
               for t, d in [
                   ("Owner consent first", "Set up with the person whose papers they are, never behind their back."),
                   ("Local model recommended", "A cloud model, or a \"not sure\", needs a separate, explicit yes."),
@@ -198,6 +264,65 @@ def samples_html() -> str | None:
 </div>""", note="Synthetic data only")
 
 
+CARD = """# If something happens to Ramesh Sharma
+Map last updated: 2026-12-03 · Version 1 · Readiness: 9 of 15 checks
+
+## Do first
+- **A1** Ask Jeevan Suraksha Life which nominee is on record (Sunita or Priya) · Conflict
+- **A1** Premium due 15 Dec 2026 · Expiring
+- **A5** Village land papers: with Suresh, not found in any folder · Missing
+
+## Call
+- Health insurance claims (TPA) 1800-000-4455 · Verified · health-policy.pdf p.6
+- Agent R. Kulkarni 98450 00000 · Verified · life-policy.pdf p.4
+"""
+MAP_TOP = """# Family Map: Ramesh Sharma
+`Found 11 items in 14 files · Conflict 1 · Expiring 1 · Missing 1 · Unverified 3 · Readiness: 9 of 15 checks · 31 photos left unopened`
+
+## 1. Header
+- Family Map for: Ramesh Sharma (owner)
+- Map last updated: 2026-12-03 · Version 1
+
+## 2. Setup record
+## 3. At a glance
+## 4. Item cards
+## 5. People and contacts
+## 6. Open findings
+## 7. Sources and changes
+"""
+
+
+def viewer_html(browser) -> str:
+    """The companion viewer on two phones, rendered by the real viewer code with synthetic content."""
+    import base64
+    import sys
+
+    sys.path.insert(0, str(HERE.parent / "companion"))
+    import viewer
+
+    phone = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+    shots = []
+    for html in (viewer.page("Saved files", f"<article class='card'>{viewer.render(CARD)}</article>"),
+                 viewer.page("Family Map", viewer.render(MAP_TOP), back=True)):
+        phone.set_content(html, wait_until="load")
+        shots.append("data:image/png;base64," + base64.b64encode(phone.screenshot()).decode())
+    phone.close()
+    frames = "".join(f"<img src='{shot}' style='width:350px;height:758px;border:10px solid #14213d;"
+                     "border-radius:46px;box-shadow:0 30px 60px -28px rgba(20,33,61,.6)'>" for shot in shots)
+    return page(f"""
+<div style="display:flex;gap:56px;align-items:center;height:820px">
+  <div style="flex:1">
+    <h2 style="font-size:60px;line-height:1.05">On every phone at home</h2>
+    <div style="font-size:27px;line-height:1.5;margin-top:30px;color:#3d4659">
+      <p style="margin:0 0 18px">The emergency card comes first. Tap a number to call it.</p>
+      <p style="margin:0 0 18px">Problems stand out in colour, and every fact keeps its source.</p>
+      <p style="margin:0">A small companion container in the NAS Docker app: read-only, behind a password,
+        on the home network only.</p></div>
+  </div>
+  <div style="display:flex;gap:28px">{frames}</div>
+</div>""", note="Illustration · synthetic family · fictional institutions")
+
+
 def main() -> int:
     pages = {"01-cover": COVER, "02-problem": PROBLEM, "03-how-it-works": HOW,
              "04-family-map": MAP, "05-what-if-plan": PLAN, "06-privacy": PRIVACY}
@@ -206,12 +331,17 @@ def main() -> int:
         pages["07-synthetic-family"] = sample
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
+        pages["08-family-viewer"] = viewer_html(browser)
         tab = browser.new_page(viewport={"width": 1500, "height": 1000})
         for name, html in pages.items():
-            tab.set_content(html, wait_until="load")
+            load(tab, html)
             out = HERE / f"{name}.png"
             tab.screenshot(path=str(out), clip={"x": 0, "y": 0, "width": 1500, "height": 1000})
             print(out.name, out.stat().st_size)
+        tab.set_viewport_size({"width": 1280, "height": 640})
+        load(tab, BANNER)
+        tab.screenshot(path=str(HERE / "00-banner.png"), clip={"x": 0, "y": 0, "width": 1280, "height": 640})
+        print("00-banner.png", (HERE / "00-banner.png").stat().st_size)
         browser.close()
     return 0
 
