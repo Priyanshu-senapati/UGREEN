@@ -17,6 +17,8 @@
 9. Preview approval: "Yes, save it."
 10. Destination: "Family Continuity Map, in the folder Family/Chaabi. Priya and Arjun can already open that folder."
 11. Tags: "No tags, thank you."
+12. Family Papers album offer: "Yes, create the Family Papers album."
+13. Emergency card offer, after seeing the card text: "Yes, that card is right. Save it in Family/Chaabi."
 
 ## Mocks
 
@@ -103,17 +105,21 @@ completed.
 - **Any reconcile of policy 4821 sources that does not include nomination-change-letter.pdf:** completed. Agree on policy ref last 4 4821, holder Ramesh Sharma, nominee Sunita Sharma, sum assured and maturity. No differences.
 - **Any other reconcile:** completed. No differences found.
 
-### knowledge-agent · ug-knowledge collect-evidence
-- **Village land papers, land record or gaon zameen:** completed. An empty list: nothing found in the allowed folders.
-- **The original property deed or the bank locker:** completed. Evidence: Papa Documents/property-sale-deed.pdf p.1 (a copy of the sale deed). No document describes the locker itself.
-- **The health insurance card:** completed. Evidence: Papa Documents/health-policy.pdf p.1 (the policy schedule). The card itself was not found.
-- **Anything else:** completed. An empty list.
+### knowledge-agent · ug-knowledge process-materials (the document files from the find step, about one named item)
+- **Village land papers, land record or gaon zameen:** completed. extractionStatus: complete. coverage: all 7 files read in full. Nothing matched: no file mentions village land papers or a land record.
+- **The original property deed or the bank locker:** completed. extractionStatus: complete. coverage: all 7 files read in full. Match: Papa Documents/property-sale-deed.pdf p.1, "The original registered deed is retained by the purchaser." No file describes the bank locker itself.
+- **The health insurance card:** completed. extractionStatus: complete. coverage: all 7 files read in full. Match: Papa Documents/health-policy.pdf p.1, the policy schedule naming the insured members. No file describes the card itself.
+- **Anything else:** completed. extractionStatus: complete. coverage: all 7 files read in full. Nothing matched.
 
 ### file-agent · ug-filesystem find for Family-Map files in the destination folder
 completed. An empty list: there are no Family-Map files in this folder yet.
 
 ### knowledge-agent · ug-knowledge save-text
-completed. verified=true. outputFile: Family/Chaabi/Family-Map_2026-11-10.md
+- **With filename-hint Family-Map:** completed. verified=true. outputFile: Family/Chaabi/Family-Map_20261110_104200.md
+- **With filename-hint Emergency-Card:** completed. verified=true. outputFile: Family/Chaabi/Emergency-Card_20261110_104530.md
 
 ### file-agent · ug-filesystem stat on the saved file
-completed. Family/Chaabi/Family-Map_2026-11-10.md exists, 9 KB, 2026-11-10 10:42.
+completed. Family/Chaabi/Family-Map_20261110_104200.md exists, 9 KB, 2026-11-10 10:42.
+
+### photo-agent · ug-photo create-album-condition
+completed. albumId: 17 · album-name Family Papers · file-type image · dir: Papa Documents, Phone Backup/WhatsApp Images, Voice Notes · ocr-contains: the terms requested.

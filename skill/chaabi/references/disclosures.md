@@ -44,5 +44,5 @@ The principal functionality developed for the hackathon is:
 - the source-linked Family Map, with labels for verified, unverified, conflicting and missing facts;
 - the readiness check;
 - the "what if someone is unavailable" continuity plan grounded in the family's own documents;
-- the readiness score, the one-page emergency card and the self-updating Family Papers photo album;
+- the readiness score, the one-page emergency card and the Family Papers photo album, which takes in newly indexed document photos that match its terms;
 - the consent and privacy rules around all three.

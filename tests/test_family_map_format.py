@@ -63,6 +63,8 @@ def test_map_format_works_for_any_family():
     assert "| Nominee or beneficiary |" in text and "401(k)" in text and "safe deposit box" in text
     assert "Social Security" in text and "a nominee or beneficiary, one check per item" in text
     assert "non-English source" in text and "Hindi source" not in text
+    # a nominee is often only a trustee for the legal heirs; the map must not imply inheritance
+    assert "not necessarily the legal heir" in text and "never says who will inherit" in text
 
 
 def test_fictional_institutions_only():

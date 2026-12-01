@@ -30,7 +30,7 @@ Say "Set up Chaabi for my family". Before anything is read, Chaabi asks:
 Chaabi then reads only those folders and shows a preview. The preview opens with one headline line in this form: "Found [items] items in [files] files · Conflict [n] · Expiring [n] · Missing [n] · Unverified [n] · Readiness: [passed] of [checks] checks · [photos] photos left unopened". Below it come up to 3 fixes and every open finding.
 
 Say "Yes, save it", then choose a **Private Map** or a **Family Continuity Map** and its folder. The map is saved as a new file whose name starts with `Family-Map` and ends with a timestamp, so no earlier map is ever overwritten. Chaabi can then offer two extras, each saved only after you approve it:
-- a **Family Papers** photo album that keeps collecting new document photos by itself;
+- a **Family Papers** photo album that takes in new document photos matching its terms as the NAS indexes them;
 - a one-page **emergency card** that family members can read on a phone.
 
 ### 2. Check our readiness (owner or a family member who can open the map)

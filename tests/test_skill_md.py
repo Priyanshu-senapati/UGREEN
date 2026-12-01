@@ -110,6 +110,10 @@ def test_identity_images_recorded_by_path_never_opened():
 
 def test_voice_notes_redact_credentials():
     assert all("never return passwords, PINs or OTPs" in i for i in _delegate_for("audio-transcription"))
+    # the S1 rehearsal sent a passwords file to the mentioned-item search: searches must never return credentials
+    searches = _delegate_for("process-materials")
+    assert searches and all("never return passwords, PINs or OTPs" in i for i in searches)
+    assert "except any file reported as holding credentials" in _delegate_for("process-materials")[0]
     assert "never quote or translate a sentence that contains a credential" in read(SKILL)
 
 

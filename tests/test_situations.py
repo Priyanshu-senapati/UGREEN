@@ -34,6 +34,7 @@ def test_legal_boundaries():
     assert "power of attorney" in situation(text, SITUATIONS[1])
     passed = situation(text, SITUATIONS[2])
     assert passed.count("Needs professional advice") >= 3
+    assert "Do not treat a nominee as the owner" in passed and "trustee for the legal heirs" in passed
     assert "does not give anyone legal or financial authority" in text
 
 def test_clean():

@@ -75,6 +75,7 @@ The owner has died. This guide never prescribes legal procedure: succession, cla
 - For each life insurance policy in the map, ask the insurer about the claim process and the documents the nominee or beneficiary needs · *Confirm with the institution*
 - For each bank account and fixed deposit in the map, ask the bank how a nominee, beneficiary or joint holder makes a claim · *Confirm with the institution*
 - Where the map shows a nominee or beneficiary conflict, or none, get advice before making any claim · *Needs professional advice*
+- Do not treat a nominee as the owner: in India a nominee often receives the money only as a trustee for the legal heirs, so ask how each asset passes on · *Needs professional advice*
 
 ### First 30 days
 - Ask the pension office whether a family or survivor pension applies to the surviving spouse and which forms it needs · *Confirm with the institution*

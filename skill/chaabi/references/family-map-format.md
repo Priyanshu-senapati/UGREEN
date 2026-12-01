@@ -46,6 +46,8 @@ One card per item. The title line uses exactly this form:
 
 Each card lists the facts for that item, one per line. Every fact line ends with its label and its source: the source ID from section 7 plus a page (`S2 p.1`) or a voice-note timestamp (`S9 00:14–00:22`).
 
+Record a nominee or beneficiary exactly as the document names them. A nominee is not necessarily the legal heir or the owner, and the map never says who will inherit.
+
 Items mentioned only in a voice note get their own card, with status **Missing**, **Unverified** or **Not searched**. An example is village land papers that are mentioned but not found.
 
 A **Missing** or **Not searched** fact line cites the source that mentions the item, then the search outcome. For example: "- Village land papers: with Suresh · Missing · S8 00:31–00:40; searched 2026-11-10, empty list".

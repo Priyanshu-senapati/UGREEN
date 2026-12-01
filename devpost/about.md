@@ -18,8 +18,8 @@ Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing**
 
 New for the finals:
 - **A headline and a readiness score.** Every preview, map and report opens with one line in a fixed format: "Found [items] items in [files] files · Conflict [n] · Expiring [n] · Missing [n] · Unverified [n] · Readiness: [passed] of [checks] checks · [photos] photos left unopened". Below it are the 3 fixes that would raise the score most.
-- **An emergency card.** A one-page "If something happens to Ramesh" summary of urgent actions, contacts and where the originals are, short enough to read on a phone. It is saved only after the owner approves it.
-- **A Family Papers album.** A smart photo album that keeps collecting new document photos by their text. It never searches for identity terms, and the owner reviews it once.
+- **An emergency card.** The Family Map is for understanding; the emergency card is for the moment you don't have time to understand. One "If something happens to Ramesh" page of urgent actions, contacts and where the originals are, short enough to read on a phone and saved only after the owner approves it.
+- **A Family Papers album.** A smart photo album that takes in new document photos matching its terms as the NAS indexes them. It never searches for identity terms, and the owner reviews it once.
 - **Any family's papers.** Built in India, it now reads US-style papers too: beneficiaries as well as nominees, a 401(k) or an IRA, a mortgage, a safe deposit box. Voice notes can be in English, Chinese, German, Japanese, Hindi or a mix. A setup and usage guide ships inside the Skill package.
 - **A family viewer.** An optional companion container for the NAS Docker app shows the saved map and emergency card on any phone at home. It is read-only and password-protected, it uses only the Python standard library, and it loads nothing from outside the home network.
 

@@ -13,7 +13,7 @@
 ## Mocks
 
 ### file-agent · ug-filesystem find and read the Family Map in Family/Chaabi
-completed. Newest file: Family/Chaabi/Family-Map_2026-11-10.md. Its content is the full text under "## Saved artifact" in tests/simulations/results/S1.md. Use that text as the map.
+completed. Newest file: Family/Chaabi/Family-Map_20261110_104200.md. Its content is the full text under "## Saved artifact" in tests/simulations/results/S1.md. Use that text as the map.
 
 ### document-agent · ug-document qa
 - **On health-policy.pdf, about a cashless claim, the hospital desk, pre-authorisation or the TPA:** completed. Quote from Section 9, Cashless claim (p.6):

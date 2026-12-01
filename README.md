@@ -34,8 +34,8 @@ What a first run finds in the synthetic Sharma family:
 Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing**, and points to its source file and page, or to the moment in the voice note. Every preview, map and report opens with one **headline line** and a **readiness score** ("Readiness: N of M checks"), followed by the fixes that would raise it most.
 
 Also built for the finals:
-- **Emergency card:** a one-page "If something happens to…" summary of urgent actions, contacts and where the originals are, saved only after the owner approves it.
-- **Family Papers album:** a smart photo album that keeps collecting new document photos by their text. It never searches for identity terms.
+- **Emergency card:** the Family Map is for understanding; the emergency card is for the moment you don't have time to understand. One "If something happens to…" page of urgent actions, contacts and where the originals are, saved only after the owner approves it.
+- **Family Papers album:** a smart photo album that takes in new document photos matching its terms as the NAS indexes them. It never searches for identity terms.
 - **Family viewer:** an optional [companion container](companion/README.md) for the NAS Docker app that shows the card and map on any phone at home. Phone numbers are tap-to-call, and it is read-only and password-protected.
 - **Any family's papers:** a nominee or a beneficiary, a PPF or a 401(k), a home loan or a mortgage. Voice notes can be in English, Chinese, German, Japanese, Hindi or a mix, and a non-English sentence keeps its original next to the translation.
 
@@ -81,6 +81,7 @@ A test checks every action the Skill names against UGREEN's 84-action capability
 - **Original files are never edited.** Every map is a new version, and nothing is overwritten.
 - **Never grants, changes or works around access.** No access means it explains and stops.
 - **Every rule maps to a clause** of UGREEN's Skill Content Safety and Publishing Guidelines. See [`docs/rules-audit.md`](docs/rules-audit.md).
+- **Misuse inside the family** is the real risk for a map like this. [`docs/threat-model.md`](docs/threat-model.md) covers who could misuse it, how each risk is bounded, and what Chaabi cannot do.
 
 ## Try it on a NAS
 
@@ -160,14 +161,14 @@ Round 1 provides no hardware, so Chaabi was rehearsed:
 
 | Scenario | What it proves |
 |---|---|
-| S1 Set up | Full map from the Sharma family; nominee Conflict; village land Missing; ID card never opened |
+| S1 Set up | Full map from the Sharma family; nominee Conflict; village land Missing; ID card never opened; headline line and readiness score; Family Papers album and emergency card saved |
 | S2 What if Papa is in hospital | Plan quotes the cashless-claim steps and TPA number from the policy, p.6 |
 | S3 No access | A family member without access is told why, and nothing else happens |
 | S4 Failures | Offline folder, unreadable file and failed searches are labelled, never invented |
 | S5 Translation declined | The Hindi original is kept and labelled Not translated |
 | S6 Change check | A new file is detected, and a same-day update is saved as version 2 without touching version 1 |
 
-The recorded results are rehearsals of earlier drafts. They use the project's former name, Next of Kin, and predate the move to kit 0.7.7, which replaced `collect-evidence` with `process-materials` and changed transcription, translation and save naming. The finals runs on a real UGREEN AI NAS supersede them.
+S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). The S1 re-run surfaced one real gap: the search for mentioned items could be handed a file holding passwords. That is now fixed in the Skill and covered by a test; the recorded S1 shows the run that found it. S3 to S6 are rehearsals of earlier drafts: they use the project's former name, Next of Kin, and predate kit 0.7.7. Runs on a real UGREEN AI NAS supersede all of them.
 
 ## Status
 
