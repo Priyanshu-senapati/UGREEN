@@ -9,7 +9,7 @@
    - Browser at 125% zoom, notifications and bookmarks hidden, about 2 seconds of stillness before and after each action.
    - Never show the temporary NAS password or the login page.
 2. **Record the voice-over** as one separate audio file, `voiceover.m4a` (a phone voice memo in a quiet room is fine).
-   - Read the five sections of the voice-over in [`docs/finalist-day.md`](../docs/finalist-day.md#demo-video-english-aim-for-3-minutes), in order, with the real numbers filled in.
+   - Read the five sections of the voice-over in [`docs/finalist-day.md`](../docs/finalist-day.md#demo-video-english-up-to-3-minutes), in order, with the real numbers filled in.
    - Leave about **3 seconds of silence between sections** (the script splits there), and 5 seconds of silence at the end.
    - If you fluff a line, pause, and read the whole section again. Say which take to use.
 3. **Put everything in one folder**, `C:\Users\priyanshu\Videos\chaabi-raw\`, and say "the footage is in".

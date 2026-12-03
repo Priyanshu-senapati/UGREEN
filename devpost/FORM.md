@@ -38,8 +38,10 @@ UGREEN AI NAS, UGOS, Uliya, Uliya Skill Kit, Markdown, Python, pytest, Playwrigh
 
 ## Finals update (after the NAS test day)
 
+Final deadline: **Sunday 6 Dec 2026, 11:45 pm PT, which is Monday 7 Dec, 1:15 pm IST.** Use the submission link from the finalist access email, and do not share it.
+
 - **Project story:** paste the updated `devpost/about.md`, with the real results from the test day added under "What's next".
-- **Demo video:** upload the video recorded on the NAS and add its URL.
+- **Demo video:** upload the video recorded on the NAS to YouTube as **Public**, up to 3 minutes, in English (the captions are burned in), and add its URL.
 - **Skill package:** rebuild `dist/chaabi.zip` from the final Skill and upload it.
 - **Repository link:** https://github.com/Priyanshu-senapati/UGREEN (public).
 - Follow the finalist email wherever its fields differ from this list.

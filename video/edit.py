@@ -26,6 +26,7 @@ AUDIO_EXT = {".m4a", ".mp3", ".wav", ".aac", ".ogg", ".opus", ".flac"}
 SECTION_GAP = 2.0  # a pause this long (seconds) between voice-over sentences starts a new section
 PAD_BEFORE, PAD_AFTER = 0.25, 0.45  # breathing room around each voice-over section
 MAX_SPEED = 16.0
+MAX_LENGTH = 180.0  # UGREEN accepts a final demo video of up to 3 minutes
 MONO = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono"
 VOCABULARY = ("Chaabi, Uliya, UGREEN AI NAS, Family Map, Ramesh Sharma, Priya, Sunita, Suresh, TPA, "
               "Jeevan Suraksha Life, nominee, premium.")
@@ -144,6 +145,15 @@ def check_edl(edl: dict, sections: list[dict], durations: dict[str, float],
                     and rect[0] >= 0 and rect[1] >= 0 and rect[0] + rect[2] <= W and rect[1] + rect[2] * 9 / 16 <= H):
                 problems.append(f"{where}: zoom rect must be [x, y, width] inside the {W}x{H} frame")
     return problems
+
+
+def length_problem(plans: list[dict]) -> str | None:
+    """Why the planned cut is too long for the final submission, or None if it fits."""
+    total = sum(plan["length"] for plan in plans)
+    if total <= MAX_LENGTH:
+        return None
+    return (f"The cut runs {total:.1f} s; the final video must be at most {MAX_LENGTH:.0f} s (3 minutes). "
+            "Shorten or drop scenes in the edit list.")
 
 
 def zoom_expr(rect: list[float], at: float, dur: float, back: float | None = None) -> str:
@@ -443,6 +453,9 @@ def render(edl_path: Path, fast: bool) -> Path:
     if problems:
         raise SystemExit("Fix the edit list:\n- " + "\n- ".join(problems))
     plans = scene_plan(edl, sections)
+    too_long = length_problem(plans)
+    if too_long:
+        raise SystemExit(too_long)
     pngs = work / "overlays"
     pngs.mkdir(exist_ok=True)
     overlay_pngs(plans, pngs)

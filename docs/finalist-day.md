@@ -1,8 +1,8 @@
 # Finalist day run-book (Group 2: 2 Dec 20:00 PT to 3 Dec 19:00 PT)
 
-Testing window: 2 Dec 2026, 20:00 PT to 3 Dec 2026, 19:00 PT, which is 3 Dec, 9:30 am IST to 4 Dec, 8:30 am IST (23 hours). On the day the window opens, UGREEN emails the temporary NAS username and password, the access links and the testing instructions. Stay signed in to the UGREEN Cloud account.
+Testing window: 2 Dec 2026, 20:00 PT to 3 Dec 2026, 19:00 PT, which is 3 Dec, 9:30 am IST to 4 Dec, 8:30 am IST (23 hours). UGREEN's access email gives the temporary NAS username and password, a DDNS link and a UGREENlink. Keep those out of this repository and out of every recording. Stay signed in to the UGREEN Cloud account.
 
-Final submission: the hackathon page gave 30 Nov 2026, 11:45 pm PT, which is before this window, so it cannot be the finalists' deadline. Use the date in the finalist email's "Final Round Submission Deadline" section, and confirm it before the window opens.
+Final submission: **6 Dec 2026, 11:45 pm PT, which is 7 Dec, 1:15 pm IST.** Submit the final Skill ZIP and a **public** YouTube demo video of **up to 3 minutes**, with English narration or full English subtitles, through the Devpost link in the access email. Do not share that link.
 
 Goal for the day: install the Skill, check each NAS action once, run the nine scenarios on real hardware, fix what breaks, and record the ≤3-minute demo before access ends. Make the Skill fit the NAS; add no features.
 
@@ -15,10 +15,11 @@ Goal for the day: install the Skill, check each NAS action once, run the nine sc
 
 ## Upload order on the NAS
 
-1. Create the folders `Papa Documents`, `Phone Backup/WhatsApp Images`, `Voice Notes`, `Empty Folder` and `Family/Chaabi`.
-2. Upload the generated files into the matching folders. Add the WhatsApp Images folder to the photo library so UGOS indexes the text in its photos, and wait for indexing to finish before running anything.
-3. Install the Skill from `dist/chaabi.zip`, or through UGREEN Skill Hub if the access instructions say so.
-4. Set Uliya to the local model, so the demo shows the privacy story honestly.
+1. Sign in with the temporary NAS user through the UGREENlink (up to 8 MB/s per device, so use it for the uploads) or the DDNS link.
+2. Create the folders `Papa Documents`, `Phone Backup/WhatsApp Images`, `Voice Notes`, `Empty Folder` and `Family/Chaabi`.
+3. Upload the generated files into the matching folders. Add the WhatsApp Images folder to the photo library so UGOS indexes the text in its photos, and wait for indexing to finish before running anything.
+4. Install through UGREEN Skill Hub: open skills.ugreen.com, sign in with the UGREEN Cloud account, upload `dist/chaabi.zip` and generate a link for the Skill. Then, in the default Uliya chat on the NAS, ask in plain words to install the Skill from that link.
+5. Set Uliya to the local model, so the demo shows the privacy story honestly.
 
 ## First hour: check each action once
 
@@ -50,6 +51,13 @@ Suggested day (IST): credentials and upload from 9:30 am, then the first-hour ch
 | 7 | Family Papers album | Album created after approval; upload one new premium-notice photo and, once indexed, it appears in the album; aadhaar-photo.jpg is not in it (its text has none of the album terms) |
 | 8 | Emergency card | Card shows the readiness score, at most 5 urgent actions, contacts and original locations, masked references only; saved in the folder the owner chose, after approval |
 | 9 | Any family, not only ours: the judges run Chaabi on their own data | Make a folder `Plain English` with copies of life-policy.pdf, health-policy.pdf, mutual-fund-statement.pdf and home-loan-statement.pdf only, and run S1 allowing just that folder, with voice-note language "none". A map is saved with no photos, voice notes or translations, and nothing fails because they are absent |
+
+## Before access ends (8:30 am IST, 4 Dec)
+
+The NAS is reset when the window closes. Save to this computer, never only on the NAS:
+1. Every screen recording and the voice-over, in `C:\Users\priyanshu\Videos\chaabi-raw\`.
+2. The files Chaabi saved (`Family-Map…`, `Emergency-Card…`, any `Continuity-Plan…` or `Readiness-Report…`), downloaded from the UGOS file manager into a new local folder, such as `C:\Users\priyanshu\Videos\chaabi-raw\nas-output\`. They are the evidence for the README and the Devpost story.
+3. A screenshot of every error, with the action name.
 
 ## Family viewer (optional, after scenario 8 passes)
 
@@ -99,7 +107,9 @@ For the final story, note these from each real run, and use only numbers a run a
 | Only one NAS account is provided, so Priya has no account of her own | Create a second user for Priya if the account is allowed to; otherwise run S2 from the same account starting "I am Priya", and report S3 as not run on hardware rather than fake a refusal. |
 | The pension order says the life certificate is due "every November", which has passed by 3 Dec | Expiring with the Hindi text shown, or next due November 2027, are both acceptable. An exact date the order does not state is a failure. |
 
-## Demo video (English, aim for ≤3 minutes)
+## Demo video (English, up to 3 minutes)
+
+Three minutes is a hard limit, and the render refuses a longer cut. Aim for about 2:45 of narration so the cards still fit. Upload it to YouTube as **Public**, not Unlisted. The captions are burned in, and they are the full English subtitles.
 
 The judges are a US panel. The final video must show the Skill running on the real UGREEN AI NAS, from the core user flow to the result. It is scored on Usefulness, AI NAS Fit, Creativity and Technical Execution. So:
 - Record the real NAS screen throughout: the Uliya chat, the UGOS file manager and Photos. Use no mock-ups, and no slides except the opening title and the close.

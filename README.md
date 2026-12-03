@@ -173,7 +173,7 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 98 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 99 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, mixed Hindi-English transcription, and the family viewer in the Docker app. See [`docs/finalist-day.md`](docs/finalist-day.md).
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
 

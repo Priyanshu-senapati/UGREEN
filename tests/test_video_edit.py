@@ -79,3 +79,9 @@ def test_check_edl_reports_every_problem_at_once():
     good = {"project": {"voiceover": "vo.m4a"},
             "scene": [{"card": "title", "section": 1}, {"clip": "x.mp4", "in": 0, "out": 30, "duration": 4}]}
     assert edit.check_edl(good, ONE_SECTION, {"x.mp4": 60.0}) == []
+
+
+def test_cut_longer_than_three_minutes_is_refused():
+    # UGREEN's final submission allows a demo video of up to 3 minutes
+    assert edit.length_problem([{"length": 120.0}, {"length": 60.0}]) is None
+    assert "at most 180 s" in edit.length_problem([{"length": 120.0}, {"length": 60.5}])
