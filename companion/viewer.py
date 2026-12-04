@@ -151,6 +151,8 @@ def tile(part: str) -> str:
 
 def render(md: str) -> str:
     """Render the Markdown subset Chaabi writes: headings, tables, lists, quotes and the headline line."""
+    if "\n" not in md.strip():  # the NAS save strips line breaks, so the Skill marks them as a literal \n
+        md = md.replace("\\n", "\n")
     out: list[str] = []
     para: list[str] = []
     rows: list[str] = []

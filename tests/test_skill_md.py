@@ -127,9 +127,16 @@ def test_versioned_save_checks_destination_first():
     assert any("Family-Map" in i and "destination folder" in i for i in _delegate_for("ug-filesystem find"))
     saves = _delegate_for("save-text")
     # catalog 2.2.0: save-text appends a timestamp to filename-hint, so the returned path is the name
-    assert saves and all("filename-hint" in i and "Return the saved file path" in i for i in saves)
-    assert "full approved map text" in saves[0]
-    assert any("previous map" in i for i in _delegate_for("ug-filesystem stat"))
+    assert saves and all("filename-hint" in i and "return the saved file path" in i.lower() for i in saves)
+    # NAS 4 Dec 2026: a described text ("the approved map text") or a content-ref saved only a title or the
+    # voice-note transcripts, and line breaks and double quotes were stripped (an append via file-agent failed),
+    # so every save carries the whole text itself, as one line with literal backslash-n markers, and is read back
+    assert all(i.endswith("never a content reference: ...") and "exactly the following text" in i for i in saves)
+    assert "full approved map text in one request" in read(SKILL) and "content reference instead" not in read(SKILL)
+    assert "no double quotes, dollar signs" in read(SKILL) and r"read each \n as a line break" in read(SKILL)
+    assert not _delegate_for("ug-filesystem echo")
+    assert any("previous map" in i and "ug-filesystem cat" in i for i in _delegate_for("ug-filesystem stat"))
+    assert "Never repeat a save" in read(SKILL) and "Never repeat the save by yourself" in read(SKILL)
 
 
 ACTION_REF = re.compile(r"`?(ug-[a-z]+)`?\s+`?([a-z]+(?:-[a-z]+)*)")
@@ -207,3 +214,22 @@ def test_reconcile_documents_only_and_partial_copies():
     text = read(SKILL)
     assert all("document files only" in i for i in _delegate_for("reconcile"))
     assert "a field missing from a partial copy is not a difference" in text
+
+
+def test_each_step_runs_once():
+    # NAS 4 Dec 2026: the local model re-ran photo reads in a loop after they had succeeded
+    text = read(SKILL)
+    assert "Run each step once" in text and "never run a step that is done again" in text
+    assert "retry it at most once" in text
+
+
+def test_preview_keeps_every_result_and_chat_stays_short():
+    # NAS 4 Dec 2026: in a long chat the local model looped on photo reads, then built the preview from only the
+    # last step, dropping voice-note facts, the photo premium notice (Expiring) and the village land Missing
+    text = read(SKILL)
+    assert "a long chat makes the model repeat steps and forget results" in text
+    assert "Never rebuild the map from only the latest step" in text and "within 30 days" in text
+    assert "Send every listed photo and scanned paper in one request, and read each one once" in text
+    assert "read it in step 6 with the photos" in text
+    assert "A sentence that only says where an item is kept does not show the item" in text
+

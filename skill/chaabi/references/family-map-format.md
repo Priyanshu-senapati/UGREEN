@@ -5,6 +5,7 @@ The Family Map is one Markdown file per version. It is the only memory Chaabi ke
 ## File naming and versions
 
 - Save each new map with the file name prefix `Family-Map`. The NAS save action appends a timestamp, and the file name it returns is the name of that version.
+- The NAS save keeps a text on one line and drops double quotes, so the saved file is one line with the two characters \n wherever a line break belongs, and it uses no double quotes, dollar signs or backticks. The family viewer and Chaabi read each \n as a line break.
 - Previous versions are never overwritten. Every update is a new file, and the header of the new file names the previous version.
 - The map is saved only after the owner approves it, in the destination the owner chose: a **Private Map** folder or a **Family Continuity Map** folder.
 
@@ -86,7 +87,7 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 ## 7. Sources and changes
 
 - **Sources:** a numbered list, `S1`, `S2`, …, each with the file path relative to its allowed folder, the file type and the last-modified date. Change checks compare against this list.
-- **Skipped:** counts only (for example "212 photos without matching text"), never names of personal photos.
+- **Skipped:** counts only, using the real number the photo search reported, never names of personal photos. If the search did not report a number, write "not counted".
 - **Changes since the previous version**, grouped as: new file · file modified · fact changed · conflict resolved · new conflict.
 
 ## Fact labels

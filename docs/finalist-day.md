@@ -107,6 +107,25 @@ For the final story, note these from each real run, and use only numbers a run a
 | Only one NAS account is provided, so Priya has no account of her own | Create a second user for Priya if the account is allowed to; otherwise run S2 from the same account starting "I am Priya", and report S3 as not run on hardware rather than fake a refusal. |
 | The pension order says the life certificate is due "every November", which has passed by 3 Dec | Expiring with the Hindi text shown, or next due November 2027, are both acceptable. An exact date the order does not state is a failure. |
 
+## Results from the NAS (3–4 Dec 2026)
+
+Hackathon NAS, local Qwen 3.5 35B, synthetic Sharma family. Skill Hub install failed with gRPC 10604 "Skill name does not match" (the Hub name was "Chaabi", SKILL.md says "chaabi"); the renamed version stayed in review, so every run used the fallback: SKILL.md and two references pasted into Uliya in 7 messages (the chat limit is 10,000 characters).
+
+| Check | Result |
+|---|---|
+| Consent, local model, named folders | Pass. All consent questions asked; answered in one message with absolute paths. |
+| Documents read | Pass after the fix to read in full: holder, nominee, dates and amounts with pages. |
+| Nominee **Conflict** | Pass after adding the targeted nominee check: wife on the policy (2009), daughter on the change letter (2021). |
+| Photos | Partial. The photo agent refused a folder-limited text search; with the photos named, vision read the premium notice (INR 24,860 due 15 Dec 2026) and the FD receipt (nominee Arjun). It then re-read them in a loop until stopped. |
+| Voice notes | Pass in English, word for word with timestamps. Hindi ("other" or "unspecified") is refused by the NAS, so voice note 1 was re-recorded in English for the test. |
+| Hindi pension order (scan) | Fail: reported unreadable. |
+| Preview | Pass after a re-prompt: in the long chat the first preview dropped the voice-note and photo facts; asked to rebuild from every result, it showed 9 items, Conflict 1, Expiring 1, Missing 2, Readiness 7 of 10, with sources. Known errors: the daughter's nomination cited to a voice note instead of the letter, "Unverified 0", and "212 photos" copied from the format example. |
+| Save | The first saves wrote only a title or the voice-note transcripts. Tests showed save-text keeps text on one line and drops double quotes, and that a whole map arrives intact when written with literal \n markers. The map (5,208 bytes) was then saved from a fresh chat; the long chat had run out of context. |
+| What if Papa is in hospital | Pass with one nudge: a phased plan from the saved map, and the health policy quoted from page 6 (pre-authorisation within 24 hours of an emergency admission, TPA helpline). The Skill's own save wrote the Continuity Plan (3,414 bytes). |
+| Not run | Installed Skill, emergency card, Family Papers album, tags, readiness check, family viewer in Docker. |
+
+Every failure above led to a Skill fix with a test: absolute paths, scans read by the photo agent, a folder-limit fallback for photo search, full-content reads, the nominee check, per-note language, the one-line save with read-back, "run each step once", a short chat, and a preview built from every result.
+
 ## Demo video (English, up to 3 minutes)
 
 Three minutes is a hard limit, and the render refuses a longer cut. Aim for about 2:45 of narration so the cards still fit. Upload it to YouTube as **Public**, not Unlisted. The captions are burned in, and they are the full English subtitles.
@@ -121,15 +140,15 @@ The judges are a US panel. The final video must show the Skill running on the re
 - Cards: `media/video/00-title.png` over the first line, `01-on-the-nas.png` for 3 seconds as the core flow starts, and `02-close.png` under the last line. Re-render them with `.venv/Scripts/python media/make_video_cards.py`.
 - Editing is scripted: record the screen and the voice-over as [`video/README.md`](../video/README.md) describes, drop the files in `C:\Users\priyanshu\Videos\chaabi-raw\`, and hand them over. The pipeline cuts, captions, labels and mixes the video. Send scenarios 1 and 2 as soon as they are recorded, so a first cut is ready while the rest run.
 
-Fill each [bracket] from the real run, and drop any line whose scenario did not pass.
+The script below matches what the NAS actually did on 4 Dec 2026 (fallback run: the Skill pasted into Uliya, local Qwen 3.5 35B). It claims nothing that did not happen on screen: no Hindi translation, no smart album, no emergency card. Close with the card "Recorded on the UGREEN AI NAS with the local model. Waits sped up; some steps were re-prompted during testing."
 
-1. **0:00–0:20 · The problem (Usefulness).** Screen: the family's folders in the UGOS file manager.
-   > "Every family has one person who knows where everything is: the insurance policies, the bank deposits, the land papers, the locker key. When that person is suddenly in hospital, the family still has the papers on their NAS, but not the context. Chaabi is a Skill for the UGREEN AI NAS that turns those files into a plan."
-2. **0:20–1:10 · The core flow, live (AI NAS Fit, Technical Execution).** Screen: the Uliya chat during setup, with captions naming each capability.
-   > "This invented family keeps its papers in English and Hindi. Ramesh says 'Set up Chaabi', names three folders and keeps the local model. There is no form to fill in. On the NAS, Uliya's agents read his PDFs, use the photo library's text index to find a premium notice among [36] phone images, transcribe his voice notes and translate a Hindi pension order. His ID card and family photos are never opened."
-3. **1:10–1:50 · The result (Usefulness, Creativity).** Screen: the preview's headline line (hold on it for 3 seconds), the findings, the approval, then the saved map in the file manager.
-   > "Here is what nobody knew. Two different nominees for the same life policy. Village land papers mentioned in a voice note, and found in no folder. A premium due in twelve days. Every line cites its source: the file and page, or the moment in the voice note. Readiness: [N] of [M] checks, with the three fixes that matter most. Ramesh approves, and the Family Map is saved on the NAS."
-4. **1:50–2:35 · The day it matters (Usefulness).** Screen: Priya's question, the plan, then the emergency card on a phone.
-   > "Now Papa is in hospital. His daughter Priya asks what to do. Chaabi answers from their own health policy, page six: the cashless-claim steps and the helpline number. The Family Map is for understanding. The emergency card is for the moment you don't have time to understand: one page, on her phone." (If the family viewer passed, show the card in it on a real phone; otherwise show it in the UGOS file manager.)
-5. **2:35–3:00 · Safety and close (Technical Execution).** Screen: the local model setting, an approval prompt, then the Family Papers album if scenario 7 passed.
-   > "It runs on the NAS with the local model. Nothing is written without approval, ID numbers are masked, and original files are never edited. A smart album takes in new document photos as the NAS indexes them. Chaabi: the key to everything Papa knew."
+1. **0:00–0:20 · The problem (Usefulness).** Screen: the family's folders on the NAS.
+   > "Every family has one person who knows where everything is: the insurance policies, the fixed deposits, the land papers, the locker key. When that person is suddenly in hospital, the papers are still on the family NAS, but the knowledge isn't. Chaabi is a Skill for the UGREEN AI NAS that turns those files into a plan."
+2. **0:20–1:10 · The core flow, live (AI NAS Fit, Technical Execution).** Screen: "Set up Chaabi", the consent questions, the agents at work, the voice-note transcript.
+   > "This is a made-up family, on the real NAS, with its local model. Ramesh says 'Set up Chaabi', gives his consent and names three folders. There's no form to fill in. Uliya's agents read his policies and statements, pull the details off a premium notice and a deposit receipt in his phone photos, and transcribe his voice notes word for word, with timestamps. His ID card is never opened, and the password file is flagged, never copied."
+3. **1:10–1:50 · The result (Usefulness, Creativity).** Screen: the headline line (hold 3 seconds), the At a glance table, the item cards, the findings, then the saved map.
+   > "Here's what nobody knew. The life policy names his wife as nominee, but a 2021 letter changed it to his daughter: a conflict to settle with the insurer. A premium of twenty-four thousand rupees is due in eleven days. The village land papers are mentioned in a voice note, and found in no folder. Every fact carries its source: the file and page, or the second in the voice note. Readiness: seven of ten checks. The Family Map is saved on the NAS, where the family can read it."
+4. **1:50–2:35 · The day it matters (Usefulness).** Screen: Priya's question, the plan, the page 6 answer, the saved plan.
+   > "Now Papa is in hospital. His daughter Priya asks what to do. Chaabi builds a plan for the first twenty-four hours, the first week and beyond, and answers from their own health policy, page six: get pre-authorisation within twenty-four hours of an emergency admission, and here is the helpline number. Then it saves the plan next to the map."
+5. **2:35–2:55 · Safety and close (Technical Execution).** Screen: the local model selector, an Allow once prompt, masked numbers, then the close card.
+   > "Everything runs on the NAS, with the local model. Nothing is written without approval, account numbers are masked to the last four digits, and original files are never touched. Chaabi: the key to everything Papa knew."

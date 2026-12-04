@@ -32,6 +32,14 @@ def test_render_headline_chips_and_escaping():
     assert "<table>" in out and "|---|" not in out
 
 
+def test_one_line_map_from_the_nas_save_renders_as_lines():
+    # NAS 4 Dec 2026: save-text strips line breaks, so the Skill writes the map with literal \n markers
+    one_line = MAP.strip().replace("\n", "\\n")
+    assert viewer.render(one_line) == viewer.render(MAP.strip())
+    # a normal multi-line file keeps a literal backslash-n as text
+    assert "a \\n b" in viewer.render("a \\n b\n\nc")
+
+
 def test_phone_numbers_are_tappable_but_dates_are_not():
     out = viewer.render("- Agent R. Kulkarni 98450 00000 · Verified\n- TPA helpline 1800-000-4455\n\n"
                         "Saved 2026-11-10 10:42, premium ₹24,860, voice note S9 00:14–00:22")

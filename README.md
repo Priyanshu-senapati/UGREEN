@@ -4,7 +4,8 @@
 
 <p align="center">
 A Skill for the <b>UGREEN AI NAS</b> · <b>Top-30 finalist</b>, UGREEN AI NAS Hackathon 2026 (Open Innovation)<br>
-<a href="#see-it">See it</a> · <a href="#how-it-uses-the-nas">How it uses the NAS</a> · <a href="skill/chaabi/references/setup-and-usage.md">Set it up</a> · <a href="#privacy-by-design">Privacy</a> · <a href="#for-developers">For developers</a>
+<b>Tested on a real UGREEN AI NAS with its local model.</b> No forms, no cloud, nothing to type in.<br>
+<a href="#tested-on-a-real-ugreen-ai-nas">See it on the NAS</a> · <a href="#install">Install</a> · <a href="#how-it-uses-the-nas">How it uses the NAS</a> · <a href="#privacy-by-design">Privacy</a> · <a href="#for-developers">For developers</a>
 </p>
 
 ---
@@ -34,12 +35,40 @@ What a first run finds in the synthetic Sharma family:
 Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing**, and points to its source file and page, or to the moment in the voice note. Every preview, map and report opens with one **headline line** and a **readiness score** ("Readiness: N of M checks"), followed by the fixes that would raise it most.
 
 Also built for the finals:
-- **Emergency card:** the Family Map is for understanding; the emergency card is for the moment you don't have time to understand. One "If something happens to…" page of urgent actions, contacts and where the originals are, saved only after the owner approves it.
-- **Family Papers album:** a smart photo album that takes in new document photos matching its terms as the NAS indexes them. It never searches for identity terms.
-- **Family viewer:** an optional [companion container](companion/README.md) for the NAS Docker app that shows the card and map on any phone at home. Phone numbers are tap-to-call, and it is read-only and password-protected.
-- **Any family's papers:** a nominee or a beneficiary, a PPF or a 401(k), a home loan or a mortgage. Voice notes can be in English, Chinese, German, Japanese, Hindi or a mix, and a non-English sentence keeps its original next to the translation.
+- **Family viewer:** an optional [companion container](companion/README.md) for the NAS Docker app that shows the map and card on any phone at home. Phone numbers are tap-to-call, and it is read-only and password-protected. It already opens the map saved on the real NAS (below).
+- **Emergency card:** the Family Map is for understanding; the emergency card is for the moment you don't have time to understand. One "If something happens to…" page of urgent actions, contacts and where the originals are, saved only after the owner approves it. *Built and rehearsed; not yet run on the NAS.*
+- **Family Papers album:** a smart photo album that takes in new document photos matching its terms as the NAS indexes them. It never searches for identity terms. *Built and rehearsed; not yet run on the NAS.*
+- **Any family's papers:** a nominee or a beneficiary, a PPF or a 401(k), a home loan or a mortgage. The NAS transcribes voice notes in English, Chinese, German and Japanese; a note in another language is marked Not transcribed and the rest carry on. A non-English sentence in a document keeps its original next to the translation.
 
-## See it
+## Tested on a real UGREEN AI NAS
+
+On 3–4 December 2026, Chaabi ran on the hackathon's UGREEN AI NAS with its **local Qwen 3.5 35B model**, on the synthetic Sharma family's PDFs, phone photos and voice notes. Everything below is real output from that NAS.
+
+<table>
+<tr>
+<td width="50%"><img src="media/nas-01-family-map-preview.png" alt="The Family Map preview in Uliya on the NAS: the headline line 'Found 9 items in 8 files · Conflict 1 · Expiring 1 · Missing 2 · Readiness: 7 of 10 checks' and the At a glance table with a nominee conflict on the life policy"></td>
+<td width="50%"><img src="media/nas-02-hospital-plan.png" alt="The hospital plan in Uliya on the NAS: cashless claim steps quoted from page 6 of the family's health policy, with pre-authorisation within 24 hours of an emergency admission and the TPA helpline"></td>
+</tr>
+<tr>
+<td><sub><b>"Set up Chaabi."</b> The Family Map preview, built by Uliya's agents from the family's own files.</sub></td>
+<td><sub><b>"Papa is in hospital. What should we do?"</b> The plan quotes their own health policy, page 6.</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="media/nas-03-saved-map-viewer.png" alt="The Family Map file saved on the NAS, opened unedited in Chaabi's family viewer on two phones, with coloured Conflict, Expiring, Missing and Gap labels" width="85%"></p>
+
+**What it found, on its own files:**
+- **Conflict:** the life policy names his wife as nominee; a 2021 letter changed it to his daughter.
+- **Expiring:** a premium of INR 24,860 due 15 Dec 2026, read from a phone photo of the notice.
+- **Missing:** village land papers that a voice note says are "kept with Suresh", found in no folder.
+- **Gaps:** no will, and a mutual fund with no registered nominee. A fixed deposit read from a receipt photo, with its nominee.
+- **Safe:** the password file was flagged and never copied; account numbers appear only as their last 4 digits.
+
+**What it saved on the NAS:** the approved Family Map, through Uliya's save tool in a fresh chat after the long set-up chat ran out of room, and, for the hospital question, a Continuity Plan written by the Skill's own save step.
+
+**What needed help, and what we fixed.** The Skill could not be installed through Skill Hub during the test window (a naming check, now fixed), so it ran by pasting its instructions into Uliya. In that long chat the local model sometimes skipped a step, re-ran a finished one, or lost earlier results, and a few steps were re-prompted by hand. Each problem is now fixed in the Skill and covered by a test: absolute folder paths up front, a dedicated nominee check, a photo-search fallback, a save that carries the whole text and reads it back, "run each step once", and a preview built from every result. The full record is in [`docs/finalist-day.md`](docs/finalist-day.md#results-from-the-nas-34-dec-2026).
+
+## See it in the design
 
 <table>
 <tr>
@@ -76,17 +105,23 @@ A test checks every action the Skill names against UGREEN's 84-action capability
 ## Privacy by design
 
 - **Owner consent first.** A cloud model, or a "not sure" answer, needs a separate explicit yes; the local model is recommended.
-- **Only the folders the owner names.** Document photos are found through the NAS photo text index, so personal photos are never opened, and an identity image is recorded by location only.
+- **Only the folders the owner names.** Document photos are found through the NAS photo text index, and only results inside the named folders are kept, so personal photos are never opened. An identity image is recorded by location only.
 - **Masked and minimal.** Identifiers show only their last 4 characters (`XXXX-4821`). Passwords, PINs and OTPs are never copied.
 - **Original files are never edited.** Every map is a new version, and nothing is overwritten.
 - **Never grants, changes or works around access.** No access means it explains and stops.
 - **Every rule maps to a clause** of UGREEN's Skill Content Safety and Publishing Guidelines. See [`docs/rules-audit.md`](docs/rules-audit.md).
 - **Misuse inside the family** is the real risk for a map like this. [`docs/threat-model.md`](docs/threat-model.md) covers who could misuse it, how each risk is bounded, and what Chaabi cannot do.
 
-## Try it on a NAS
+## Install
 
-1. Install `dist/chaabi.zip` (built below) as a Skill on the UGREEN AI NAS.
-2. Follow the [setup and usage guide](skill/chaabi/references/setup-and-usage.md), which ships inside the package: arrange the folders, let the photo library finish indexing, and say **"Set up Chaabi for my family"**.
+1. **From Skill Hub:** Chaabi is published as `49518746/chaabi` (the fixed version is in review). In Uliya, say:
+
+   ```text
+   Please install 49518746/chaabi according to https://api.ugnas.com/api/system/install/ugreen-skillhub.md
+   ```
+
+   Or upload `dist/chaabi.zip` (built below) as a Skill.
+2. Follow the [setup and usage guide](skill/chaabi/references/setup-and-usage.md), which ships inside the package: arrange the folders, let the photo library finish indexing, and say **"Set up Chaabi for my family"**. Keep Uliya on the local model.
 3. Optionally, run the [family viewer](companion/README.md) from the NAS Docker app.
 
 ## For developers
@@ -151,9 +186,9 @@ devpost/                   Devpost project story and form checklist
 docs/                      Design spec, implementation plan, rules audit, finalist-day run-book
 ```
 
-## How it was tested without a NAS
+## How it was rehearsed before the NAS
 
-Round 1 provides no hardware, so Chaabi was rehearsed:
+Round 1 provides no hardware, so Chaabi was first rehearsed in simulation. The real NAS run [above](#tested-on-a-real-ugreen-ai-nas) supersedes these rehearsals.
 
 1. A fresh AI agent plays the Uliya runtime, following [`tests/simulations/harness.md`](tests/simulations/harness.md).
 2. It reads `SKILL.md` literally and receives scripted results from the NAS agents. It never sees the tests.
@@ -173,9 +208,10 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 99 automated tests pass, including one that checks every action the Skill names against that catalog.
-- **Still needs real-NAS validation (finalist day):** photo text search, extraction from scans, translation approval, save naming, mixed Hindi-English transcription, and the family viewer in the Docker app. See [`docs/finalist-day.md`](docs/finalist-day.md).
-- **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 102 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Real NAS, 3–4 Dec 2026:** set-up and the hospital plan ran end to end on the hackathon NAS with the local model, and the map and plan were saved there ([details](#tested-on-a-real-ugreen-ai-nas)). The fixes from that run are in this version.
+- **Still to validate on the NAS:** the installed Skill from Skill Hub, the emergency card, the Family Papers album, reading a Hindi scan, and the family viewer inside the Docker app.
+- **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages as the NAS speech models add them.
 
 ## Disclosures
 

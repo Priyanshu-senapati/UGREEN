@@ -31,7 +31,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Precondition:** At least one folder named by the owner.
 - **Permissions:** Read access to each named folder for the person running the Skill.
 - **Agent and action:** file-agent, `ug-filesystem` `stat` (and `ug-filesystem` `ls` when a listing is needed).
-- **Expected output:** Accessible or not accessible, per folder.
+- **Expected output:** The absolute path, and accessible or not accessible, per folder. NAS actions need absolute paths; if the owner gave only folder names, ask once for the full paths, including the destination, and use them in every later operation.
 - **Approval:** None.
 - **Failure condition:** A folder cannot be opened.
 - **Recovery:** Tell the owner which folder could not be opened, and drop it from this run.
@@ -40,8 +40,8 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 3. Find documents and audio
 - **Precondition:** At least one accessible folder.
 - **Permissions:** Read access to the accessible folders only.
-- **Agent and action:** file-agent, `ug-filesystem` `find` (types documents and audio) and `ug-filesystem` `stat` for modified dates.
-- **Expected output:** Source list with path, type and last-modified date.
+- **Agent and action:** file-agent, `ug-filesystem` `find` (types documents, image and audio) and `ug-filesystem` `stat` for modified dates.
+- **Expected output:** Source list with path, type and last-modified date. An image in a folder that also holds documents is a scanned paper and is read in operation 6 with the photos, unless its file name says it is an identity document; images in image-only folders are left to operation 4.
 - **Approval:** None.
 - **Failure condition:** The search fails, or a folder returns an empty list.
 - **Recovery:** Report "no documents found in" that folder for an empty list. Report the failure for a failed search.
@@ -50,7 +50,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 4. Find document photos
 - **Precondition:** At least one accessible allowed folder. Scans and phone photos of documents can sit in any of them.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन), limited to the allowed folders.
+- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन), limited to the allowed folders. If a search cannot be limited to a folder, it runs without the limit and only results inside an allowed folder are kept.
 - **Expected output:** List of candidate photos whose indexed text matches.
 - **Approval:** None.
 - **Failure condition:** The action is unsupported or fails.
@@ -60,7 +60,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 5. Read documents
 - **Precondition:** The source list from operation 3.
 - **Permissions:** Read access to the listed files.
-- **Agent and action:** document-agent, `ug-document` `extract` (schema mixed or contract), in batches of at most 60 files.
+- **Agent and action:** document-agent, `ug-document` `extract` (schema mixed or contract, content-scope full), in batches of at most 60 files.
 - **Expected output:** Per file: item type, institution, reference (last 4 characters only), holder, nominee or beneficiary, dates, amounts with an as-of date, contacts, page; and for lines not in English, the original sentence.
 - **Approval:** None.
 - **Failure condition:** A file cannot be read, or a batch fails.
@@ -93,14 +93,14 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Agent and action:** knowledge-agent, `ug-knowledge` `audio-transcription`, with timestamps. The language is required: en for English, zh for Chinese, de for German, ja for Japanese, other for Hindi or any other single language, unspecified for mixed or unknown. The transcript is not saved to the NAS.
 - **Expected output:** A transcript with timestamped segments for each file.
 - **Approval:** The NAS may ask for approval. If it does, ask the owner.
-- **Failure condition:** Transcription fails.
-- **Recovery:** Keep the audio, label it **Not transcribed**, and list it.
+- **Failure condition:** Transcription fails, or the NAS refuses the language (on the test NAS only zh, en, de and ja were accepted).
+- **Recovery:** Keep the audio, label only that note **Not transcribed**, tell the owner which languages the NAS can transcribe, and list it.
 - **Continue:** Yes. Facts from voice notes are always **Unverified** until a document confirms them.
 
 ### 9. Cross-check the same item
 - **Precondition:** At least two sources describing the same reference number or the same property.
 - **Permissions:** Read access to those files.
-- **Agent and action:** document-agent, `ug-document` `reconcile` on those document files only. Facts read from photos are compared by the parent Skill.
+- **Agent and action:** first document-agent, `ug-document` `qa` (intent extraction, content-scope full) on every policy, account, deposit and investment document and every letter that changes one, asking which nominee each file names, for which reference number and on which page; a letter that changes the nominee of an item in another file describes the same item, and different nominees are a **Conflict**. Then document-agent, `ug-document` `reconcile` on document files with the same reference number or property only. Facts read from photos are compared by the parent Skill.
 - **Expected output:** Agreements and differences between the sources.
 - **Approval:** None.
 - **Failure condition:** The comparison fails.
@@ -128,9 +128,10 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Continue:** Stop.
 
 ### 12. Save the map
+- **Why in parts:** helper agents cannot see the chat. On the test NAS, a save described as "the approved map text", or a content reference, wrote only a title or the voice-note transcripts. A whole 2.6 KB text did arrive intact in one request, but on one line with double quotes dropped, and an append through file-agent failed. So the Skill puts the whole map into one instruction, as one line with the two characters \n wherever a line break belongs, and with no double quotes, dollar signs or backticks.
 - **Precondition:** Owner approval and a destination.
 - **Permissions:** Write access to the destination folder.
-- **Agent and action:** first file-agent, `ug-filesystem` `find` for existing Family-Map files in the destination, to work out the version number and the previous file. Then knowledge-agent, `ug-knowledge` `save-text` with the full approved map text as the content, the destination folder as the path and filename-hint Family-Map. The save action appends a timestamp to the hint, so a new map never overwrites an existing file.
+- **Agent and action:** first file-agent, `ug-filesystem` `find` for existing Family-Map files in the destination, to work out the version number and the previous file. Then knowledge-agent, `ug-knowledge` `save-text` with the whole map, written as one line with line-break markers, as the content (never a content reference), the absolute destination folder as the path and filename-hint Family-Map. The save action appends a timestamp to the hint, so a new map never overwrites an existing file.
 - **Expected output:** `verified=true` and the output file path, which is the name of this version.
 - **Approval:** The built-in approval of the save action.
 - **Failure condition:** The save fails or is not approved.
@@ -140,11 +141,11 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 13. Confirm the save
 - **Precondition:** The output file path from operation 12.
 - **Permissions:** Read access to the destination.
-- **Agent and action:** file-agent, `ug-filesystem` `stat` on the output file and on the previous map, if there is one.
-- **Expected output:** The file exists, with its size and time.
+- **Agent and action:** file-agent, `ug-filesystem` `stat` on the output file and on the previous map, if there is one, then `ug-filesystem` `cat` to return the first and last 300 characters of the output file.
+- **Expected output:** The file exists, with its size and time, and its text matches the approved map.
 - **Approval:** None.
-- **Failure condition:** The file is not found.
-- **Recovery:** Report "save could not be confirmed".
+- **Failure condition:** The file is not found, is much shorter than the map, or holds a title or description instead of the map.
+- **Recovery:** Report "save could not be confirmed" or "save is incomplete", show the approved map in the chat, and stop. Never repeat the save without the owner.
 - **Continue:** No further steps depend on it.
 
 ### 14. Tag the original files (optional)
