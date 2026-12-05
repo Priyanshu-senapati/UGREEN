@@ -1,7 +1,8 @@
-"""Generate the synthetic Sharma family dataset used to test Chaabi.
+"""Generate a synthetic family dataset used to test Chaabi: the Sharmas (default) or the Chens.
 
 Usage:
     python sample-family/generate.py --out sample-family/out --today 2026-11-10 [--with-audio]
+    python sample-family/generate.py --family chen --out sample-family/out-chen --today 2026-12-04 [--with-audio]
 """
 from __future__ import annotations
 
@@ -18,8 +19,10 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import chen  # noqa: E402
 import family  # noqa: E402
 
+FAMILIES = {"sharma": family, "chen": chen}
 TEMPLATES = HERE / "templates"
 ACCENTS = {
     "life_policy": "#0b6e4f", "life_policy_page1": "#0b6e4f", "nomination_change_letter": "#0b6e4f",
@@ -60,13 +63,15 @@ def _values(today: date) -> dict[str, str]:
     }
 
 
-def render_html(template: str, today: date) -> str:
-    """Return the full HTML page for one sample document."""
-    body = Template((TEMPLATES / f"{template}.html").read_text(encoding="utf-8")).substitute(_values(today))
+def render_html(template: str, today: date, fam=family) -> str:
+    """Return the full HTML page for one sample document of the given family."""
+    values = fam.values(today) if fam is not family else _values(today)
+    folder = TEMPLATES / getattr(fam, "TEMPLATE_SUBDIR", "")
+    body = Template((folder / f"{template}.html").read_text(encoding="utf-8")).substitute(values)
     base = Template((TEMPLATES / "_base.html").read_text(encoding="utf-8"))
     return base.substitute(
         title=template.replace("_", " ").title(),
-        accent=ACCENTS.get(template, "#334e68"),
+        accent=getattr(fam, "ACCENTS", ACCENTS).get(template, "#334e68"),
         body=body,
     )
 
@@ -129,8 +134,8 @@ def _passwords_text() -> str:
     )
 
 
-def _voice_scripts() -> dict[str, str]:
-    text = (HERE / "voice-notes.md").read_text(encoding="utf-8")
+def _voice_scripts(fam=family) -> dict[str, str]:
+    text = (HERE / getattr(fam, "VOICE_SCRIPTS", "voice-notes.md")).read_text(encoding="utf-8")
     scripts = {}
     for chunk in text.split("\n## ")[1:]:
         heading, _, body = chunk.partition("\n")
@@ -138,36 +143,37 @@ def _voice_scripts() -> dict[str, str]:
     return scripts
 
 
-def _make_audio(out: Path) -> list[Path]:
+def _make_audio(out: Path, fam=family) -> list[Path]:
     import edge_tts
 
     paths: list[Path] = []
+    voice = getattr(fam, "TTS_VOICE", TTS_VOICE)
 
     async def run() -> None:
-        for name, script in _voice_scripts().items():
-            dst = out / family.VOICE / f"{name}.mp3"
-            await edge_tts.Communicate(script, TTS_VOICE).save(str(dst))
+        for name, script in _voice_scripts(fam).items():
+            dst = out / fam.VOICE / f"{name}.mp3"
+            await edge_tts.Communicate(script, voice).save(str(dst))
             paths.append(dst)
 
     asyncio.run(run())
     return paths
 
 
-def generate(out: Path, today: date, with_audio: bool = False) -> list[Path]:
-    """Write the whole dataset under `out` and return the files written."""
+def generate(out: Path, today: date, with_audio: bool = False, fam=family) -> list[Path]:
+    """Write the whole dataset of the given family under `out` and return the files written."""
     out = Path(out)
-    for folder in (family.PAPA, family.PHOTOS, family.VOICE, family.EMPTY):
+    for folder in getattr(fam, "FOLDERS", (family.PAPA, family.PHOTOS, family.VOICE, family.EMPTY)):
         (out / folder).mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width": 900, "height": 1200}, device_scale_factor=1.5)
-        for doc in family.DOCUMENTS:
+        for doc in fam.DOCUMENTS:
             dst = out / doc.relpath
             if doc.kind == "text":
                 dst.write_text(_passwords_text(), encoding="utf-8")
             else:
-                page.set_content(render_html(doc.template, today), wait_until="load")
+                page.set_content(render_html(doc.template, today, fam), wait_until="load")
                 if doc.kind == "pdf":
                     page.pdf(path=str(dst), format="A4", print_background=True)
                 elif dst.suffix == ".png":
@@ -179,9 +185,9 @@ def generate(out: Path, today: date, with_audio: bool = False) -> list[Path]:
                     render.unlink()
             written.append(dst)
         browser.close()
-    written += make_decoys(out / family.PHOTOS)
+    written += make_decoys(out / fam.PHOTOS, getattr(fam, "DECOYS", 30))
     if with_audio:
-        written += _make_audio(out)
+        written += _make_audio(out, fam)
     return written
 
 
@@ -190,8 +196,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=HERE / "out")
     parser.add_argument("--today", type=date.fromisoformat, default=date.today())
     parser.add_argument("--with-audio", action="store_true")
+    parser.add_argument("--family", choices=sorted(FAMILIES), default="sharma")
     args = parser.parse_args(argv)
-    files = generate(args.out, args.today, args.with_audio)
+    files = generate(args.out, args.today, args.with_audio, FAMILIES[args.family])
     print(f"Wrote {len(files)} files to {args.out}")
     return 0
 

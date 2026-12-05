@@ -5,3 +5,4 @@ proposal/*.pdf
 __pycache__/
 .superpowers/
 .pytest-tmp/
+sample-family/out-chen/

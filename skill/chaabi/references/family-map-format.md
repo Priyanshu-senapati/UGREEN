@@ -20,7 +20,7 @@ The Family Map is one Markdown file per version. It is the only memory Chaabi ke
 ## 2. Setup record
 
 - Who confirmed consent, and when.
-- Allowed folders, listed by name.
+- Allowed folders, listed by their absolute NAS paths, so later conversations can open them.
 - Model setting as the owner stated it: *local*, or *cloud, explicitly approved*.
 - Destination type: Private Map or Family Continuity Map.
 - Voice-note languages, as the owner stated them, or none.
@@ -45,7 +45,7 @@ One card per item. The title line uses exactly this form:
 
 `**A<n> · <Item type>: <Institution>** · <masked reference> · <status>`
 
-Each card lists the facts for that item, one per line. Every fact line ends with its label and its source: the source ID from section 7 plus a page (`S2 p.1`) or a voice-note timestamp (`S9 00:14–00:22`).
+Each card lists the facts for that item, one per line. Every fact line ends with its label and its source: the source ID from section 7 plus a page (`S2 p.1`) or a voice-note timestamp (`S9 00:14`). If the result gave no page, cite the source ID alone.
 
 Record a nominee or beneficiary exactly as the document names them. A nominee is not necessarily the legal heir or the owner, and the map never says who will inherit.
 
@@ -86,7 +86,7 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 
 ## 7. Sources and changes
 
-- **Sources:** a numbered list, `S1`, `S2`, …, each with the file path relative to its allowed folder, the file type and the last-modified date. Change checks compare against this list.
+- **Sources:** a numbered list, `S1`, `S2`, …, each with its absolute file path, the file type and the last-modified date. Change checks compare against this list.
 - **Skipped:** counts only, using the real number the photo search reported, never names of personal photos. If the search did not report a number, write "not counted".
 - **Changes since the previous version**, grouped as: new file · file modified · fact changed · conflict resolved · new conflict.
 
@@ -114,7 +114,7 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 - Never copied into the map: passwords, PINs, OTPs, CVVs, full card numbers, net-banking IDs. If a file appears to contain any of these, list a **Review** finding: "S7 appears to contain passwords; not copied. Consider storing them securely."
 - Health: no diagnoses or medical details. Only health-insurance details and the location of medical records are kept.
 - Photos of people are never described or stored.
-- Amounts are kept only where they help (sum assured, loan outstanding) and always carry an "as of" date.
+- Amounts are kept only where they help (sum assured, loan outstanding) and always carry an "as of" date. If the source gives no date for an amount, write "as of: not stated".
 - Original-language text is limited to at most 2 sentences around the fact it supports.
 
 ## Headline

@@ -18,7 +18,7 @@ The parent Skill never runs NAS actions itself. It delegates each operation to t
 Operation numbers identify operations, not their order. `SKILL.md` sets the order. For example, voice notes are transcribed (operation 8) before their non-English sentences are translated (operation 7).
 
 ### 1. Consent and privacy
-- **Precondition:** The owner is present.
+- **Precondition:** The owner is present. Only Set up Chaabi runs this operation; Check our readiness and What if someone is unavailable never ask for consent, the model setting or a voice-note language.
 - **Permissions:** None yet. Nothing has been read.
 - **Agent and action:** Skill (no delegation). Runs the consent script in `privacy-and-consent.md`.
 - **Expected output:** Owner name, consent, model setting, allowed folders, voice-note language or none.
@@ -40,7 +40,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 3. Find documents and audio
 - **Precondition:** At least one accessible folder.
 - **Permissions:** Read access to the accessible folders only.
-- **Agent and action:** file-agent, `ug-filesystem` `find` (types documents, image and audio) and `ug-filesystem` `stat` for modified dates.
+- **Agent and action:** file-agent, `ug-filesystem` `find` (types documents, image and audio; type all again in a voice-notes folder that returned no audio) and `ug-filesystem` `stat` for modified dates.
 - **Expected output:** Source list with path, type and last-modified date. An image in a folder that also holds documents is a scanned paper and is read in operation 6 with the photos, unless its file name says it is an identity document; images in image-only folders are left to operation 4.
 - **Approval:** None.
 - **Failure condition:** The search fails, or a folder returns an empty list.
@@ -50,7 +50,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 4. Find document photos
 - **Precondition:** At least one accessible allowed folder. Scans and phone photos of documents can sit in any of them.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन), limited to the allowed folders. If a search cannot be limited to a folder, it runs without the limit and only results inside an allowed folder are kept.
+- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन, 保险, 保单, 受益人, 存单, 房产, 不动产, 养老金, 遗嘱, 身份证, 护照), with no folder limit, because the NAS cannot combine a folder limit with text search. The parent Skill then drops every result outside the allowed folders before any later step, and never reads, lists or mentions it.
 - **Expected output:** List of candidate photos whose indexed text matches.
 - **Approval:** None.
 - **Failure condition:** The action is unsupported or fails.
@@ -193,8 +193,8 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 18. Ask the original document
 - **Precondition:** The source document is listed in the map.
 - **Permissions:** Read access to that document.
-- **Agent and action:** document-agent, `ug-document` `qa` on that document for the plan question.
-- **Expected output:** A quoted answer with its page.
+- **Agent and action:** document-agent, `ug-document` `qa` on that document for the plan question, before the plan is shown. For Temporarily unavailable, the health policy in the map is always asked for its claim steps and helpline.
+- **Expected output:** A quoted answer with its page. Every other fact, source ID, readiness score and paper-original location in the plan is copied from the map; a location the map does not give is written "—".
 - **Approval:** None.
 - **Failure condition:** The document does not answer the question; or the call fails or the document cannot be opened.
 - **Recovery:** Not stated: say "Your policy didn't state this; confirm with the insurer" (or the relevant institution). Failed or unreadable: say "Could not read" with the source ID, ask the family to confirm with the institution, and list it under Not checked. A failed read is never presented as something the document does not say.

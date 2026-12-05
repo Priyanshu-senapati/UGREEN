@@ -208,9 +208,10 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 102 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 111 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Real NAS, 3–4 Dec 2026:** set-up and the hospital plan ran end to end on the hackathon NAS with the local model, and the map and plan were saved there ([details](#tested-on-a-real-ugreen-ai-nas)). The fixes from that run are in this version.
 - **Still to validate on the NAS:** the installed Skill from Skill Hub, the emergency card, the Family Papers album, reading a Hindi scan, and the family viewer inside the Docker app.
+- **A second family, for any country:** the synthetic Chen family (陈家, Shanghai) has bilingual Chinese documents, a notarised will, named beneficiaries and two Mandarin voice notes, which the NAS can transcribe. Generate it with `sample-family/generate.py --family chen`.
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages as the NAS speech models add them.
 
 ## Disclosures

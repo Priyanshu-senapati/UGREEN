@@ -233,3 +233,56 @@ def test_preview_keeps_every_result_and_chat_stays_short():
     assert "read it in step 6 with the photos" in text
     assert "A sentence that only says where an item is kept does not show the item" in text
 
+
+def test_plan_and_readiness_skip_setup_consent_and_copy_the_map():
+    # NAS 4 Dec 2026: the hospital plan asked setup consent, invented "Papa Documents safe", recounted the
+    # readiness (3 of 7 against the map's 7 of 10) and asked the health policy only after a nudge
+    text = read(SKILL)
+    assert "These two conversations never run the consent script" in text
+    conv3 = text.split("## Conversation 3", 1)[1].split("# Completion and failure", 1)[0]
+    # rehearsal R2: the documents are asked first, so the plan can quote them
+    assert conv3.index("**Ask the original documents**") < conv3.index("**Build the plan**")
+    plan = conv3.split("**Build the plan**", 1)[1].split("**Close the plan**", 1)[0]
+    assert "readiness score copied from the map; never recount it" in plan
+    assert "Never guess where a paper is kept" in plan and 'write "—"' in plan
+    assert "always ask that policy one question" in conv3 and "its helpline" in conv3
+    assert all("at its absolute path" in i for i in _delegate_for("ug-document qa on the named source"))
+    assert "Ask who is asking and the situation" in conv3 and "offer it once" in conv3
+
+
+def test_voice_notes_folder_is_listed_again_before_calling_it_empty():
+    # NAS 4 Dec 2026: set-up claimed the Voice Notes folder was empty while it held two mp3 files
+    find = [i for i in _delegate_for("ug-filesystem find") if "type audio" in i]
+    assert find and "find again in that folder with type all" in find[0]
+    assert "voice-notes folder is empty only when step 3 listed it with type all" in read(SKILL)
+
+
+def test_rehearsal_fixes_for_real_nas_runs():
+    # rehearsals R1 and R2, 5 Dec 2026, with mocks that behave like the real NAS
+    text = read(SKILL)
+    # single-quoted instructions break on an apostrophe
+    assert "never put an apostrophe or a single quote in an instruction or a saved text" in text
+    assert "didn" not in text
+    # the NAS cannot combine a folder limit with text search: search without it, then drop outside paths
+    search = _delegate_for("search-picture")
+    assert search and all("no folder limit" in i for i in search)
+    assert "drop every returned path that is not inside an allowed folder" in text
+    assert "create no album" in text
+    # paths: re-check after asking, and keep absolute paths in the map for later conversations
+    assert "run this check again with those paths" in text
+    fmt = read(REFS_DIR / "family-map-format.md")
+    assert "absolute NAS paths" in fmt and "its absolute file path" in fmt
+    # a credentials file is never read; the approved text is the saved text
+    assert "is never read: record it by path as a Review finding" in text
+    assert "Change only the Version and Previous version lines" in text and "6,000" not in text
+
+
+def test_any_country_gap_rules_and_chinese_search_terms():
+    # the Chen family (Shanghai): deposits have no nominee field, health insurance pays the insured
+    text = read(SKILL)
+    assert "health insurance pays the insured person" in text
+    assert "in many countries, such as China, deposits have no such field" in text
+    assert all(term in _delegate_for("search-picture")[0] for term in ("保险", "受益人", "存单", "遗嘱", "身份证"))
+    assert "or 身份证 or 护照, goes into the map as an identity-document location" in text
+    assert "CNY 500,000" in text
+
