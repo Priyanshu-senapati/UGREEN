@@ -124,6 +124,12 @@ Hackathon NAS, local Qwen 3.5 35B, synthetic Sharma family. Skill Hub install fa
 | What if Papa is in hospital | Pass with one nudge: a phased plan from the saved map, and the health policy quoted from page 6 (pre-authorisation within 24 hours of an emergency admission, TPA helpline). The Skill's own save wrote the Continuity Plan (3,414 bytes). |
 | Not run | Installed Skill, emergency card, Family Papers album, tags, readiness check, family viewer in Docker. |
 
+**Next session: what must be proven on the NAS** (from the run above and an external review, 5 Dec 2026):
+1. **The installed Skill:** install from Skill Hub, list it, and run set-up and the hospital plan from it, not from a paste.
+2. **The photo-search boundary:** does search-picture accept a folder limit (dir) together with ocr-contains? If not, does a library-wide text search return only the current user's own photos? Record both answers; if either fails, keep photos behind the owner's explicit yes, or leave them out.
+3. **The Chen family:** Chinese documents and Mandarin voice notes, before any multilingual claim in the video or the write-up.
+4. Then, if time allows: the emergency card, the Family Papers album, a Hindi scan, and the family viewer in the Docker app.
+
 Every failure above led to a Skill fix with a test: absolute paths, scans read by the photo agent, a folder-limit fallback for photo search, full-content reads, the nominee check, per-note language, the one-line save with read-back, "run each step once", a short chat, and a preview built from every result.
 
 ## Demo video (English, up to 3 minutes)

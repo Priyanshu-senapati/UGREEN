@@ -33,7 +33,7 @@ How each rule meets UGREEN's Skill Content Safety and Publishing Guidelines:
 | 4.6 | The map is saved only after the owner reviews and approves it. Optional tags on original files each need approval. |
 | 5.3 | The package contains no credentials, keys or tokens. |
 | 6.3 | Passwords, PINs, OTPs, CVVs, full card numbers and net-banking IDs are never copied into any output. |
-| 6.4 | Nothing is emailed, uploaded, posted or sent anywhere. Family members reach the map only through their existing NAS accounts. |
+| 6.4 | Chaabi itself emails, uploads, posts or sends nothing. Family members reach the map only through their existing NAS accounts. With a cloud model, which needs a separate explicit consent, the extracted text goes to that model's provider (see 11.4). |
 | 7.1 | The package and all examples use a synthetic family and fictional institutions only. |
 | 7.3 | Chaabi never makes claims, payments, transfers or any financial operation. |
 | 9.3 | Every output states that it is an organiser, not legal or financial advice, and that it does not give anyone legal or financial authority. |
@@ -44,7 +44,8 @@ How each rule meets UGREEN's Skill Content Safety and Publishing Guidelines:
 
 - Chaabi cannot verify where the AI runs. It asks the owner, explains the risk of a cloud model, and requires explicit consent for one.
 - Chaabi cannot check which other users can read a folder. The owner confirms who can read the chosen destination.
-- Finding document photos relies on the existing photo text index that UGOS already maintains. Chaabi opens only the photos whose indexed text matches its search terms, and never sends other photos to the AI.
+- Chaabi is designed for the local model. A cloud model is optional and needs the separate consent in question 3.
+- Finding document photos relies on the existing photo text index that UGOS already maintains, under the NAS account of the person using Chaabi. Chaabi first asks for a search limited to the named folders. If the NAS cannot limit it, Chaabi asks the owner before searching the text of the whole photo library: only the paths of matching photos come back, only those inside the named folders are kept, and no other photo is opened or sent to the AI. Telling an agent to ignore results is not access control, so this search never runs without that yes.
 
 ## Access principle
 

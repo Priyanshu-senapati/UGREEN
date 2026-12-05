@@ -1,5 +1,5 @@
 import re
-from package_rules import SKILL_DIR, REFS_DIR, read, checker_violations, run_kit_checker, catalog_actions
+from package_rules import ROOT, SKILL_DIR, REFS_DIR, read, checker_violations, run_kit_checker, catalog_actions
 SKILL = SKILL_DIR / "SKILL.md"
 HEADINGS = ["# Goal", "# Required input", "# Generation-time capability evidence", "# Workflow", "# Completion and failure"]
 EVIDENCE = ["- `ug-filesystem` → `file-agent`", "- `ug-filemgr` → `file-agent`", "- `ug-photo` → `photo-agent`",
@@ -263,9 +263,11 @@ def test_rehearsal_fixes_for_real_nas_runs():
     # single-quoted instructions break on an apostrophe
     assert "never put an apostrophe or a single quote in an instruction or a saved text" in text
     assert "didn" not in text
-    # the NAS cannot combine a folder limit with text search: search without it, then drop outside paths
+    # try the folder-limited search first; a wider search needs the owner's explicit yes, because telling an
+    # agent to ignore results is not access control (external review, 5 Dec 2026)
     search = _delegate_for("search-picture")
-    assert search and all("no folder limit" in i for i in search)
+    assert search and all("dir set to each allowed folder" in i for i in search)
+    assert "Only after an explicit yes, run the same delegation without dir" in text
     assert "drop every returned path that is not inside an allowed folder" in text
     assert "create no album" in text
     # paths: re-check after asking, and keep absolute paths in the map for later conversations
@@ -275,6 +277,18 @@ def test_rehearsal_fixes_for_real_nas_runs():
     # a credentials file is never read; the approved text is the saved text
     assert "is never read: record it by path as a Review finding" in text
     assert "Change only the Version and Previous version lines" in text and "6,000" not in text
+
+
+def test_privacy_claims_do_not_contradict_the_cloud_option():
+    # external review, 5 Dec 2026: "no cloud" and "never sends anything outside the NAS" contradicted the
+    # consent flow, which allows a cloud model that receives the extracted text
+    readme, privacy = read(ROOT / "README.md"), read(REFS_DIR / "privacy-and-consent.md")
+    for text in (read(SKILL), readme, privacy):
+        assert "no cloud" not in text.lower() and "never sends anything outside the NAS" not in text
+    assert "designed for the NAS's local model. A cloud model is optional and needs a separate explicit consent" in read(SKILL)
+    assert "cloud model is optional and needs separate, explicit consent" in readme
+    assert "the extracted text goes to that model's provider" in privacy
+    assert "this search never runs without that yes" in privacy
 
 
 def test_any_country_gap_rules_and_chinese_search_terms():

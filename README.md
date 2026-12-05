@@ -4,7 +4,7 @@
 
 <p align="center">
 A Skill for the <b>UGREEN AI NAS</b> · <b>Top-30 finalist</b>, UGREEN AI NAS Hackathon 2026 (Open Innovation)<br>
-<b>Tested on a real UGREEN AI NAS with its local model.</b> No forms, no cloud, nothing to type in.<br>
+<b>Tested on a real UGREEN AI NAS with its local model.</b> No forms to fill in. Designed for the local model; a cloud model is optional and needs separate, explicit consent.<br>
 <a href="#tested-on-a-real-ugreen-ai-nas">See it on the NAS</a> · <a href="#install">Install</a> · <a href="#how-it-uses-the-nas">How it uses the NAS</a> · <a href="#privacy-by-design">Privacy</a> · <a href="#for-developers">For developers</a>
 </p>
 
@@ -38,7 +38,7 @@ Also built for the finals:
 - **Family viewer:** an optional [companion container](companion/README.md) for the NAS Docker app that shows the map and card on any phone at home. Phone numbers are tap-to-call, and it is read-only and password-protected. It already opens the map saved on the real NAS (below).
 - **Emergency card:** the Family Map is for understanding; the emergency card is for the moment you don't have time to understand. One "If something happens to…" page of urgent actions, contacts and where the originals are, saved only after the owner approves it. *Built and rehearsed; not yet run on the NAS.*
 - **Family Papers album:** a smart photo album that takes in new document photos matching its terms as the NAS indexes them. It never searches for identity terms. *Built and rehearsed; not yet run on the NAS.*
-- **Any family's papers:** a nominee or a beneficiary, a PPF or a 401(k), a home loan or a mortgage. The NAS transcribes voice notes in English, Chinese, German and Japanese; a note in another language is marked Not transcribed and the rest carry on. A non-English sentence in a document keeps its original next to the translation.
+- **Any family's papers:** a nominee or a beneficiary, a PPF or a 401(k), a home loan or a mortgage. The NAS transcription accepts English, Chinese, German and Japanese (English is tested on the NAS so far); a note in another language is marked Not transcribed and the rest carry on. A non-English sentence in a document keeps its original next to the translation.
 
 ## Tested on a real UGREEN AI NAS
 
@@ -105,7 +105,7 @@ A test checks every action the Skill names against UGREEN's 84-action capability
 ## Privacy by design
 
 - **Owner consent first.** A cloud model, or a "not sure" answer, needs a separate explicit yes; the local model is recommended.
-- **Only the folders the owner names.** Document photos are found through the NAS photo text index, and only results inside the named folders are kept, so personal photos are never opened. An identity image is recorded by location only.
+- **Only the folders the owner names.** Document photos are found through the NAS photo text index, limited to the named folders. If the NAS cannot limit that search, Chaabi asks the owner before searching his whole photo library, keeps only matches inside the named folders, and opens nothing else. An identity image is recorded by location only.
 - **Masked and minimal.** Identifiers show only their last 4 characters (`XXXX-4821`). Passwords, PINs and OTPs are never copied.
 - **Original files are never edited.** Every map is a new version, and nothing is overwritten.
 - **Never grants, changes or works around access.** No access means it explains and stops.
@@ -208,10 +208,10 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 111 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 112 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Real NAS, 3–4 Dec 2026:** set-up and the hospital plan ran end to end on the hackathon NAS with the local model, and the map and plan were saved there ([details](#tested-on-a-real-ugreen-ai-nas)). The fixes from that run are in this version.
-- **Still to validate on the NAS:** the installed Skill from Skill Hub, the emergency card, the Family Papers album, reading a Hindi scan, and the family viewer inside the Docker app.
-- **A second family, for any country:** the synthetic Chen family (陈家, Shanghai) has bilingual Chinese documents, a notarised will, named beneficiaries and two Mandarin voice notes, which the NAS can transcribe. Generate it with `sample-family/generate.py --family chen`.
+- **Still to validate on the NAS:** the installed Skill from Skill Hub, the emergency card, the Family Papers album, reading a Hindi scan, the family viewer inside the Docker app, and whether photo text search can be limited to a folder and sees only the user's own photos.
+- **A second family, for any country:** the synthetic Chen family (陈家, Shanghai) has bilingual Chinese documents, a notarised will, named beneficiaries and two Mandarin voice notes. Chinese is one of the four languages the NAS transcription accepts, but this family has not yet run on the NAS, so Chaabi makes no multilingual claim beyond what the NAS has shown. Generate it with `sample-family/generate.py --family chen`.
 - **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages as the NAS speech models add them.
 
 ## Disclosures

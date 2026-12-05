@@ -50,7 +50,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 4. Find document photos
 - **Precondition:** At least one accessible allowed folder. Scans and phone photos of documents can sit in any of them.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन, 保险, 保单, 受益人, 存单, 房产, 不动产, 养老金, 遗嘱, 身份证, 护照), with no folder limit, because the NAS cannot combine a folder limit with text search. The parent Skill then drops every result outside the allowed folders before any later step, and never reads, lists or mentions it.
+- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन, 保险, 保单, 受益人, 存单, 房产, 不动产, 养老金, 遗嘱, 身份证, 护照), limited to the allowed folders. If the NAS refuses the folder limit, the owner is asked before the same search runs across his whole photo library; without an explicit yes, photos are not searched. The parent Skill drops every result outside the allowed folders before any later step, and never reads, lists or mentions it.
 - **Expected output:** List of candidate photos whose indexed text matches.
 - **Approval:** None.
 - **Failure condition:** The action is unsupported or fails.
