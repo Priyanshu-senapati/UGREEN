@@ -43,3 +43,9 @@ def test_claims_match_repo():
     claimed = int(re.search(r"(\d+) automated tests pass\b", read(ROOT / "README.md")).group(1))
     actual = sum(read(p).count("\ndef test_") for p in (ROOT / "tests").glob("test_*.py"))
     assert claimed == actual, (claimed, actual)
+
+def test_money_trail_claim_is_not_ahead_of_the_evidence():
+    readme = read(ROOT / "README.md")
+    bullet = readme.split("**Follow the money:**")[1].split("\n- ")[0]
+    assert "should become a Missing item" in bullet and "Built; not yet rehearsed or run on the NAS." in bullet
+    assert "Built and tested in this repo" not in readme

@@ -73,6 +73,7 @@ The owner has died. This guide never prescribes legal procedure: succession, cla
 ### First week
 - Obtain several copies of the death certificate, because most institutions ask for one · *General guide suggests*
 - For each life insurance policy in the map, ask the insurer about the claim process and the documents the nominee or beneficiary needs · *Confirm with the institution*
+- For a policy the map lists as seen only in the money trail, ask that insurer whether a policy exists in the owner's name, quoting the payment line from the bank statement, and what a claim needs · *Confirm with the institution*
 - For each bank account and fixed deposit in the map, ask the bank how a nominee, beneficiary or joint holder makes a claim · *Confirm with the institution*
 - Where the map shows a nominee or beneficiary conflict, or none, get advice before making any claim · *Needs professional advice*
 - Do not treat a nominee as the owner: in India a nominee often receives the money only as a trustee for the legal heirs, so ask how each asset passes on · *Needs professional advice*

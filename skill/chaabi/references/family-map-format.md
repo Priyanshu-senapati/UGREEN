@@ -51,6 +51,8 @@ Record a nominee or beneficiary exactly as the document names them. A nominee is
 
 Items mentioned only in a voice note get their own card, with status **Missing**, **Unverified** or **Not searched**. An example is village land papers that are mentioned but not found.
 
+An item seen only in the money trail gets its own card with reference "not known", the payment as a Verified fact citing the statement and page, and status **Missing** or **Not searched**. Its Missing finding suggests: ask the owner now, or ask the institution with this statement.
+
 A **Missing** or **Not searched** fact line cites the source that mentions the item, then the search outcome. For example: "- Village land papers: with Suresh · Missing · S8 00:31–00:40; searched 2026-11-10, empty list".
 
 For a fact read from a non-English source, the card keeps the original sentence (at most 2 sentences around the fact) and a translation labelled "Translation:". The original is never replaced.
@@ -87,6 +89,7 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 ## 7. Sources and changes
 
 - **Sources:** a numbered list, `S1`, `S2`, …, each with its absolute file path, the file type and the last-modified date. Change checks compare against this list.
+- **Money trail:** one line per payment or credit that step 10 read from a bank statement or passbook, in the form `- <description as printed, numbers masked to the last 4 characters> · <institution> · <amount> every <frequency> or once in this statement, last on <date> · S<n> p.<x> · matches A<n>`. Instead of `matches A<n>`, a line ends `· likely A<n>, Review` when the match is likely but not certain, `· A<n> Not searched` when the search failed, or `· no paper found: A<n> Missing`. Only payments to and from financial institutions; never shopping, household bills, transfers to or from people, or medical payments or claim settlements. If no statement was shared, write "Money trail: no statement shared". If the read failed, write "Money trail: not checked".
 - **Skipped:** counts only, using the real number the photo search reported, never names of personal photos. If the search did not report a number, write "not counted".
 - **Changes since the previous version**, grouped as: new file · file modified · fact changed · conflict resolved · new conflict.
 
@@ -112,6 +115,7 @@ Every finding names the item ID, what was found, its source IDs, and a suggested
 
 - Policy, account, folio, loan, PAN, Aadhaar, Social Security, passport and driver's license numbers show only the last 4 characters, for example `XXXX-4821`. The full number stays in the original document, which the map points to.
 - Never copied into the map: passwords, PINs, OTPs, CVVs, full card numbers, net-banking IDs. If a file appears to contain any of these, list a **Review** finding: "S7 appears to contain passwords; not copied. Consider storing them securely."
+- From bank statements, only payments to and from financial institutions are kept, in the Money trail; never shopping, household bills, transfers to or from people, or medical payments or claim settlements.
 - Health: no diagnoses or medical details. Only health-insurance details and the location of medical records are kept.
 - Photos of people are never described or stored.
 - Amounts are kept only where they help (sum assured, loan outstanding) and always carry an "as of" date. If the source gives no date for an amount, write "as of: not stated".
@@ -135,7 +139,7 @@ Shown in the setup preview, at the top of the readiness report and on the emerge
 - each policy, account, deposit and investment has a nominee or beneficiary, one check per item; for a bank account or deposit, a joint holder or a payable-on-death beneficiary also passes;
 - each item has no Conflict, one check per item;
 - each deadline in the map has not passed, one check per deadline;
-- each item mentioned in a document or voice note was found, one check per mentioned item. An item that is Missing or Not searched does not pass.
+- each item mentioned in a document, a voice note or the money trail was found, one check per mentioned item. An item that is Missing or Not searched does not pass.
 
 Under the score, list at most 3 fixes: the open findings whose fix would add the most checks. The score measures how complete the shared papers are, not the family's finances or anyone's choices.
 

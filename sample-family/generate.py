@@ -28,13 +28,20 @@ ACCENTS = {
     "life_policy": "#0b6e4f", "life_policy_page1": "#0b6e4f", "nomination_change_letter": "#0b6e4f",
     "premium_notice": "#0b6e4f", "health_policy": "#1d4e89", "property_sale_deed": "#5c3d2e",
     "mutual_fund_statement": "#7a2e8e", "home_loan_statement": "#b4580c", "pension_order_hi": "#8a1c1c",
-    "fd_receipt": "#173f5f",
+    "fd_receipt": "#173f5f", "bank_statement": "#173f5f",
 }
+STATEMENT_DAYS_AGO = (300, 220, 200)  # yearly lines in bank_statement.html, as $d<n>
+STATEMENT_MONTH_DAYS = {"m1": (1, 3, 5, 10, 18), "m2": (1, 5, 10, 20, 26)}  # the last 2 full months, as $m1_<day>
 TTS_VOICE = "hi-IN-MadhurNeural"
 
 
 def _fmt(day: date) -> str:
     return day.strftime("%d %b %Y")
+
+
+def _previous_month_end(day: date) -> date:
+    """Last day of the month before the one that holds day."""
+    return day.replace(day=1) - timedelta(days=1)
 
 
 def _values(today: date) -> dict[str, str]:
@@ -60,6 +67,15 @@ def _values(today: date) -> dict[str, str]:
         "today": _fmt(today),
         "premium_due": _fmt(family.premium_due(today)),
         "statement_date": _fmt(today - timedelta(days=10)),
+        "inst_pension": family.INSTITUTIONS["pension"],
+        "inst_hidden": family.INSTITUTIONS["hidden_life"],
+        "bank_account_no": family.BANK_ACCOUNT_NO,
+        "period_start": _fmt(_previous_month_end(today) - timedelta(days=364)),
+        "statement_end": _fmt(_previous_month_end(today)),
+        "d_life": _fmt(family.premium_due(today) - timedelta(days=365)),
+        **{f"d{n}": _fmt(today - timedelta(days=n)) for n in STATEMENT_DAYS_AGO},
+        **{f"{m}_{d}": _fmt(month.replace(day=d)) for m, month in (("m1", _previous_month_end(_previous_month_end(today))), ("m2", _previous_month_end(today)))
+           for d in STATEMENT_MONTH_DAYS[m]},
     }
 
 

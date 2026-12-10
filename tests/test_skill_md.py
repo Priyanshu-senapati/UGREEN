@@ -300,3 +300,45 @@ def test_any_country_gap_rules_and_chinese_search_terms():
     assert "or 身份证 or 护照, goes into the map as an identity-document location" in text
     assert "CNY 500,000" in text
 
+def test_step_10_follows_the_money_and_keeps_spending_out():
+    step = read(SKILL).split("10. **Follow the money")[1].split("11. **Preview")[0]
+    assert "ug-document qa" in step and "bank statements and passbooks only" in step
+    for kept_out in ("shopping", "household bills", "transfers to or from people", "medical payments"):
+        assert kept_out in step, kept_out
+    assert "never Missing" in step and "never infer a sum assured" in step
+    assert "Money trail: not checked" in step and "or the money trail mentions" in step
+
+def test_money_trail_cannot_leak_spending_or_find_itself():
+    text = read(SKILL)
+    step5 = text.split("5. **Read documents.**")[1].split("6. **Read document photos.**")[0]
+    assert "For a bank statement or passbook, return only the account details, not its transactions" in step5
+    step10 = text.split("10. **Follow the money")[1].split("11. **Preview")[0]
+    assert "account, policy, loan and other reference numbers only by their last 4 characters" in step10
+    for phrase in ("a fixed or recurring deposit", "transfers to or from people", "medical payments or claim settlements"):
+        assert phrase in step10, phrase
+    assert "only as photos or could not be read, write Money trail: not checked" in step10
+    searches = [i for _, i in re.findall(r"delegate --target (\S+) --instruction '([^']*)'", text) if "process-materials" in i]
+    assert len(searches) == 2 and all("never a bank statement or passbook" in s for s in searches)
+
+def test_goal_says_what_sets_chaabi_apart_and_the_package_is_gender_neutral():
+    text = read(SKILL)
+    goal = text.split("# Goal")[1].split("# Required input")[0]
+    for point in ("It cross-checks.", "It follows the money.", "It never guesses."):
+        assert point in goal, point
+    assert "bank statements" in frontmatter(text)["description"]
+    for path in [SKILL, *REFS_DIR.glob("*.md")]:
+        assert not re.search(r"\b(?:he|she|his|her|him)\b", read(path), re.I), path.name
+
+def test_setup_guide_is_accurate_and_explains_the_money_trail():
+    guide = read(REFS_DIR / "setup-and-usage.md")
+    assert "Documents in any language can be read" not in guide
+    assert "English, Chinese, German or Japanese" in guide and "Not transcribed" in guide
+    assert "follows the money" in guide and "transfers to or from people" in guide
+    assert "Money trail: not checked" in guide and "full path" in guide
+
+def test_skill_hub_listing_matches_the_package():
+    listing = read(ROOT / "docs" / "skill-hub-listing.md")
+    name = re.search(r"\| \*\*Name\*\* \| `([^`]+)` \|", listing).group(1)
+    assert name == frontmatter(read(SKILL))["name"]
+    assert "| **Slug** | `chaabi` |" in listing and "Follow the money" in listing
+

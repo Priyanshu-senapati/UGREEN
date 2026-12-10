@@ -50,7 +50,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 4. Find document photos
 - **Precondition:** At least one accessible allowed folder. Scans and phone photos of documents can sit in any of them.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन, 保险, 保单, 受益人, 存单, 房产, 不动产, 养老金, 遗嘱, 身份证, 护照), limited to the allowed folders. If the NAS refuses the folder limit, the owner is asked before the same search runs across his whole photo library; without an explicit yes, photos are not searched. The parent Skill drops every result outside the allowed folders before any later step, and never reads, lists or mentions it.
+- **Agent and action:** photo-agent, `ug-photo` `search-picture` with `ocr-contains` search terms (policy, premium, insurance, beneficiary, nominee, statement, passbook, deposit, deed, mortgage, pension, receipt, Aadhaar, passport, license, identity, बीमा, खाता, पेंशन, 保险, 保单, 受益人, 存单, 房产, 不动产, 养老金, 遗嘱, 身份证, 护照), limited to the allowed folders. If the NAS refuses the folder limit, the owner is asked before the same search runs across the owner's whole photo library; without an explicit yes, photos are not searched. The parent Skill drops every result outside the allowed folders before any later step, and never reads, lists or mentions it.
 - **Expected output:** List of candidate photos whose indexed text matches.
 - **Approval:** None.
 - **Failure condition:** The action is unsupported or fails.
@@ -107,14 +107,14 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 - **Recovery:** Label the item **Not cross-checked**. Never claim the sources agree.
 - **Continue:** Yes.
 
-### 10. Search for mentioned items
-- **Precondition:** A document or voice note mentions an item, such as land papers.
+### 10. Follow the money and search for mentioned items
+- **Precondition:** A document, voice note or bank-statement payment mentions an item, such as land papers.
 - **Permissions:** Read access to the allowed folders only.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `process-materials` with each document file from operation 3 as a path, never an image or audio file, asking whether any of them mentions that item.
-- **Expected output:** Matching file paths with the passage, whether every file was read in full, or an explicit report that nothing matched.
+- **Agent and action:** first document-agent, `ug-document` `qa` on the bank statements and passbooks only, asking for the payments and credits to or from financial institutions, never shopping, household bills, transfers to or from people, or medical payments or claim settlements; a payment that matches no item becomes a mentioned item. Then knowledge-agent, `ug-knowledge` `process-materials` with each document file from operation 3 as a path, never a bank statement or passbook, never an image or audio file, asking whether any of them mentions that item.
+- **Expected output:** The payments with institution, amount, frequency, latest date and page; then matching file paths with the passage, whether every file was read in full, or an explicit report that nothing matched.
 - **Approval:** None.
-- **Failure condition:** The search fails, reads only part of the files, or does not say whether anything matched.
-- **Recovery:** Label the item **Not searched**, never **Missing**.
+- **Failure condition:** The statement read fails, or the search fails, reads only part of the files, or does not say whether anything matched.
+- **Recovery:** For a failed statement read, write Money trail: not checked and list it under not checked. For a failed search, label the item **Not searched**, never **Missing**.
 - **Continue:** Yes. An explicit report that nothing matched, with every file read in full, means **Missing**.
 
 ### 11. Preview and approval
@@ -183,7 +183,7 @@ Operation numbers identify operations, not their order. `SKILL.md` sets the orde
 ### 17. Re-check missing items
 - **Precondition:** The map lists **Missing** items.
 - **Permissions:** Read access to the allowed folders.
-- **Agent and action:** knowledge-agent, `ug-knowledge` `process-materials` for each missing item, with each document file in the map source list and each new document file as a path, never an image or audio file.
+- **Agent and action:** knowledge-agent, `ug-knowledge` `process-materials` for each missing item, with each document file in the map source list and each new document file as a path, never a bank statement or passbook, never an image or audio file.
 - **Expected output:** Found, or an explicit report that nothing matched with every file read in full.
 - **Approval:** None.
 - **Failure condition:** The search fails.

@@ -13,7 +13,7 @@ Ask these questions at the start of setup, in this order, and record the answers
    - Cloud model or not sure: recommend switching to the local model for the most private setup.
    - Cloud model: explain that text extracted from the documents will be sent to that model provider, then ask for a separate, explicit yes. Without it, stop.
    - Treat "not sure" the same as a cloud model. Explain the risk and ask for explicit consent before reading anything.
-4. "Which folders may Chaabi read?" Accept only folders the owner names, for example "Papa Documents", "Phone Backup/WhatsApp Images" and "Voice Notes". Never read the whole NAS and never read other users' folders.
+4. "Which folders may Chaabi read?" Accept only folders the owner names, for example "Papa Documents", "Phone Backup/WhatsApp Images" and "Voice Notes". Never read the whole NAS and never read other users' folders. Tell the owner: if these folders hold bank statements or passbooks, Chaabi reads their payments to and from financial institutions, such as premiums, locker rent and pensions, to find papers that may be missing, and never copies shopping, bills, transfers to or from people, or medical payments.
 5. "What language are the voice notes in, for example English, Hindi or Chinese, or a mix? If there are no voice notes, say none." The transcription request uses en for English, zh for Chinese, de for German, ja for Japanese, other for Hindi or any other single language, and unspecified for mixed or unknown.
 6. At the approval step, ask where the map should be saved:
    - **Private Map**: a folder only the owner, and people the owner has already authorised on the NAS, can read.

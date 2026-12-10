@@ -51,6 +51,11 @@ def test_photo_only_families_still_reach_photo_search():
     assert "operations 3 and 4 both find nothing" in blocks(read(DOC))[3]
 
 
+def test_operation_10_follows_the_money():
+    body = blocks(read(DOC))[10]
+    assert body.startswith("Follow the money and search for mentioned items")
+    assert "bank statements and passbooks only" in body and "Money trail: not checked" in body
+
 def test_failed_qa_kept_apart_from_not_stated():
     body = blocks(read(DOC))[18]
     assert "Could not read" in body and "Not checked" in body

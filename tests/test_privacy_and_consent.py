@@ -35,3 +35,7 @@ def test_no_workaround_rule_and_clean():
 
 def test_recommends_local_model():
     assert "recommend switching to the local model" in read(DOC)
+
+def test_owner_is_told_bank_statements_are_read():
+    q4 = read(DOC).split('4. "Which folders may Chaabi read?"')[1].split("\n5. ")[0]
+    assert "bank statements" in q4 and "financial institutions" in q4

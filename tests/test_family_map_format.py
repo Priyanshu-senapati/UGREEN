@@ -75,3 +75,19 @@ def test_fictional_institutions_only():
 
 def test_kit_checker_patterns_clean():
     assert checker_violations(read(DOC)) == []
+
+def test_money_trail_lives_in_section_7_and_counts_for_readiness():
+    text = read(DOC)
+    sources = text.split("## 7. Sources and changes")[1].split("## Fact labels")[0]
+    assert "**Money trail:**" in sources and "no paper found" in sources and "matches A<n>" in sources
+    assert "Money trail: no statement shared" in sources and "Money trail: not checked" in sources
+    privacy = text.split("## Privacy rules inside the map")[1].split("## Headline")[0]
+    assert "transfers to or from people" in privacy and "claim settlements" in privacy
+    assert "a voice note or the money trail was found" in text
+    assert 'reference "not known"' in text
+
+def test_money_trail_line_has_every_ending_and_masks_numbers():
+    sources = read(DOC).split("## 7. Sources and changes")[1].split("## Fact labels")[0]
+    for ending in ("· likely A<n>, Review", "· A<n> Not searched", "once in this statement"):
+        assert ending in sources, ending
+    assert "numbers masked to the last 4 characters" in sources

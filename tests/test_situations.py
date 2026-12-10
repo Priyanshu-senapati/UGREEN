@@ -39,3 +39,7 @@ def test_legal_boundaries():
 
 def test_clean():
     assert checker_violations(read(DOC)) == []
+
+def test_plan_covers_a_policy_seen_only_in_the_money_trail():
+    passed_away = read(DOC).split("## Passed away")[1]
+    assert "seen only in the money trail" in passed_away and "*Confirm with the institution*" in passed_away
