@@ -44,8 +44,10 @@ def test_claims_match_repo():
     actual = sum(read(p).count("\ndef test_") for p in (ROOT / "tests").glob("test_*.py"))
     assert claimed == actual, (claimed, actual)
 
-def test_money_trail_claim_is_not_ahead_of_the_evidence():
+def test_money_trail_claim_matches_the_nas_evidence():
+    # 14 Dec 2026: the installed Skill found the Amar Raksha premium on the real NAS, after one re-prompt of that step
     readme = read(ROOT / "README.md")
     bullet = readme.split("**Follow the money:**")[1].split("\n- ")[0]
-    assert "should become a Missing item" in bullet and "Built; not yet rehearsed or run on the NAS." in bullet
+    assert "On the NAS on 14 Dec 2026" in bullet and "re-prompted once" in bullet
+    assert "not yet rehearsed or run on the NAS" not in bullet
     assert "Built and tested in this repo" not in readme

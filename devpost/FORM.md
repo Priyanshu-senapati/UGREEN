@@ -36,15 +36,50 @@ UGREEN AI NAS, UGOS, Uliya, Uliya Skill Kit, Markdown, Python, pytest, Playwrigh
 
 **Demo video URL:** leave empty for Round 1. Finalists record the demo on the real NAS (see `docs/finalist-day.md`).
 
-## Finals update (after the NAS test day)
+## Finals update (after the 14 Dec NAS session)
 
-Final deadline: **Sunday 6 Dec 2026, 11:45 pm PT, which is Monday 7 Dec, 1:15 pm IST.** Use the submission link from the finalist access email, and do not share it.
+The final entry is a **reply to UGREEN's finalist access email**, not the Devpost form. Deadline: **Wednesday 16 Dec 2026, 11:45 pm PT, which is Thursday 17 Dec, 1:15 pm IST.** Do not share the submission link.
 
-- **Project story:** paste the updated `devpost/about.md`, with the real results from the test day added under "What's next".
-- **Demo video:** upload the video recorded on the NAS to YouTube as **Public**, up to 3 minutes, in English (the captions are burned in), and add its URL.
-- **Skill package:** rebuild `dist/chaabi.zip` from the final Skill and upload it.
-- **Repository link:** https://github.com/Priyanshu-senapati/UGREEN (public).
-- Follow the finalist email wherever its fields differ from this list.
+Put these in the reply:
+- **Skill name:** `chaabi-family-map` (on Skill Hub: `49518746/chaabi-family-map`)
+- **Final version:** 2.0.0
+- **Skill package:** attach `dist/chaabi.zip`. Rebuild it with `scripts/build_zip.py` if the Skill changed; its files must match `skill/chaabi-family-map/`.
+- **Demo video:** https://youtu.be/vIzXboy1LQw (public, 2:17, English narration with burned-in English captions).
+- **Repository:** https://github.com/Priyanshu-senapati/UGREEN (public).
+
+If Devpost still asks for the project story, paste the updated `devpost/about.md`.
+
+### YouTube upload
+
+- **Visibility:** Public. **Audience:** not made for kids.
+- **Thumbnail:** `media/video/00-title.png`.
+- **Title:**
+
+  ```text
+  Chaabi: the key to everything Papa knew | UGREEN AI NAS Hackathon 2026
+  ```
+
+- **Description** (chapter times are for the 2:17 cut; for the 2:09 cut, drop the readiness line and use 1:30 and 1:51 for the last two):
+
+  ```text
+  When the one person who knows where everything is suddenly can't tell you, Chaabi reads the documents, phone photos and voice notes a family already keeps on its UGREEN AI NAS, and shows what exists, what's missing, and what to do.
+
+  Recorded live on a real UGREEN AI NAS with its local model (Qwen 3.5 35B). Chaabi is installed from Skill Hub as 49518746/chaabi-family-map. The family is synthetic: every name, institution and number is invented.
+
+  0:00 The problem
+  0:20 Install from Skill Hub, consent first, and the NAS agents at work
+  0:53 What nobody knew: a nominee conflict, a premium due in 12 days, and a hidden policy found by following the money
+  1:25 The readiness score, and the owner approves the map
+  1:37 Papa is in hospital: a plan from the saved map and the family's own health policy
+  1:58 Everything stays on the NAS
+
+  Waits are sped up. Some steps were re-prompted, and the approved map was saved from a fresh chat.
+
+  Built for the UGREEN AI NAS Hackathon 2026 (Open Innovation), top-30 finalist.
+  Skill and code: https://github.com/Priyanshu-senapati/UGREEN
+
+  Chaabi is an organiser, not legal or financial advice.
+  ```
 
 ## 3. Submission questions (Round 1 requirements)
 

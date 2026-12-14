@@ -4,8 +4,8 @@
 
 <p align="center">
 A Skill for the <b>UGREEN AI NAS</b> · <b>Top-30 finalist</b>, UGREEN AI NAS Hackathon 2026 (Open Innovation)<br>
-<b>Tested on a real UGREEN AI NAS with its local model.</b> No forms to fill in. Designed for the local model; a cloud model is optional and needs separate, explicit consent.<br>
-<a href="#tested-on-a-real-ugreen-ai-nas">See it on the NAS</a> · <a href="#install">Install</a> · <a href="#how-it-uses-the-nas">How it uses the NAS</a> · <a href="#privacy-by-design">Privacy</a> · <a href="#for-developers">For developers</a>
+<b>Installed from Skill Hub and tested on a real UGREEN AI NAS with its local model.</b> No forms to fill in. Designed for the local model; a cloud model is optional and needs separate, explicit consent.<br>
+<a href="https://youtu.be/vIzXboy1LQw"><b>Watch the demo video</b></a> · <a href="#tested-on-a-real-ugreen-ai-nas">See it on the NAS</a> · <a href="#install">Install</a> · <a href="#how-it-uses-the-nas">How it uses the NAS</a> · <a href="#privacy-by-design">Privacy</a> · <a href="#for-developers">For developers</a>
 </p>
 
 ---
@@ -35,7 +35,7 @@ What a first run finds in the synthetic Sharma family:
 Every fact is labelled **Verified**, **Unverified**, **Conflict** or **Missing**, and points to its source file and page, or to the moment in the voice note. Every preview, map and report opens with one **headline line** and a **readiness score** ("Readiness: N of M checks"), followed by the fixes that would raise it most.
 
 Also built for the finals:
-- **Follow the money:** a search can only find papers that exist, but the money families lose is in the assets nobody knew about. Chaabi reads the bank statements already on the NAS and matches each payment to or from an insurer, locker, fund, loan or pension against the papers it found. In the Sharma family, a yearly ₹18,400 premium to Amar Raksha Life matches no policy and no voice note, so it should become a Missing item: a life policy nobody knew about. The locker rent proves the locker Papa mentions. The Skill tells the NAS to leave shopping, bills, transfers to or from people and medical payments out of the map, and years of bank statements are read only by the local model on the family's own NAS. *Built; not yet rehearsed or run on the NAS.*
+- **Follow the money:** a search can only find papers that exist, but the money families lose is in the assets nobody knew about. Chaabi reads the bank statements already on the NAS and matches each payment to or from an insurer, locker, fund, loan or pension against the papers it found. A payment with no paper behind it becomes a Missing item, and shopping, bills, transfers to or from people and medical payments stay out of the map. On the NAS on 14 Dec 2026, a yearly ₹18,400 premium to Amar Raksha Life matched no policy and no voice note and became a Missing item: a life policy nobody knew about. The locker rent confirmed the bank locker Papa mentions, and the grocery line stayed out. That step was re-prompted once to read the statement with the right action.
 - **Family viewer:** an optional [companion container](companion/README.md) for the NAS Docker app that shows the map and card on any phone at home. Phone numbers are tap-to-call, and it is read-only and password-protected. It already opens the map saved on the real NAS (below).
 - **Emergency card:** the Family Map is for understanding; the emergency card is for the moment you don't have time to understand. One "If something happens to…" page of urgent actions, contacts and where the originals are, saved only after the owner approves it. *Built and rehearsed; not yet run on the NAS.*
 - **Family Papers album:** a smart photo album that takes in new document photos matching its terms as the NAS indexes them. It never searches for identity terms. *Built and rehearsed; not yet run on the NAS.*
@@ -43,7 +43,30 @@ Also built for the finals:
 
 ## Tested on a real UGREEN AI NAS
 
-On 3–4 December 2026, Chaabi ran on the hackathon's UGREEN AI NAS with its **local Qwen 3.5 35B model**, on the synthetic Sharma family's PDFs, phone photos and voice notes. Everything below is real output from that NAS.
+**14 December 2026, installed from Skill Hub.** Chaabi was installed as `49518746/chaabi-family-map` (version 2.0.0) with one sentence to Uliya, and ran on the hackathon's UGREEN AI NAS with its **local Qwen 3.5 35B model**. The synthetic Sharma family's three folders held 11 documents, 36 photos and 2 voice notes. The [demo video](https://youtu.be/vIzXboy1LQw) is recorded from this run.
+
+<p align="center"><a href="https://youtu.be/vIzXboy1LQw"><img src="media/video/00-title.png" alt="Watch the Chaabi demo video on YouTube, recorded on a real UGREEN AI NAS" width="70%"></a></p>
+
+**What it found, on its own files:**
+- **Conflict:** the life policy names his wife as nominee; a 2021 letter changed it to his daughter.
+- **Expiring:** a premium of INR 24,860 due on 26 Dec 2026, 12 days away, read from a phone photo of the notice.
+- **Missing, found by following the money:** the bank statement shows a yearly INR 18,400 premium to Amar Raksha Life, an insurer that no paper mentions.
+- **Missing:** village land papers that a voice note says are kept with Suresh, found in no folder.
+- **Gap:** a mutual fund with no registered nominee.
+- **Read and translated:** a pension order scanned in Hindi, with the original sentence kept next to the translation, and both voice notes transcribed.
+- **Safe:** the password file was flagged and never read, the ID card photo was never opened, and account numbers show only their last 4 digits.
+
+Before anything was saved, the preview showed the headline and a readiness score of 11 of 15 checks. Ramesh approved the map, and it was saved in `Family/Chaabi` on the NAS. Then Priya, his daughter, asked what to do now that Papa is in hospital. Chaabi read the saved map, built a plan for the first 24 hours, week and month, and asked the family's own health policy: pre-authorisation within 24 hours of an emergency admission, 48 hours for a planned one, and the TPA helpline.
+
+**What still needed a nudge on 14 Dec:**
+- Set-up is one long chat, and the local model sometimes stalled or repeated itself, so several steps were re-prompted by hand. Near the end the chat began to loop, and the approved map was saved from a fresh chat.
+- The photo search limited to the named folders found no photos. After Ramesh named the photo files, the photo agent found them with a keyword search of the whole photo library. Only those five photos were read, and the ID card was never opened.
+- The money-trail step first used the wrong document action and was re-prompted to ask the statement directly.
+- The translate action wrote a translated draft copy as a new file. The original was untouched, but Chaabi only needs the translation in the chat.
+- The preview's counts did not all match its own findings: it said 2 conflicts and 2 gaps where the findings, and the saved map, list 1 of each.
+- In the hospital chat, Chaabi asked the health policy only after a nudge, and labelled the claim steps "page 5 of 6" although pre-authorisation is on page 6.
+
+**Earlier run, 3–4 December 2026.** Before the Skill could be installed from Skill Hub (a naming check, since fixed), it ran by pasting its instructions into Uliya. These screenshots are from that run.
 
 <table>
 <tr>
@@ -58,16 +81,7 @@ On 3–4 December 2026, Chaabi ran on the hackathon's UGREEN AI NAS with its **l
 
 <p align="center"><img src="media/nas-03-saved-map-viewer.png" alt="The Family Map file saved on the NAS, opened unedited in Chaabi's family viewer on two phones, with coloured Conflict, Expiring, Missing and Gap labels" width="85%"></p>
 
-**What it found, on its own files:**
-- **Conflict:** the life policy names his wife as nominee; a 2021 letter changed it to his daughter.
-- **Expiring:** a premium of INR 24,860 due 15 Dec 2026, read from a phone photo of the notice.
-- **Missing:** village land papers that a voice note says are "kept with Suresh", found in no folder.
-- **Gaps:** no will, and a mutual fund with no registered nominee. A fixed deposit read from a receipt photo, with its nominee.
-- **Safe:** the password file was flagged and never copied; account numbers appear only as their last 4 digits.
-
-**What it saved on the NAS:** the approved Family Map, through Uliya's save tool in a fresh chat after the long set-up chat ran out of room, and, for the hospital question, a Continuity Plan written by the Skill's own save step.
-
-**What needed help, and what we fixed.** The Skill could not be installed through Skill Hub during the test window (a naming check, now fixed), so it ran by pasting its instructions into Uliya. In that long chat the local model sometimes skipped a step, re-ran a finished one, or lost earlier results, and a few steps were re-prompted by hand. Each problem is now fixed in the Skill and covered by a test: absolute folder paths up front, a dedicated nominee check, a photo-search fallback, a save that carries the whole text and reads it back, "run each step once", and a preview built from every result. The full record is in [`docs/finalist-day.md`](docs/finalist-day.md#results-from-the-nas-34-dec-2026).
+That run found the same nominee conflict, premium, village land and mutual fund gap, and saved the approved map and a Continuity Plan on the NAS. It also showed where a long chat on a local model needs help. Each problem it exposed is fixed in the Skill and covered by a test: absolute folder paths up front, a dedicated nominee check, a photo-search fallback, a save that carries the whole text and reads it back, "run each step once", and a preview built from every result. The full record is in [`docs/finalist-day.md`](docs/finalist-day.md#results-from-the-nas-34-dec-2026).
 
 ## See it in the design
 
@@ -106,7 +120,7 @@ A test checks every action the Skill names against UGREEN's 84-action capability
 ## Privacy by design
 
 - **Owner consent first.** A cloud model, or a "not sure" answer, needs a separate explicit yes; the local model is recommended.
-- **Only the folders the owner names.** Document photos are found through the NAS photo text index, limited to the named folders. If the NAS cannot limit that search, Chaabi asks the owner before searching his whole photo library, keeps only matches inside the named folders, and opens nothing else. An identity image is recorded by location only.
+- **Only the folders the owner names.** Chaabi asks the NAS photo text index for document photos in the named folders only. If the NAS cannot limit that search, Chaabi asks the owner before searching his whole photo library, keeps only matches inside the named folders, and opens nothing else. An identity image is recorded by location only.
 - **Masked and minimal.** Identifiers show only their last 4 characters (`XXXX-4821`). Passwords, PINs and OTPs are never copied.
 - **Original files are never edited.** Every map is a new version, and nothing is overwritten.
 - **Never grants, changes or works around access.** No access means it explains and stops.
@@ -189,7 +203,7 @@ docs/                      Design spec, implementation plan, rules audit, finali
 
 ## How it was rehearsed before the NAS
 
-Round 1 provides no hardware, so Chaabi was first rehearsed in simulation. The real NAS run [above](#tested-on-a-real-ugreen-ai-nas) supersedes these rehearsals.
+Round 1 provides no hardware, so Chaabi was first rehearsed in simulation. The real NAS runs [above](#tested-on-a-real-ugreen-ai-nas) supersede these rehearsals.
 
 1. A fresh AI agent plays the Uliya runtime, following [`tests/simulations/harness.md`](tests/simulations/harness.md).
 2. It reads `SKILL.md` literally and receives scripted results from the NAS agents. It never sees the tests.
@@ -211,9 +225,10 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
 - **Finals:** selected as a top-30 finalist. The package passes kit 0.8.0 (capability catalog 2.2.0) with no errors or warnings, including its new line-ending check. It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 137 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Real NAS, 3–4 Dec 2026:** set-up and the hospital plan ran end to end on the hackathon NAS with the local model, and the map and plan were saved there ([details](#tested-on-a-real-ugreen-ai-nas)). The fixes from that run are in this version.
-- **Still to validate on the NAS:** the installed Skill from Skill Hub, the money trail (reading a bank statement and leaving everyday spending out), the emergency card, the Family Papers album, reading a Hindi scan, the family viewer inside the Docker app, and whether photo text search can be limited to a folder and sees only the user's own photos.
+- **Real NAS, 14 Dec 2026:** installed from Skill Hub as `49518746/chaabi-family-map` (version 2.0.0). Set-up and the hospital plan ran with the local model, and the money trail, the Hindi scan and the readiness score worked on the NAS for the first time, with the re-prompts listed [above](#tested-on-a-real-ugreen-ai-nas). The [demo video](https://youtu.be/vIzXboy1LQw) is recorded from this run.
+- **Still to validate on the NAS:** the emergency card, the Family Papers album, the family viewer inside the Docker app, a photo text search that stays inside the named folders, and a set-up that runs without re-prompts.
 - **A second family, for any country:** the synthetic Chen family (陈家, Shanghai) has bilingual Chinese documents, a notarised will, named beneficiaries and two Mandarin voice notes. Chinese is one of the four languages the NAS transcription accepts, but this family has not yet run on the NAS, so Chaabi makes no multilingual claim beyond what the NAS has shown. Generate it with `sample-family/generate.py --family chen`.
-- **Planned next:** re-process only changed files, track photo modification dates, and add more Indian languages as the NAS speech models add them.
+- **Planned next:** split set-up into shorter conversations so a local model keeps its place, re-process only changed files, track photo modification dates, and add more Indian languages as the NAS speech models add them.
 
 ## Disclosures
 
