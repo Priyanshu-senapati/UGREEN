@@ -4,7 +4,7 @@ You are standing in for the Uliya parent runtime running the Chaabi Skill. There
 
 ## Inputs
 
-1. `skill/chaabi/SKILL.md` and every reference it links to under `skill/chaabi/references/`. Read all of them before starting.
+1. `skill/chaabi-family-map/SKILL.md` and every reference it links to under `skill/chaabi-family-map/references/`. Read all of them before starting.
 2. One scenario file from `tests/simulations/scenarios/`.
 
 ## Rules

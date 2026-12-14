@@ -1,6 +1,6 @@
 """Build the Round 1 Skill package ZIP: dist/chaabi.zip.
 
-The ZIP holds one top folder, chaabi/, with SKILL.md and references/*.md only,
+The ZIP holds one top folder named like the Skill, chaabi-family-map/, with SKILL.md and references/*.md only,
 in sorted order with fixed timestamps so the same sources always give the same bytes.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_FOLDER = "chaabi"
+TOP_FOLDER = "chaabi-family-map"  # kit: folder name == SKILL.md name == Skill Hub slug
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -38,7 +38,7 @@ def build_zip(skill_dir: Path, out_zip: Path) -> Path:
 
 
 def main() -> int:
-    out = build_zip(ROOT / "skill" / TOP_FOLDER, ROOT / "dist" / f"{TOP_FOLDER}.zip")
+    out = build_zip(ROOT / "skill" / TOP_FOLDER, ROOT / "dist" / "chaabi.zip")
     print(f"Built {out} ({out.stat().st_size} bytes)")
     return 0
 

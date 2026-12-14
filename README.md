@@ -115,14 +115,14 @@ A test checks every action the Skill names against UGREEN's 84-action capability
 
 ## Install
 
-1. **From Skill Hub:** Chaabi is published as `49518746/chaabi` (the fixed version is in review). In Uliya, say:
+1. **From Skill Hub:** Chaabi is published as `49518746/chaabi-family-map`. In Uliya, say:
 
    ```text
-   Please install 49518746/chaabi according to https://api.ugnas.com/api/system/install/ugreen-skillhub.md
+   Please install 49518746/chaabi-family-map according to https://api.ugnas.com/api/system/install/ugreen-skillhub.md
    ```
 
    Or upload `dist/chaabi.zip` (built below) as a Skill.
-2. Follow the [setup and usage guide](skill/chaabi/references/setup-and-usage.md), which ships inside the package: arrange the folders, let the photo library finish indexing, and say **"Set up Chaabi for my family"**. Keep Uliya on the local model.
+2. Follow the [setup and usage guide](skill/chaabi-family-map/references/setup-and-usage.md), which ships inside the package: arrange the folders, let the photo library finish indexing, and say **"Set up Chaabi for my family"**. Keep Uliya on the local model.
 3. Optionally, run the [family viewer](companion/README.md) from the NAS Docker app.
 
 ## For developers
@@ -137,13 +137,13 @@ Requirements: Windows, macOS or Linux; Python 3.13; Node.js 18+; Git.
    .venv/Scripts/python -m playwright install chromium
    ```
 
-2. Get the official UGREEN Skill Developer Package (`uliya-skill-kit-0.7.7-en.zip`, capability catalog 2.2.0) from the [hackathon starter kit](https://ai.ugreen.com/pages/hackathon-starter-kit) and unzip it to `~/tools/uliya-skill-kit`, or point `UGREEN_KIT_DIR` at wherever you put it.
+2. Get the official UGREEN Skill Developer Package (`uliya-skill-kit-0.8.0-en.zip`, capability catalog 2.2.0; 0.7.7 from the [hackathon starter kit](https://ai.ugreen.com/pages/hackathon-starter-kit) gives the same results except the line-ending check) and unzip it to `~/tools/uliya-skill-kit`, or point `UGREEN_KIT_DIR` at wherever you put it.
 
 3. Run the tests and the official checker:
 
    ```bash
    .venv/Scripts/python -m pytest -q
-   node ~/tools/uliya-skill-kit/scripts/check-skill.mjs skill/chaabi
+   node ~/tools/uliya-skill-kit/scripts/check-skill.mjs skill/chaabi-family-map
    ```
 
    Expected: all tests pass, and the checker reports `"status": "static-pass"` with 0 errors and 0 warnings.
@@ -171,7 +171,7 @@ Requirements: Windows, macOS or Linux; Python 3.13; Node.js 18+; Git.
 ### Repository layout
 
 ```text
-skill/chaabi/              The Skill package (Markdown only; this is what ships)
+skill/chaabi-family-map/              The Skill package (Markdown only; this is what ships)
   SKILL.md                 Goal, inputs, capability evidence, workflow, completion and failure
   references/              Execution contract, Family Map format, situations guide,
                            privacy and consent, setup and usage, disclosures
@@ -209,7 +209,7 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 ## Status
 
 - **Round 1 package:** complete. 76 automated tests passed at submission, and the official kit checker reported static-pass with 0 errors and 0 warnings.
-- **Finals:** selected as a top-30 finalist. The package is updated for kit 0.7.7 (capability catalog 2.2.0). It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 126 automated tests pass, including one that checks every action the Skill names against that catalog.
+- **Finals:** selected as a top-30 finalist. The package passes kit 0.8.0 (capability catalog 2.2.0) with no errors or warnings, including its new line-ending check. It adds the headline line, readiness score, emergency card and Family Papers album, and it reads any family's papers, not only Indian ones. 137 automated tests pass, including one that checks every action the Skill names against that catalog.
 - **Real NAS, 3–4 Dec 2026:** set-up and the hospital plan ran end to end on the hackathon NAS with the local model, and the map and plan were saved there ([details](#tested-on-a-real-ugreen-ai-nas)). The fixes from that run are in this version.
 - **Still to validate on the NAS:** the installed Skill from Skill Hub, the money trail (reading a bank statement and leaving everyday spending out), the emergency card, the Family Papers album, reading a Hindi scan, the family viewer inside the Docker app, and whether photo text search can be limited to a folder and sees only the user's own photos.
 - **A second family, for any country:** the synthetic Chen family (陈家, Shanghai) has bilingual Chinese documents, a notarised will, named beneficiaries and two Mandarin voice notes. Chinese is one of the four languages the NAS transcription accepts, but this family has not yet run on the NAS, so Chaabi makes no multilingual claim beyond what the NAS has shown. Generate it with `sample-family/generate.py --family chen`.
@@ -218,12 +218,12 @@ S1 and S2 were re-run on 1 December 2026 against the current Skill (kit 0.7.7). 
 ## Disclosures
 
 - **The Skill package** contains no third-party code; it is original Markdown written for this hackathon.
-- **Development tools** used only to build and test it: uliya-skill-kit 0.7.7 (UGREEN; 0.7.3 for Round 1), Playwright (Apache-2.0), Pillow (MIT-CMU), pypdf (BSD-3-Clause), Markdown (BSD-3-Clause), pytest (MIT), edge-tts (LGPL-3.0).
+- **Development tools** used only to build and test it: uliya-skill-kit 0.8.0 (UGREEN; 0.7.3 for Round 1, 0.7.7 for the NAS test day), Playwright (Apache-2.0), Pillow (MIT-CMU), pypdf (BSD-3-Clause), Markdown (BSD-3-Clause), pytest (MIT), edge-tts (LGPL-3.0).
 - **Type:** the banner, gallery and video cards are set in Eczar (Rosetta, designed by Vaibhav Singh) and Mukta (Ek Type), both under the SIL Open Font License. They are loaded from Google Fonts only while the images render.
 - **Companion viewer:** runs on the official `python:3.13-alpine` Docker image (Python Software Foundation License) and uses only the Python standard library.
 - **AI tools:** Claude Code (Anthropic) was used for research, drafting, tests and synthetic data.
 - **Data:** every person, institution and number in the sample family is invented.
-- **Full list:** [`skill/chaabi/references/disclosures.md`](skill/chaabi/references/disclosures.md).
+- **Full list:** [`skill/chaabi-family-map/references/disclosures.md`](skill/chaabi-family-map/references/disclosures.md).
 
 Chaabi is an organiser, not legal or financial advice, and it does not give anyone legal or financial authority.
 

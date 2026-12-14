@@ -1,16 +1,16 @@
 # Skill Hub listing
 
-The values to use when publishing a new version of `49518746/chaabi` on UGREEN Skill Hub.
+The values to use when publishing Chaabi on UGREEN Skill Hub (skills.ugreen.com/sg). An old publication request blocks the code `chaabi`, so on 11 Dec 2026 UGREEN asked for a new code, with `name:` in SKILL.md set to exactly that code. Chaabi is now published as `49518746/chaabi-family-map`.
 
 | Field | Value |
 |---|---|
-| **Name** | `chaabi` |
-| **Slug** | `chaabi` |
+| **Name** | `chaabi-family-map` |
+| **Slug** | `chaabi-family-map` |
 | **Icon** | `media/skill-icon.png` (512 × 512, a gold key on navy) |
-| **Version** | One step up from the version now on Skill Hub, for example 1.1.0 → 1.2.0 |
-| **Package** | `dist/chaabi.zip`, built by `scripts/build_zip.py` |
+| **Version** | 2.0.0 for the first listing under this code, then one step up for each update |
+| **Package** | `dist/chaabi.zip`, built by `scripts/build_zip.py` (one top folder, `chaabi-family-map/`) |
 
-The name must match `name:` in `skill/chaabi/SKILL.md` exactly, all lowercase. Otherwise the install fails with gRPC 10604, "Skill name does not match". A test checks this.
+The slug, the name and `name:` in `skill/chaabi-family-map/SKILL.md` are the same lowercase text. The kit fails a folder named differently from `name:`. On the test day, a Hub name that differed from `name:` failed the install with gRPC 10604, "Skill name does not match". UGREEN said the shown name may stay `chaabi`. We use the code for it too, to rule that error out. A test checks the name and the slug.
 
 ## Description
 

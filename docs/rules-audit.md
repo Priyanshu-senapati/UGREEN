@@ -1,6 +1,6 @@
 # Rules audit: UGREEN Skill Content Safety and Publishing Guidelines
 
-Each clause that applies to Chaabi, the requirement it sets, and where the package meets it. Every "Where" cell names a file in `skill/chaabi/` and a heading or passage that exists in that file.
+Each clause that applies to Chaabi, the requirement it sets, and where the package meets it. Every "Where" cell names a file in `skill/chaabi-family-map/` and a heading or passage that exists in that file.
 
 | Clause | Requirement | Where |
 |---|---|---|

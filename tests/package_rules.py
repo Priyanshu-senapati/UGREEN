@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = ROOT / "skill" / "chaabi"
+SKILL_DIR = ROOT / "skill" / "chaabi-family-map"
 REFS_DIR = SKILL_DIR / "references"
 
 LABELS = ("Verified", "Unverified", "Conflict", "Missing")

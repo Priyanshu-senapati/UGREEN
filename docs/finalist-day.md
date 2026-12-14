@@ -10,7 +10,7 @@ Goal for the day: install the Skill, check each NAS action once, run the nine sc
 
 1. Done: UGREEN Cloud account registered and the reply sent.
 2. Regenerate the sample family dated for the test day: `.venv/Scripts/python sample-family/generate.py --out sample-family/out --today 2026-12-03 --with-audio`. It writes 46 files: 8 in `Papa Documents`, 36 phone images (30 of them decoys) and 2 voice notes. The premium notice falls on 15 Dec 2026, so it is Expiring throughout the window.
-3. Install uliya-skill-kit 0.7.7, then run `.venv/Scripts/python -m pytest -q`, `.venv/Scripts/python scripts/build_zip.py` and `node ~/tools/uliya-skill-kit/scripts/check-skill.mjs skill/chaabi`.
+3. Install uliya-skill-kit 0.8.0, then run `.venv/Scripts/python -m pytest -q`, `.venv/Scripts/python scripts/build_zip.py` and `node ~/tools/uliya-skill-kit/scripts/check-skill.mjs skill/chaabi-family-map`.
 4. Have screen recording ready, and read the voice-over below aloud once to time it.
 
 ## Upload order on the NAS

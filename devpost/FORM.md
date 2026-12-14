@@ -54,7 +54,7 @@ Final deadline: **Sunday 6 Dec 2026, 11:45 pm PT, which is Monday 7 Dec, 1:15 pm
 | **Project Proposal (PDF, ≤1 MB)** | `proposal/chaabi-proposal.pdf` (46 KB, 2 pages, 493 words) |
 | **Pre-test Skill Package (ZIP, ≤10 MB)** | `dist/chaabi.zip` (20 KB: `chaabi/SKILL.md` and 5 references) |
 | **Team / solo** | Solo: Priyanshu Kumar Senapati |
-| **Third-party components** | None in the Skill package. Development tools are listed in the proposal and in `skill/chaabi/references/disclosures.md`. |
+| **Third-party components** | None in the Skill package. Development tools are listed in the proposal and in `skill/chaabi-family-map/references/disclosures.md`. |
 | **AI tools used** (if asked) | Claude Code (Anthropic), for research, drafting, tests and synthetic test data |
 | **Code repository link** | Not required for Round 1 |
 | **Demo video** | Not required for Round 1 |

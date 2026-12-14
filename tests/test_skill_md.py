@@ -19,7 +19,7 @@ def test_kit_checker_static_pass():
 
 def test_frontmatter():
     fm = frontmatter(read(SKILL))
-    assert set(fm) == {"name", "description"} and fm["name"] == "chaabi"
+    assert set(fm) == {"name", "description"} and fm["name"] == "chaabi-family-map"
     assert len(fm["description"]) <= 1024 and "Use when" in fm["description"]
 
 def test_headings_evidence_and_links():
@@ -94,7 +94,7 @@ def test_disclosures():
     text = read(REFS_DIR / "disclosures.md")
     for heading in ("## Third-party components", "## Licences", "## AI tools used", "## Work done during the hackathon"):
         assert heading in text
-    assert "uliya-skill-kit 0.7.7" in text and "Claude Code" in text
+    assert "uliya-skill-kit 0.8.0" in text and "Claude Code" in text
 
 
 # ---- Final review fixes ----
@@ -340,5 +340,13 @@ def test_skill_hub_listing_matches_the_package():
     listing = read(ROOT / "docs" / "skill-hub-listing.md")
     name = re.search(r"\| \*\*Name\*\* \| `([^`]+)` \|", listing).group(1)
     assert name == frontmatter(read(SKILL))["name"]
-    assert "| **Slug** | `chaabi` |" in listing and "Follow the money" in listing
+    assert "| **Slug** | `chaabi-family-map` |" in listing and "Follow the money" in listing
 
+def test_retries_and_waits_follow_the_kit_completion_rules():
+    # Kit: never retry a cancelled task automatically, and never start a replacement while one waits.
+    text = read(SKILL)
+    assert "retry it at most once" in text
+    assert "Never retry a cancelled delegation" in text
+    contract = read(REFS_DIR / "execution-contract.md")
+    for doc in (text, contract):
+        assert "Never start a second request in its place" in doc
